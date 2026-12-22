@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title description">
+  <title id="title">TFTest — Terraform testing in Go</title>
+  <desc id="description">A mint test tube inside a violet module. An exploded stack of infrastructure layers carries a check mark.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="0.35">
+      <stop stop-color="#0b0e22"/><stop offset="1" stop-color="#101532"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#5038c3" stop-opacity=".56"/><stop offset="1" stop-color="#26235f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="surface" x2=".15" y2="1">
+      <stop stop-color="#5142b3"/><stop offset="1" stop-color="#251b69"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#5240ad"/><stop offset=".5" stop-color="#8860eb"/><stop offset=".501" stop-color="#4528a0"/><stop offset="1" stop-color="#211652"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1=".85" x2=".85" y2=".15">
+      <stop stop-color="#5944dd"/><stop offset=".55" stop-color="#8165ff"/><stop offset="1" stop-color="#b39bff"/>
+    </linearGradient>
+    <pattern id="grid" width="96" height="48" patternUnits="userSpaceOnUse" x="30" y="12">
+      <path d="M0 0 96 48M96 0 0 48" stroke="#958dff" stroke-width=".8" opacity=".17"/>
+      <circle cx="48" cy="24" r="1.5" fill="#b3a9ff" opacity=".33"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="#10132b" stop-opacity="0"/><stop offset=".48" stop-color="#0e1128"/>
+      <stop offset=".72" stop-color="#0e1128" stop-opacity="0"/>
+    </linearGradient>
+    <g id="mark">
+      <path fill="#b6a2ff" d="M12 101 66 74l31 16-55 27zM244 101l-54-27-31 16 55 27z"/>
+      <path fill="#9674ff" d="M16 119l104 52v66L16 185z"/>
+      <path fill="#7150e9" d="M240 119 136 171v66l104-52z"/>
+      <path fill="#67f6d2" fill-rule="evenodd" d="M86 17h84v19h-9v76a33 33 0 0 1-66 0V36h-9zM111 36v40l34-12V36z"/>
+    </g>
+    <g id="logo">
+      <rect x="-32" y="-32" width="320" height="320" rx="68" fill="#10132b"/>
+      <use xlink:href="#mark"/>
+    </g>
+    <g id="wordmark" fill="#fafaff">
+      <path d="M0 0h86v21H55v79H31V21H0zM95 0h70v21h-46v20h39v21h-39v38H95zM174 0h86v21h-31v79h-24V21h-31z"/>
+      <path fill-rule="evenodd" d="M326 68h-52c1 10 8 16 18 16 8 0 14-3 19-9l13 12c-8 10-19 15-33 15-24 0-40-16-40-40 0-22 16-39 38-39 23 0 37 15 37 39zM274 54h30c-1-9-6-14-15-14-8 0-13 5-15 14z"/>
+      <path d="M332 90l10-15c7 6 16 10 25 10 7 0 11-2 11-6 0-5-7-6-16-8-16-4-27-10-27-24 0-15 12-24 31-24 13 0 24 4 32 10l-10 15c-7-5-15-8-23-8-6 0-9 2-9 6s6 6 16 8c16 4 27 9 27 24s-13 24-33 24c-13 0-26-5-34-12zM416 6h23v19h19v18h-19v29q0 10 10 10 5 0 10-2v18q-7 4-17 4-26 0-26-27V43h-11V25h11z"/>
+    </g>
+    <path id="plate" d="M-138-6-12-69Q0-75 12-69L138-6Q150 0 138 6L12 69Q0 75-12 69L-138 6Q-150 0-138-6Z"/>
+    <path id="rail" d="M-144 0v19q0 3 6 6l126 63q12 6 24 0l126-63q6-3 6-6V0L0 72Z"/>
+    <g id="module" stroke-linejoin="round">
+      <use xlink:href="#rail" fill="url(#edge)" stroke="#9e89ff" stroke-width="1.2"/>
+      <use xlink:href="#plate" fill="url(#surface)" stroke="#b09bff" stroke-width="1.5"/>
+      <use xlink:href="#plate" transform="scale(.86)" fill="none" stroke="#7665ed" stroke-width="1.4"/>
+      <path d="M-121 19v8m7-4.5v8m7-4.5v8m7-4.5v8m7-4.5v8m7-4.5v8" stroke="#322265" stroke-width="3"/>
+      <path d="M103 32 122 22.5M92 37.5l4-2" stroke="#79ffdc" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="chip" stroke="#b9a2ff" stroke-width="1.6" stroke-linejoin="round">
+      <path d="m-31 0 31 16L31 0v34L0 50l-31-16Z" fill="url(#edge)"/>
+      <path d="m-31 0 31-16L31 0 0 16Z" fill="url(#top)"/>
+      <path d="M0 16v34" fill="none"/>
+    </g>
+    <g id="port" stroke="#62f6d3" stroke-width="2">
+      <ellipse rx="8" ry="4.5" fill="#192149"/><ellipse rx="2.6" ry="1.5" fill="#62f6d3" stroke="none"/>
+    </g>
+    <path id="cross" d="M-5 0H5M0-5V5" stroke="#aaa4f7" stroke-width="1.5"/>
+  </defs>
+
+  <rect x="-32" y="-180" width="1344" height="720" fill="url(#background)"/>
+  <ellipse cx="992" cy="180" rx="480" ry="395" fill="url(#light)"/>
+  <rect x="520" y="-170" width="800" height="710" fill="url(#grid)"/>
+  <rect x="-20" y="-170" width="1300" height="710" fill="url(#fade)"/>
+
+  <!-- Isometric module bus -->
+  <g transform="translate(990 180)">
+    <g fill="none" stroke-linejoin="round">
+      <path d="M-432-240-235-141l-1 48 110 55M-432-225-247-132v48l109 54M-350 202l122-61v-28l136-68M-352 216l136-68v-28l136-68M-108 92l-79 40v60l-138 69M108 92l80 40v60l160 80M92 100l80 40v60l160 80M-92-64l-75-38v-80l-160-80M80-72l88-44v-86l170-85M159-3l62-31v-48l132-66M171 4l62-31v-48l132-66" stroke="#8378f3" opacity=".52" stroke-width="1.5"/>
+      <path d="M-276-178-125-103v-55l120-60M-262 20l113 56v78l106 53M168-130l-90-45v-90M94 41l134 67v44l88 44M100 32l140 70v44l88 44" stroke="#a797ff" opacity=".72" stroke-width="1.3"/>
+      <path d="M-290-172-205-129v47L-96-27M-115 67l-83 42v29l-98 49M111 62l69 35 126-63M130-44l72-36v-45l124-62" stroke="#65f0d7" opacity=".88" stroke-width="2"/>
+      <g stroke="#aa9fff" stroke-dasharray="4 5" opacity=".88">
+        <path d="M-176 68V-67M176-67V68M0 153v-255"/>
+        <use xlink:href="#plate" transform="translate(0 67) scale(1.23)"/>
+      </g>
+    </g>
+    <use xlink:href="#port" x="-205" y="-129"/>
+    <use xlink:href="#port" x="-198" y="138"/>
+    <use xlink:href="#port" x="180" y="97"/>
+    <use xlink:href="#port" x="202" y="-125"/>
+    <use xlink:href="#cross" x="-254" y="-30"/>
+    <use xlink:href="#cross" x="-118" y="140"/>
+    <use xlink:href="#cross" x="96" y="-138"/>
+    <use xlink:href="#cross" x="242" y="120"/>
+    <use xlink:href="#chip" transform="translate(-230 28) scale(.8)"/>
+    <use xlink:href="#chip" transform="translate(221 -44) scale(.85)"/>
+    <use xlink:href="#module" y="56"/>
+    <use xlink:href="#module" y="-3"/>
+    <g transform="translate(0 -62)">
+      <use xlink:href="#rail" fill="url(#edge)" stroke="#a58dff" stroke-width="1.4"/>
+      <use xlink:href="#plate" fill="url(#top)" stroke="#d7ccff" stroke-width="2"/>
+      <use xlink:href="#plate" transform="scale(.86)" fill="none" stroke="#e0d9ff" stroke-width="1.2" opacity=".6"/>
+      <path d="m-60 3 40 22 82-45" stroke="#311b91" stroke-width="16" stroke-linejoin="round" fill="none"/>
+      <path d="m-60-3 40 22 82-45" stroke="#82ffe0" stroke-width="16" stroke-linejoin="round" fill="none"/>
+      <path d="M103 32 122 22.5M92 37.5l4-2" stroke="#79ffdc" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Project signature -->
+  <use xlink:href="#mark" transform="translate(62 82) scale(.76)"/>
+  <use xlink:href="#wordmark" transform="translate(277 112) scale(.88)"/>
+  <text x="278" y="251" fill="#c6c7ec" font-family="Helvetica Neue,Arial,sans-serif" font-size="35" font-weight="500" letter-spacing=".15">Terraform testing in Go</text>
+</svg>

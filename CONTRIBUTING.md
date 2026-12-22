@@ -51,6 +51,15 @@ and access to the provider. Look for `--- PASS: TestSpecificResourcesExpectedCha
 Don't run the entire example module as a substitute: `TestLifecycle` also
 applies and destroys resources.
 
+## Update the artwork
+
+Edit the [banner](img/tftest-banner.svg), the source for the test-tube mark
+and the illustration. Run `just brand` with `rsvg-convert` from librsvg
+(tested with 2.63.5) to rebuild the [vector logo](img/tftest-logo.svg),
+[square PNG](img/tftest-logo.png) and [1280 × 640 social card](img/tftest-social.png).
+Review the exports before committing. GitHub's **Settings → General → Social
+preview** uses a separate upload of the social card.
+
 ## Open a pull request
 
 Use a short title such as `fix: reject missing variable files` or

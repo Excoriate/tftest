@@ -96,6 +96,12 @@ repo-check:
 precommit:
     pre-commit run --all-files
 
+# Rebuild the square logo and GitHub social card from the banner (librsvg).
+brand:
+    rsvg-convert --export-id=logo --width=512 img/tftest-banner.svg --output=img/tftest-logo.png
+    rsvg-convert --export-id=logo --format=svg --width=256 img/tftest-banner.svg --output=img/tftest-logo.svg
+    rsvg-convert --page-width=1280 --page-height=640 --top=140 img/tftest-banner.svg --output=img/tftest-social.png
+
 # Open the optional Nix developer shell.
 [env('NIXPKGS_ALLOW_UNFREE', '1')]
 dev:

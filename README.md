@@ -1,13 +1,18 @@
-# TFTest
+# ![TFTest — Terraform testing in Go](img/tftest-banner.svg)
 
-<img src="img/tftest-logo.png" alt="TFTest logo" align="right" width="112">
+**Will this plan replace a resource I meant to keep?** TFTest lets you ask
+that question in a Go test. It wraps [Terratest](https://terratest.gruntwork.io/)
+so you can check a plan without writing a plan parser.
 
-**Write Go tests for Terraform modules.** TFTest wraps [Terratest](https://terratest.gruntwork.io/)
-so you can ask questions like “Will this plan create `random_id.this`?” without
-writing your own plan parser.
+| What you want to check | Where to start | Runs Terraform? |
+| --- | --- | --- |
+| Which inputs reach Terratest? | [Build a scenario](#check-a-variable-without-running-terraform) | No |
+| Which resources will change? | [Check a plan](#check-a-real-plan) with `just example` | Plan only |
+| Does the module deploy and tear down? | [TestLifecycle](test/examples/simple/basic_options_test.go) | **Applies and destroys** |
 
-This Go library is in development. See the [project board](https://github.com/users/Excoriate/projects/7)
-for proposed changes.
+This is a pre-1.0 Go library. [Fixture-free validation](https://github.com/Excoriate/tftest/issues/44)
+is a design proposal, not a shipped feature. Follow the [project board](https://github.com/users/Excoriate/projects/7)
+for progress.
 
 ## Add TFTest to a Go module
 
