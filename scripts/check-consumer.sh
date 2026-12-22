@@ -3,6 +3,7 @@
 set -euo pipefail
 
 root=$PWD
+checks=$root/examples/check.sh
 module=github.com/Excoriate/tftest
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
@@ -36,6 +37,9 @@ else
   go get "$module/pkg/contract@$tag"
   go get "$module/pkg/scenario@$tag"
   [[ "$(go list -m -f '{{.Version}} {{if .Replace}}replaced{{else}}published{{end}}' "$module")" == "$tag published" ]]
+  # Use the versioned guides and fixtures even when main has moved on.
+  root=$(go list -m -f '{{.Dir}}' "$module")
+  test -n "$root"
   go install "$module/cmd/tftest@$tag"
   cli=$GOBIN/tftest
   [[ "$("$cli" version)" == "tftest $tag" ]]
@@ -83,5 +87,5 @@ code=0
 grep -F 'missing closing ]' lint.log
 cd "$root"
 if [[ $# != 0 ]]; then
-  bash examples/check.sh "$cli"
+  bash "$checks" "$cli"
 fi
