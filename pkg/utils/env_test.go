@@ -1,7 +1,6 @@
 package utils
 
 import (
-	"os"
 	"testing"
 )
 
@@ -26,27 +25,12 @@ func TestCleanValue(t *testing.T) {
 	}
 }
 
-func setEnvVars(vars map[string]string) func() {
-	originalVars := make(map[string]string)
-	for k, v := range vars {
-		originalVars[k] = os.Getenv(k)
-		_ = os.Setenv(k, v)
-	}
-
-	return func() {
-		for k, v := range originalVars {
-			_ = os.Setenv(k, v)
-		}
-	}
-}
-
 func TestGetAllEnvVarsFromHost(t *testing.T) {
-	// Setting up environment variables for testing
-	cleanup := setEnvVars(map[string]string{"TEST_VAR": "\"value\"", "TEST_NEWLINE": "\\n"})
-	defer cleanup()
+	t.Setenv("TEST_VAR", `"value"`)
+	t.Setenv("TEST_NEWLINE", `\n`)
 
 	got := GetAllEnvVarsFromHost()
 	if got["TEST_VAR"] != "value" || got["TEST_NEWLINE"] != "\n" {
-		t.Errorf("GetAllEnvVarsFromHost() did not clean values correctly, got: %v", got)
+		t.Errorf("GetAllEnvVarsFromHost() did not clean TEST_VAR or TEST_NEWLINE")
 	}
 }
