@@ -1,0 +1,5 @@
+module: names
+variables:
+  name:
+    accept: [demo]
+    reject: [ABCD, ab]

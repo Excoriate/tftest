@@ -1,0 +1,5 @@
+module: names
+variables:
+  name:
+    accept: [dev]
+    reject: [XY]
