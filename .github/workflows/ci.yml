@@ -36,6 +36,7 @@ jobs:
           version: v2.16.0
           install-only: true
       - run: just ci
+      - run: just contracts
       - name: Confirm checks left the checkout unchanged
         run: |
           git diff --exit-code

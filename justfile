@@ -9,7 +9,7 @@ export GOWORK := 'off'
 default:
     @just --list
 
-# Check contributor tools. Terraform is optional: only example needs it.
+# Check contributor tools. Terraform is optional: only example and plans need it.
 doctor:
     just --version
     go version
@@ -24,6 +24,24 @@ ci: fmt-check tidy-check verify-deps vet lint test build
 # Run the library tests, including the race detector. No cloud account needed.
 test:
     go test -mod=readonly -race -count=1 ./...
+
+# Build the standalone TFTest CLI in bin/.
+cli:
+    go build -mod=readonly -o bin/tftest ./cmd/tftest
+
+# Exercise every offline example, including intentional negative controls.
+contracts: cli
+    bash examples/check.sh ./bin/tftest
+
+# Run passing and deliberately wrong cases with standalone Terraform (tested on 1.14.6).
+plans: cli
+    ./bin/tftest test plan examples/names
+    ./bin/tftest test plan examples/catalog
+    @status=0; result=$(./bin/tftest test plan --suite examples/wrong.yaml) || status=$?; echo "$result"; [[ "$status" == 1 && "$result" == *"ERROR native_error case_1"* && "$result" == *"UNKNOWN native_skip case_2"* ]]
+
+# Record the README walkthrough from fresh CLI runs (Python, librsvg and ImageMagick).
+demo: cli
+    python3 scripts/demo.py
 
 # Compile the library and the example tests without running their lifecycle.
 build:
@@ -51,11 +69,11 @@ security: verify-deps
 # Fail on unformatted Go or Just sources. Use `just fmt` to repair.
 fmt-check:
     just --fmt --check
-    @files="$(gofmt -l pkg test/examples/simple)"; if [[ -n "$files" ]]; then printf 'Run just fmt:\n%s\n' "$files" >&2; exit 1; fi
+    @files="$(gofmt -l cmd internal pkg examples/sdk test/examples/simple)"; if [[ -n "$files" ]]; then printf 'Run just fmt:\n%s\n' "$files" >&2; exit 1; fi
 
 # Format Go sources and the justfile in place.
 fmt:
-    gofmt -w pkg test/examples/simple
+    gofmt -w cmd internal pkg examples/sdk test/examples/simple
     just --fmt
 
 # Detect stale manifests and checksums without rewriting them.

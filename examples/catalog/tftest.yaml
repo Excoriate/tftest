@@ -1,0 +1,16 @@
+variables:
+  stage:
+    accept: [dev, prod]
+    reject: [staging]
+  replicas:
+    accept: [1, 5]
+    reject: [0, 6]
+  labels:
+    accept: [[api, app], []]
+    reject: [[api, APP]]
+  service:
+    accept:
+      - {enabled: true}
+      - {enabled: false, port: 0}
+    reject:
+      - {enabled: true, port: 0}

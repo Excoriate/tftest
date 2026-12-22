@@ -1,0 +1,5 @@
+# Deliberate failure: "ab" is too short. Terraform then skips the second run.
+module: names
+variables:
+  name:
+    accept: [ab, abc]

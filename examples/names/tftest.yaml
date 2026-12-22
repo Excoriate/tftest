@@ -1,0 +1,4 @@
+variables:
+  name:
+    accept: [abc, abcdefgh]
+    reject: [ab, abcdefghi, ABC]

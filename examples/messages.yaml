@@ -1,0 +1,6 @@
+module: names
+variables:
+  name:
+    accept: [dev]
+    reject: [DEV]
+    message: Use lowercase letters.
