@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"github.com/Excoriate/tftest/pkg/tfdir"
-	test_structure "github.com/gruntwork-io/terratest/modules/test-structure"
+	"github.com/gruntwork-io/terratest/modules/teststructure/v2"
 )
 
 // SetupTerraformDirForParallelism sets up the Terraform directory for parallelism by copying
@@ -41,5 +41,5 @@ func SetupTerraformDirForParallelism(t *testing.T, tfDir string) (string, error)
 		return "", fmt.Errorf("failed to resolve test directory: %v", err)
 	}
 
-	return test_structure.CopyTerraformFolderToTemp(t, gitRepoRoot, testDirRelPathFromGitRepo), nil
+	return teststructure.CopyTerraformFolderToTemp(t, gitRepoRoot, testDirRelPathFromGitRepo), nil
 }

@@ -1,7 +1,7 @@
 package terratestopts
 
 import (
-	"github.com/gruntwork-io/terratest/modules/terraform"
+	"github.com/gruntwork-io/terratest/modules/terraform/v2"
 )
 
 // OverrideVars overrides the existing Terraform variables in the options with the specified variables.
@@ -41,6 +41,9 @@ func OverrideVars(options *terraform.Options, vars map[string]interface{}) *terr
 //	updatedOptions := AddVars(options, vars)
 //	fmt.Printf("Updated Terraform options: %+v\n", updatedOptions)
 func AddVars(options *terraform.Options, vars map[string]interface{}) *terraform.Options {
+	if options.Vars == nil && len(vars) > 0 {
+		options.Vars = make(map[string]any, len(vars))
+	}
 	for key, value := range vars {
 		options.Vars[key] = value
 	}

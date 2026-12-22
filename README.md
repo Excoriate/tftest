@@ -18,8 +18,28 @@ run this in your own Go module:
 go get github.com/Excoriate/tftest/pkg/scenario@v0.0.17
 ```
 
-The release predates the changes in this checkout. To try the current code
+That release predates the Terratest v2 migration. To try the current code
 without changing an existing project, use the temporary module below.
+
+### Migrating to Terratest v2
+
+This checkout uses **Terratest v2.0.0**. TFTest's own import path stays the same.
+If you only call `scenario.New` or `scenario.NewWithOptions` and pass their
+options directly to a stage, your code can stay as it is.
+
+If you construct `terraform.Options`, implement `scenario.Config` or
+`scenario.Stage`, or use `pkg/terratestopts`, update the import in every
+package that shares options with TFTest. The old and new types are not
+interchangeable.
+
+```diff
+- import "github.com/gruntwork-io/terratest/modules/terraform"
++ import "github.com/gruntwork-io/terratest/modules/terraform/v2"
+```
+
+With your Go module pointing at this checkout, run `go mod tidy` and compile
+your tests before running any infrastructure scenarios. If you also use
+Terratest helpers directly, see the [upstream migration guide](https://terratest.gruntwork.io/docs/migrating-to-v2/overview/).
 
 ## Check a variable without running Terraform
 

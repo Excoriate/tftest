@@ -10,7 +10,7 @@ import (
 	"github.com/Excoriate/tftest/pkg/tfvars"
 	"github.com/Excoriate/tftest/pkg/utils"
 	"github.com/Excoriate/tftest/pkg/validation"
-	"github.com/gruntwork-io/terratest/modules/terraform"
+	"github.com/gruntwork-io/terratest/modules/terraform/v2"
 )
 
 // Options represents the configuration options for a Terraform scenario.
