@@ -39,3 +39,9 @@
 .terraform/
 .DS_Store
 *.zip
+
+# Local shells and credentials
+.devenv/
+.direnv/
+.env
+.env.*

@@ -3,6 +3,7 @@ package simple
 import (
 	"testing"
 
+	"github.com/gruntwork-io/terratest/modules/terraform/v2"
 	"github.com/stretchr/testify/assert"
 
 	"github.com/Excoriate/tftest/pkg/scenario"
@@ -34,7 +35,8 @@ func TestWithVarsValid(t *testing.T) {
 
 	assert.NoErrorf(t, err, "Failed to create scenario: %s", err)
 
-	s.Stg.PlanWithSpecificVariableValueToExpect(t, s.GetTerraformOptions(), "random_length_password", "10")
+	var options *terraform.Options = s.GetTerraformOptions()
+	s.Stg.PlanWithSpecificVariableValueToExpect(t, options, "random_length_password", "10")
 }
 
 func TestWithParallelism(t *testing.T) {

@@ -1,22 +1,13 @@
-## 🎯 What
-Provide a concise description of the changes:
-* ❓ What changes have you made? (High-level overview)
-* 🎉 What does it mean to the user? (In plain English)
+# Change and motivation
 
-Example:
-* 🚀 Upgraded Terraform AWS provider to v3.0.0.
-* 🎉 This means users can now use new features and improvements from the latest AWS Provider.
+What changes for someone using TFTest? Why is it needed? Link any related issue.
 
-## 🤔 Why
-Explain why the changes are necessary:
-* 💡 Why were these changes made?
-* 🎯 What's the benefit?
+## Compatibility
 
-Example:
-* 💡 We made this upgrade to take advantage of performance improvements and new features in the latest version.
-* 🎯 This will allow us to provision infrastructure more efficiently, and utilize new AWS services and features.
+Do existing Go tests need to change? If so, show how to migrate one call.
 
-## 📚 References
-Link any supporting context or documentation:
-* 🔗 Github issues, documentation, helpful links.
-* ✅ Use `closes #123`, if this PR closes a GitHub issue `#123`
+## Verification
+
+Which test demonstrates the change? Report the result of `just ci` and any
+additional checks. Note anything you skipped and why. Omit credentials,
+Terraform state, saved plans and sensitive output.

@@ -1,77 +1,69 @@
-# Contribution Guidelines
+# Contributing to TFTest
 
-First and foremost, we'd like to express our gratitude to you for taking the time to contribute.
-We welcome and appreciate any and all contributions via
-[Pull Requests] along the [GitHub Flow].
+For a bug, [open an issue](https://github.com/Excoriate/tftest/issues/new/choose)
+with a small Go test that reproduces it. For a new API or a breaking change,
+check the [project board](https://github.com/users/Excoriate/projects/7) and
+discuss the use case before writing code. For a security concern, read the
+[security policy](SECURITY.md) and [report it privately on GitHub](https://github.com/Excoriate/tftest/security/advisories/new).
 
-1. [Open a GitHub issue](#open-a-github-issue)
-2. [Fork the repository on GitHub](#fork-the-repository-on-github)
-3. [Install the pre-commit hooks](#install-the-pre-commit-hooks)
-4. [Update the documentation](#update-the-documentation)
-5. [Update the tests](#update-the-tests)
-6. [Update the code](#update-the-code)
-7. [Create a pull request](#create-a-pull-request)
-8. [Merge and release](#merge-and-release)
+## Set up a checkout
 
-## Open a GitHub issue
+Fork the repository, clone your fork and create a branch. Use
+[Go 1.27.5](https://go.dev/dl/), [just 1.60.0](https://just.systems/man/en/installation.html)
+and [golangci-lint 2.16.0](https://golangci-lint.run/docs/welcome/install/local/)
+on your `PATH`. From the repository root:
 
-For bug reports or requests, please submit your issue in the appropriate repository.
+```bash
+just
+just doctor
+just test
+```
 
-We advise that you open an issue and ask the
-[CODEOWNERS](.github/CODEOWNERS) and community prior to starting a contribution.
-This is your chance to ask questions and receive feedback before
-writing (potentially wrong) code. We value the direct contact with our community
-a lot, so don't hesitate to ask any questions.
+`just` lists the recipes. Check the versions reported by `just doctor` if a
+command is missing or fails locally. Go downloads missing modules on the first
+run. `just test` uses Go's race detector, so enable cgo and have a C compiler
+available. The unit tests need neither Terraform nor cloud credentials.
 
-## Fork the repository on GitHub
+## Make and verify a change
 
-[Fork] the repository into your own GitHub account and [create a new branch] as
-described in the [GitHub Flow].
+1. Add a test that fails for the behavior you want to fix. Use temporary
+   directories and synthetic values. Keep live providers out of unit tests.
+2. Make the smallest change that passes the test. Update the [README](README.md)
+   or [examples](test/examples/simple/) when the public API or its use changes.
+3. Run `just fmt` to format Go files and the `justfile`. If dependencies
+   changed, run `just tidy` and review the changes to both modules and the
+   Go workspace.
+4. Run `just ci` before opening a pull request. It checks the checkout without
+   fixing it. Use `just lint`, `just test` or `just build` to isolate a failure.
 
-## Install the pre-commit hooks
+`just verify-deps` (also available as `just security`) verifies dependency
+checksums for both Go modules. It does not scan for vulnerabilities. GitHub
+runs CodeQL and checks dependency updates separately.
 
-If the repository you're working on ships with a
-[`.pre-commit-config.yaml`][pre-commit-file],
-make sure the necessary hooks have been installed before you begin working
-(e.g. a `pre-commit install`).
+For the repository checks, install [pre-commit](https://pre-commit.com/) 4.7.0.
+`just repo-check` checks YAML, Markdown and links, including external URLs.
+`just precommit` runs all the hooks without installing them in Git. These
+commands download hook environments on first use.
 
-## Update the documentation
+For an optional Terraform plan, `just example` uses an isolated copy of the
+[random provider fixture](test/data/tf-random/). It needs Terraform 1.6 or later
+and access to the provider. Look for `--- PASS: TestSpecificResourcesExpectedChanges`.
+Don't run the entire example module as a substitute: `TestLifecycle` also
+applies and destroys resources.
 
-We encourage you to update the documentation before writing any code (please see
-[Readme Driven Development](https://tom.preston-werner.com/2010/08/23/readme-driven-development.html). This ensures the
-documentation stays up to date and allows you to think through the problem fully before you begin implementing any
-changes.
+## Update the artwork
 
-## Update the tests
+Edit the [banner](img/tftest-banner.svg), the source for the test-tube mark
+and the illustration. Run `just brand` with `rsvg-convert` from librsvg
+(tested with 2.63.5) to rebuild the [vector logo](img/tftest-logo.svg),
+[square PNG](img/tftest-logo.png) and [1280 × 640 social card](img/tftest-social.png).
+Review the exports before committing. GitHub's **Settings → General → Social
+preview** uses a separate upload of the social card.
 
-We also recommend updating the automated tests before updating any code
-(see [Test Driven Development](https://en.wikipedia.org/wiki/Test-driven_development).
+## Open a pull request
 
-That means that you should add or update a test case, run all tests and verify
-that the new test fails with a clear error message and then start implementing
-the code changes to get that test to pass.
-
-
-## Update the code
-
-At this point, make your code changes and constantly test again your new test case to make sure that everything working
-properly. Do [commit] early and often and make useful commit messages.
-
-If a backwards incompatible change cannot be avoided, please make sure to call that out when you submit a pull request,
-explaining why the change is absolutely necessary.
-
-## Create a pull request
-
-[Create a pull request] with your changes. For it, this repository includes a [pull request template](.github/PULL_REQUEST_TEMPLATE.md) that you can use to help you write a good description of your changes.
-
-## Merge and release
-
-The [CODEOWNERS](.github/CODEOWNERS) of the repository will review your code and provide feedback.
-If everything looks good, they will merge the code and release a new version while following the principles of [Semantic Versioning (SemVer)].
-
-<!-- References -->
-
-<!-- markdown-link-check-disable -->
-[Pull Requests]: https://github.com/mineiros-io/terraform-aws-dynamodb/pulls
-[pre-commit-file]: https://github.com/mineiros-io/terraform-aws-dynamodb/blob/master/.pre-commit-config.yaml
-<!-- markdown-link-check-enable -->
+Use a short title such as `fix: reject missing variable files` or
+`docs: explain plan assertions`. In the [pull request template](.github/PULL_REQUEST_TEMPLATE.md),
+link the issue if there is one, explain the change for callers and report which
+checks ran. If existing tests need to change, include a migration example.
+Keep credentials, state, saved plans and unredacted logs out of the diff.

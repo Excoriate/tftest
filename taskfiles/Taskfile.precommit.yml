@@ -10,7 +10,6 @@ tasks:
             - pre-commit install --hook-type pre-commit
             - pre-commit install --hook-type pre-push
             - pre-commit install --hook-type commit-msg
-            - pre-commit autoupdate
     hooks-run:
         desc: Run pre-commit
         cmds:

@@ -10,7 +10,7 @@ import (
 	"github.com/Excoriate/tftest/pkg/tfvars"
 	"github.com/Excoriate/tftest/pkg/utils"
 	"github.com/Excoriate/tftest/pkg/validation"
-	"github.com/gruntwork-io/terratest/modules/terraform"
+	"github.com/gruntwork-io/terratest/modules/terraform/v2"
 )
 
 // Options represents the configuration options for a Terraform scenario.
@@ -258,10 +258,11 @@ func NewWithOptions(t *testing.T, workdir string, opts ...OptFn) (*Client, error
 		return nil, err
 	}
 
-	c := &Client{}
+	c := &Client{t: t, Stg: &StageClient{}}
 
 	tfOptions := terraform.WithDefaultRetryableErrors(t, &terraform.Options{
 		TerraformDir: tfDir,
+		EnvVars:      o.envVars,
 		NoColor:      true,
 	})
 
@@ -280,7 +281,6 @@ func NewWithOptions(t *testing.T, workdir string, opts ...OptFn) (*Client, error
 	}
 
 	if len(o.vars) > 0 {
-		t.Logf("Setting Terraform variables: %v", o.vars)
 		tfOptions.Vars = o.vars
 	}
 

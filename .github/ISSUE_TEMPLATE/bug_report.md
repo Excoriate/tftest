@@ -1,47 +1,24 @@
 ---
-name: 🪲 Bug Report
-about: If something isn't working as expected on go-terradagger CLI.
-title: "[Bug Title]"
-labels: "bug"
+name: Bug report
+about: Show how a TFTest scenario or helper behaves differently than expected.
+labels: bug
 ---
 
-## 🪲 Describe the Bug
-Provide a clear explanation of the bug within the framework of go-terradagger CLI.
-Example: "go-terradagger crashes when attempting to provision a new resource through the `go-terradagger resource` command."
+# What happened?
 
-## ⚡️ Type of Bug
-Please select the type of bug you are reporting:
-- [ ] Command Error
-- [ ] Crash/Error Message
-- [ ] Installation Issue
-- [ ] Documentation Issue
-- [ ] Other (Please describe)
+For a vulnerability, [report it privately](https://github.com/Excoriate/tftest/security/advisories/new)
+instead of opening a public issue.
 
-## 🔬 Steps to Reproduce
-Detail out the steps to reproduce the bug.
-Example:
-1. Run the `terradagger tf` command.
-2. Define the resource parameters.
-3. Observe the crash/error message.
+What did you expect, and what did TFTest return or report instead?
 
-## 🔑 Expected Behavior
-Explain what you anticipated happening.
+## How can we reproduce it?
 
-## 🌚 Actual Behavior
-Describe what actually occurred given the steps.
-Example: "go-terradagger crashed and an error message was displayed."
+Include the smallest Go test, any required Terraform files and the command you
+ran. Which step failed: scenario setup, a Terraform stage or an assertion?
+Use synthetic values. Omit credentials, state, saved plans and sensitive logs.
 
-## 📷 Screenshots
-Include screenshots to better illustrate the bug, if necessary.
+## Environment
 
-## 🧰 Possible Solution
-Impart any insight on a potential bug fix, if possible.
-
-## 📝 Additional Context
-Include any relevant logs, error messages, or related information that would provide more context to the bug.
-
-## 🌪️ Impact
-Provide details on the scale and severity of the bug. This helps determine the urgency of the fix.
-
-## 📚 Related Documentation
-Include any relevant documentation/resources that correlate with the bug.
+- TFTest version or commit:
+- Go version and operating system:
+- Terraform and provider versions, if used:

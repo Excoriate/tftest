@@ -2,10 +2,12 @@ package scenario
 
 import (
 	"fmt"
+	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/Excoriate/tftest/pkg/tfdir"
-	test_structure "github.com/gruntwork-io/terratest/modules/test-structure"
+	"github.com/gruntwork-io/terratest/modules/teststructure/v2"
 )
 
 // SetupTerraformDirForParallelism sets up the Terraform directory for parallelism by copying
@@ -41,5 +43,19 @@ func SetupTerraformDirForParallelism(t *testing.T, tfDir string) (string, error)
 		return "", fmt.Errorf("failed to resolve test directory: %v", err)
 	}
 
-	return test_structure.CopyTerraformFolderToTemp(t, gitRepoRoot, testDirRelPathFromGitRepo), nil
+	return copyTerraformDir(t, gitRepoRoot, testDirRelPathFromGitRepo)
+}
+
+func copyTerraformDir(t *testing.T, root, module string) (string, error) {
+	// Terratest checks every component of the source path for hidden folders.
+	// A relative root keeps a parent such as .cache out of that filter.
+	cwd, err := os.Getwd()
+	if err != nil {
+		return "", err
+	}
+	relativeRoot, err := filepath.Rel(cwd, root)
+	if err != nil {
+		return "", err
+	}
+	return filepath.Abs(teststructure.CopyTerraformFolderToTemp(t, relativeRoot, module))
 }

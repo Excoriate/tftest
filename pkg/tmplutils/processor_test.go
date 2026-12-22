@@ -36,7 +36,7 @@ func TestProcessTemplFile(t *testing.T) {
 		{
 			name:         "Cannot create destination directory",
 			templatePath: filepath.Join(tempDir, "template"),
-			destPath:     "/invalid/path/dest",
+			destPath:     filepath.Join(tempDir, "template", "dest"),
 			expectError:  true,
 		},
 		{
@@ -48,7 +48,7 @@ func TestProcessTemplFile(t *testing.T) {
 		{
 			name:         "Cannot create destination file",
 			templatePath: filepath.Join(tempDir, "template"),
-			destPath:     "/invalid/path/dest",
+			destPath:     tempDir,
 			expectError:  true,
 		},
 		{
@@ -92,6 +92,9 @@ func TestProcessTemplFile(t *testing.T) {
 			// Check if error is expected
 			if tc.expectError {
 				assert.Error(t, err)
+				if tc.name == "Cannot create destination file" {
+					assert.ErrorContains(t, err, "failed to create destination file")
+				}
 			} else {
 				assert.NoError(t, err)
 			}

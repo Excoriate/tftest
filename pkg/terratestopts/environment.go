@@ -2,7 +2,7 @@ package terratestopts
 
 import (
 	"github.com/Excoriate/tftest/pkg/utils"
-	"github.com/gruntwork-io/terratest/modules/terraform"
+	"github.com/gruntwork-io/terratest/modules/terraform/v2"
 )
 
 // AddEnvVars adds the specified environment variables to the Terraform options.
@@ -21,6 +21,9 @@ import (
 //	updatedOptions := AddEnvVars(options, envVars)
 //	fmt.Printf("Updated Terraform options: %+v\n", updatedOptions)
 func AddEnvVars(options *terraform.Options, envVars map[string]string) *terraform.Options {
+	if options.EnvVars == nil && len(envVars) > 0 {
+		options.EnvVars = make(map[string]string, len(envVars))
+	}
 	for key, value := range envVars {
 		options.EnvVars[key] = value
 	}

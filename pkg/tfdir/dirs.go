@@ -3,11 +3,10 @@ package tfdir
 import (
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
-
-	"github.com/gruntwork-io/terratest/modules/git"
 )
 
 // GetRelativePathFromGitRepo returns the relative path to the Git repository root for the specified Terraform directory.
@@ -35,7 +34,11 @@ func GetRelativePathFromGitRepo(tfDir string, t *testing.T) (relativePath, repoR
 		return "", "", fmt.Errorf("tfDir is required")
 	}
 
-	repoRoot = git.GetRepoRoot(t)
+	output, err := exec.Command("git", "rev-parse", "--show-toplevel").Output()
+	if err != nil {
+		t.Fatalf("git rev-parse --show-toplevel: %v", err)
+	}
+	repoRoot = strings.TrimSpace(string(output))
 
 	t.Logf("The git repo root is %s", repoRoot)
 

@@ -1,20 +1,113 @@
-export NIXPKGS_ALLOW_UNFREE := "1"
+set minimum-version := '1.60.0'
+set default-list
+set shell := ['bash', '-eu', '-o', 'pipefail', '-c']
 
+# Verify each module like a downstream consumer, outside the local workspace.
+export GOWORK := 'off'
+
+[private]
 default:
-  @just --list
+    @just --list
 
-# Recipe to run your development environment commands
-dev:
-  @echo "Entering Nix development environment 🧰 ..."
-  @nix develop --impure --extra-experimental-features nix-command --extra-experimental-features flakes
+# Check contributor tools. Terraform is optional: only example needs it.
+doctor:
+    just --version
+    go version
+    go tool compile -V
+    @[[ "$(go tool compile -V)" == "compile version $(go env GOVERSION)" ]] || { echo 'Go and compiler versions differ. Check GOROOT and PATH.' >&2; exit 1; }
+    @[[ "$(go env CGO_ENABLED)" == 1 ]] || { echo 'Enable cgo and install a C compiler for race tests.' >&2; exit 1; }
+    golangci-lint version
 
-# Recipe to run pre-commit hooks
+# Check both modules without editing their sources or applying Terraform.
+ci: fmt-check tidy-check verify-deps vet lint test build
+
+# Run the library tests, including the race detector. No cloud account needed.
+test:
+    go test -mod=readonly -race -count=1 ./...
+
+# Compile the library and the example tests without running their lifecycle.
+build:
+    go build -mod=readonly ./...
+    go -C test/examples/simple test -mod=readonly -c -o /dev/null .
+
+# Check the library and the example test package for common Go mistakes.
+vet:
+    go vet -mod=readonly ./...
+    go -C test/examples/simple vet -mod=readonly ./...
+
+# Run the configured Go linters on the library.
+lint:
+    golangci-lint config verify
+    golangci-lint run --modules-download-mode=readonly ./...
+
+# Verify the downloaded module cache against its recorded hashes in both modules.
+verify-deps:
+    go mod verify
+    go -C test/examples/simple mod verify
+
+# Check dependency integrity only; this does not scan for vulnerabilities.
+security: verify-deps
+
+# Fail on unformatted Go or Just sources. Use `just fmt` to repair.
+fmt-check:
+    just --fmt --check
+    @files="$(gofmt -l pkg test/examples/simple)"; if [[ -n "$files" ]]; then printf 'Run just fmt:\n%s\n' "$files" >&2; exit 1; fi
+
+# Format Go sources and the justfile in place.
+fmt:
+    gofmt -w pkg test/examples/simple
+    just --fmt
+
+# Detect stale manifests and checksums without rewriting them.
+tidy-check:
+    go mod tidy -diff
+    go -C test/examples/simple mod tidy -diff
+
+# Refresh both modules and synchronize the development workspace. Review the diff.
+tidy:
+    go mod tidy
+    go -C test/examples/simple mod tidy
+    GOWORK="$PWD/go.work" go work sync
+
+# Run one real Terraform plan in a temporary directory (downloads hashicorp/random).
+example:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    command -v terraform >/dev/null || { echo 'Install Terraform to run just example.' >&2; exit 1; }
+    tmp=$(mktemp -d)
+    trap 'rm -rf -- "$tmp"' EXIT
+    fixture="$tmp/data/tf-random"
+    mkdir -p "$fixture" "$tmp/examples/simple"
+    cp test/data/tf-random/*.tf test/data/tf-random/.terraform.lock.hcl "$fixture/"
+    go -C test/examples/simple test -mod=readonly -c -o "$tmp/example.test" .
+    cd "$tmp/examples/simple"
+    unset TF_VAR_tags TF_VAR_is_enabled TF_VAR_random_length_string TF_VAR_random_special_characters TF_VAR_random_length_password
+    unset TF_DATA_DIR TF_CLI_ARGS TF_CLI_ARGS_init TF_CLI_ARGS_plan TF_CLI_ARGS_show TF_WORKSPACE
+    "$tmp/example.test" -test.v -test.run '^TestSpecificResourcesExpectedChanges$' -test.timeout 5m | tee "$tmp/result" | grep -v 'logger.go:.*: {'
+    grep -q '^--- PASS: TestSpecificResourcesExpectedChanges ' "$tmp/result"
+
+# Check the repository YAML, Markdown and links with pinned pre-commit hooks.
+repo-check:
+    pre-commit run yamllint --all-files
+    pre-commit run markdownlint --all-files
+    pre-commit run markdown-link-check --all-files
+
+# Run optional local Git hooks without installing them.
 precommit:
-  @echo "Running pre-commit hooks..."
-  pre-commit run --all-files
+    pre-commit run --all-files
 
-# Recipe to find an specific nix package.
-# Recipe to search for a specific nix package in fuzzy mode
+# Rebuild the square logo and GitHub social card from the banner (librsvg).
+brand:
+    rsvg-convert --export-id=logo --width=512 img/tftest-banner.svg --output=img/tftest-logo.png
+    rsvg-convert --export-id=logo --format=svg --width=256 img/tftest-banner.svg --output=img/tftest-logo.svg
+    rsvg-convert --page-width=1280 --page-height=640 --top=140 img/tftest-banner.svg --output=img/tftest-social.png
+
+# Open the optional Nix developer shell.
+[env('NIXPKGS_ALLOW_UNFREE', '1')]
+dev:
+    env -u GOWORK nix develop --impure --extra-experimental-features nix-command --extra-experimental-features flakes
+
+# Search the optional Nix environment by package name.
+[positional-arguments]
 nix-search pkg:
-  @echo "Searching for packages in nixpkgs..."
-  @nix search nixpkgs --json {{pkg}} --extra-experimental-features nix-command --extra-experimental-features flakes | jq -r 'to_entries[] | "\(.value.name) - \(.value.description)"'
+    nix search nixpkgs --json --extra-experimental-features nix-command --extra-experimental-features flakes -- "$1" | jq -r 'to_entries[] | "\(.value.name) - \(.value.description)"'

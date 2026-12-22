@@ -1,17 +1,17 @@
 package scenario
 
 import (
+	"context"
 	"fmt"
+	"path/filepath"
 	"reflect"
 	"strconv"
 	"testing"
 
-	"github.com/gruntwork-io/terratest/modules/k8s"
-	"github.com/stretchr/testify/assert"
-
+	"github.com/gruntwork-io/terratest/modules/k8s/v2"
+	"github.com/gruntwork-io/terratest/modules/terraform/v2"
 	tfjson "github.com/hashicorp/terraform-json"
-
-	"github.com/gruntwork-io/terratest/modules/terraform"
+	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
@@ -27,7 +27,9 @@ const (
 	ShouldBeEqual
 )
 
-// JSONPathTestCases represents the test cases for JSON path assertions.
+// JSONPathTestCases describes a JSONPath assertion. A slice expectation compares
+// the complete selector result (use []any for wildcard matches). A scalar
+// expectation applies TestType to the first match; a missing match fails.
 type JSONPathTestCases struct {
 	TestName           string
 	ExpectedValue      interface{}
@@ -54,11 +56,25 @@ type Stage interface {
 	PlanAndAssertJSONWithJSONPath(t *testing.T, options *terraform.Options, testCases []JSONPathTestCases)
 }
 
+// A saved plan is required by terraform show, but must not leak into a later apply.
+func planOptions(t *testing.T, options *terraform.Options) *terraform.Options {
+	if options.PlanFilePath != "" {
+		return options
+	}
+	local := *options
+	local.PlanFilePath = filepath.Join(t.TempDir(), "plan.tfplan")
+	return &local
+}
+
+func planAndShow(t *testing.T, options *terraform.Options) *terraform.PlanStruct {
+	t.Helper()
+	return terraform.InitAndPlanAndShowWithStructContext(t, context.Background(), planOptions(t, options))
+}
+
 // CheckResourcesChanges checks if the specified resources have the expected changes
 // The check function is used to determine if the resource has the expected change
 func (c *StageClient) CheckResourcesChanges(t *testing.T, options *terraform.Options, resources []string, check func(tfjson.Actions) bool, failMsg string) {
-	out, err := terraform.InitAndPlanAndShowWithStructE(t, options)
-	require.NoErrorf(t, err, "Failed to plan terraform: %s", out)
+	out := planAndShow(t, options)
 
 	resourceFound := make(map[string]bool)
 	for _, resource := range resources {
@@ -82,7 +98,7 @@ func (c *StageClient) CheckResourcesChanges(t *testing.T, options *terraform.Opt
 //   - t: The testing instance.
 //   - options: The Terraform options.
 func (c *StageClient) DestroyStage(t *testing.T, options *terraform.Options) {
-	out, err := terraform.DestroyE(t, options)
+	out, err := terraform.DestroyContextE(t, context.Background(), options)
 	require.NoErrorf(t, err, "Failed to destroy terraform: %s", out)
 }
 
@@ -92,7 +108,7 @@ func (c *StageClient) DestroyStage(t *testing.T, options *terraform.Options) {
 //   - t: The testing instance.
 //   - options: The Terraform options.
 func (c *StageClient) PlanStage(t *testing.T, options *terraform.Options) {
-	out, err := terraform.InitAndPlanE(t, options)
+	out, err := terraform.InitAndPlanContextE(t, context.Background(), options)
 	require.NoErrorf(t, err, "Failed to plan terraform: %s", out)
 }
 
@@ -102,7 +118,7 @@ func (c *StageClient) PlanStage(t *testing.T, options *terraform.Options) {
 //   - t: The testing instance.
 //   - options: The Terraform options.
 func (c *StageClient) ApplyStage(t *testing.T, options *terraform.Options) {
-	out, err := terraform.InitAndApplyE(t, options)
+	out, err := terraform.InitAndApplyContextE(t, context.Background(), options)
 	require.NoErrorf(t, err, "Failed to apply terraform: %s", out)
 }
 
@@ -113,8 +129,7 @@ func (c *StageClient) ApplyStage(t *testing.T, options *terraform.Options) {
 //   - options: The Terraform options.
 //   - expectedChanges: The expected number of changes.
 func (c *StageClient) PlanStageWithExpectedChanges(t *testing.T, options *terraform.Options, expectedChanges int) {
-	out, err := terraform.InitAndPlanAndShowWithStructE(t, options)
-	require.NoErrorf(t, err, "Failed to plan terraform: %s", out)
+	out := planAndShow(t, options)
 
 	for _, change := range out.RawPlan.ResourceChanges {
 		if change.Change.Actions.Create() {
@@ -134,8 +149,7 @@ func (c *StageClient) PlanStageWithExpectedChanges(t *testing.T, options *terraf
 //   - expectedDeletes: The expected number of deletions.
 //   - expectedUpdates: The expected number of updates.
 func (c *StageClient) PlanStageWithDetailedExpectedChanges(t *testing.T, options *terraform.Options, expectedAdds, expectedDeletes, expectedUpdates int) {
-	planStruct, err := terraform.InitAndPlanAndShowWithStructE(t, options)
-	require.NoErrorf(t, err, "Failed to plan terraform: %s", planStruct)
+	planStruct := planAndShow(t, options)
 
 	actualAdds, actualDeletes, actualUpdates := 0, 0, 0
 	for _, change := range planStruct.RawPlan.ResourceChanges {
@@ -160,10 +174,8 @@ func (c *StageClient) PlanStageWithDetailedExpectedChanges(t *testing.T, options
 //   - t: The testing instance.
 //   - options: The Terraform options.
 func (c *StageClient) PlanStageWithAnySortOfChanges(t *testing.T, options *terraform.Options) {
-	out, err := terraform.InitAndPlanAndShowWithStructE(t, options)
-	require.NoErrorf(t, err, "Failed to plan terraform: %s", out)
-	require.NotEmptyf(t, out.RawPlan.ResourceChanges, "No changes found: %s", out)
-	require.Truef(t, len(out.RawPlan.ResourceChanges) > 0, "No changes found: %s", out)
+	out := planAndShow(t, options)
+	require.True(t, planHasChanges(out.RawPlan.ResourceChanges), "No changes found")
 }
 
 // PlanStageExpectedNoChanges plans the Terraform stage and expects no changes.
@@ -172,9 +184,17 @@ func (c *StageClient) PlanStageWithAnySortOfChanges(t *testing.T, options *terra
 //   - t: The testing instance.
 //   - options: The Terraform options.
 func (c *StageClient) PlanStageExpectedNoChanges(t *testing.T, options *terraform.Options) {
-	out, err := terraform.InitAndPlanAndShowWithStructE(t, options)
-	require.NoErrorf(t, err, "Failed to plan terraform: %s", out)
-	require.Emptyf(t, out.RawPlan.ResourceChanges, "Changes found: %s", out)
+	out := planAndShow(t, options)
+	require.False(t, planHasChanges(out.RawPlan.ResourceChanges), "Unexpected changes found")
+}
+
+func planHasChanges(changes []*tfjson.ResourceChange) bool {
+	for _, change := range changes {
+		if !change.Change.Actions.NoOp() {
+			return true
+		}
+	}
+	return false
 }
 
 // PlanWithSpecificResourcesThatWillChange plans the Terraform stage and checks that the specified resources will change.
@@ -184,24 +204,11 @@ func (c *StageClient) PlanStageExpectedNoChanges(t *testing.T, options *terrafor
 //   - options: The Terraform options.
 //   - resources: A list of resource addresses that are expected to change.
 func (c *StageClient) PlanWithSpecificResourcesThatWillChange(t *testing.T, options *terraform.Options, resources []string) {
-	out, err := terraform.InitAndPlanAndShowWithStructE(t, options)
-	require.NoErrorf(t, err, "Failed to plan terraform: %s", out)
+	out := planAndShow(t, options)
 
-	resourceChangeFound := make(map[string]bool)
+	changed := changedResources(out.RawPlan.ResourceChanges)
 	for _, resource := range resources {
-		resourceChangeFound[resource] = false
-	}
-
-	for _, change := range out.RawPlan.ResourceChanges {
-		if _, exists := resourceChangeFound[change.Address]; exists {
-			if change.Change.Actions.Create() || change.Change.Actions.Delete() || change.Change.Actions.Update() {
-				resourceChangeFound[change.Address] = true
-			}
-		}
-	}
-
-	for resource, changed := range resourceChangeFound {
-		require.Truef(t, changed, "Resource %s did not change but was expected to", resource)
+		require.Truef(t, changed[resource], "Resource %s did not change but was expected to", resource)
 	}
 }
 
@@ -212,25 +219,23 @@ func (c *StageClient) PlanWithSpecificResourcesThatWillChange(t *testing.T, opti
 //   - options: The Terraform options.
 //   - resources: A list of resource addresses that are expected not to change.
 func (c *StageClient) PlanWithSpecificResourcesThatShouldNotChange(t *testing.T, options *terraform.Options, resources []string) {
-	out, err := terraform.InitAndPlanAndShowWithStructE(t, options)
-	require.NoErrorf(t, err, "Failed to plan terraform: %s", out)
+	out := planAndShow(t, options)
 
-	resourceChangeFound := make(map[string]bool)
+	changed := changedResources(out.RawPlan.ResourceChanges)
 	for _, resource := range resources {
-		resourceChangeFound[resource] = false
+		require.Falsef(t, changed[resource], "Resource %s changed but was expected not to", resource)
 	}
+}
 
-	for _, change := range out.RawPlan.ResourceChanges {
-		if _, exists := resourceChangeFound[change.Address]; exists {
-			if change.Change.Actions.Create() || change.Change.Actions.Delete() || change.Change.Actions.Update() {
-				resourceChangeFound[change.Address] = true
-			}
+func changedResources(changes []*tfjson.ResourceChange) map[string]bool {
+	changed := make(map[string]bool)
+	for _, change := range changes {
+		actions := change.Change.Actions
+		if actions.Create() || actions.Delete() || actions.Update() || actions.Replace() {
+			changed[change.Address] = true
 		}
 	}
-
-	for resource, changed := range resourceChangeFound {
-		require.Falsef(t, changed, "Resource %s changed but was expected not to", resource)
-	}
+	return changed
 }
 
 // PlanWithResourcesExpectedToBeCreated plans the Terraform stage and checks that the specified resources are expected to be created.
@@ -277,8 +282,7 @@ func (c *StageClient) PlanWithResourcesExpectedToBeUpdated(t *testing.T, options
 //   - variable: The name of the variable to check.
 //   - expectedValue: The expected value of the variable.
 func (c *StageClient) PlanWithSpecificVariableValueToExpect(t *testing.T, options *terraform.Options, variable, expectedValue string) {
-	out, err := terraform.InitAndPlanAndShowWithStructE(t, options)
-	require.NoErrorf(t, err, "Failed to plan terraform: %s", out)
+	out := planAndShow(t, options)
 
 	variableFromPlan, found := out.RawPlan.Variables[variable]
 	require.Truef(t, found, "Variable %s was not found in the plan", variable)
@@ -295,28 +299,32 @@ func (c *StageClient) PlanWithSpecificVariableValueToExpect(t *testing.T, option
 //   - options: The Terraform options.
 //   - testCases: An array of JSON path test cases.
 func (c *StageClient) PlanAndAssertJSONWithJSONPath(t *testing.T, options *terraform.Options, testCases []JSONPathTestCases) {
-	jsonPlan := terraform.InitAndPlanAndShow(t, options)
+	jsonPlan := terraform.InitAndPlanAndShowContext(t, context.Background(), planOptions(t, options))
 
 	for _, testCase := range testCases {
 		t.Run(testCase.TestName, func(t *testing.T) {
 			var result []interface{}
 			k8s.UnmarshalJSONPath(t, []byte(jsonPlan), testCase.JSONPathToCompare, &result)
-			assert.NotNil(t, result)
-
-			// if expected is slice then it's ok to compare entire slice
-			if reflect.TypeOf(testCase.ExpectedValue).Kind() == reflect.Slice {
-				assert.ObjectsAreEqual(testCase.ExpectedValue, result)
-			} else {
-				// work on the result[0]
-				t.Logf("result returned raw: %v", result)
-				v := result[0]
-				if !testCase.AllowDifferentType {
-					assert.Equal(t, reflect.TypeOf(testCase.ExpectedValue).Kind(), reflect.TypeOf(v).Kind())
-				}
-				applyTestType(t, testCase.TestType, v, testCase.ExpectedValue, fmt.Sprintf("JSONPATH query: %s", testCase.JSONPathToCompare))
-			}
+			assertJSONPathResult(t, testCase, result)
 		})
 	}
+}
+
+func assertJSONPathResult(t assert.TestingT, testCase JSONPathTestCases, result []interface{}) {
+	msg := fmt.Sprintf("JSONPATH query: %s", testCase.JSONPathToCompare)
+	if reflect.ValueOf(testCase.ExpectedValue).Kind() == reflect.Slice {
+		assert.Equal(t, testCase.ExpectedValue, result, msg)
+		return
+	}
+
+	if !assert.NotEmpty(t, result, msg) {
+		return
+	}
+	v := result[0]
+	if !testCase.AllowDifferentType {
+		assert.Equal(t, reflect.ValueOf(testCase.ExpectedValue).Kind(), reflect.ValueOf(v).Kind())
+	}
+	applyTestType(t, testCase.TestType, v, testCase.ExpectedValue, msg)
 }
 
 // applyTestType applies the specified test type to validate the actual value against the expected value.
@@ -327,7 +335,7 @@ func (c *StageClient) PlanAndAssertJSONWithJSONPath(t *testing.T, options *terra
 //   - actual: The actual value from the test.
 //   - expected: The expected value for the test.
 //   - additionalMessage: Additional message to include in the assertion.
-func applyTestType(t *testing.T, testType TestType, actual, expected interface{}, additionalMessage string) {
+func applyTestType(t assert.TestingT, testType TestType, actual, expected interface{}, additionalMessage string) {
 	switch testType {
 	case ShouldContain:
 		msg := fmt.Sprintf("Output did not contain the expected value. Expected: %v, Actual: %v, %s", expected, actual, additionalMessage)

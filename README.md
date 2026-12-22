@@ -1,138 +1,136 @@
-<h1 align="center">
-  <img alt="logo" src="img/tftest-logo.png" width="300px"/><br/>
-</h1>
-<p align="center">A collection of functions and common patterns to test <a href="https://www.terraform.io/">Terraform</a> code using <a href="https://golang.org/">Go</a>, and <a href="https://terratest.gruntwork.io">Terratest</a>.<br/><br/>
+# ![TFTest — Terraform testing in Go](img/tftest-banner.svg)
 
+**Will this plan change `random_id.this`?** TFTest lets you ask that question
+in a Go test. It wraps [Terratest](https://terratest.gruntwork.io/) so you
+can check a plan without writing a plan parser.
 
----
+- [Check inputs](#check-a-variable-without-running-terraform) without running Terraform.
+- [Check a real plan](#check-a-real-plan) with `just example`. It never applies the plan.
+- [Test the lifecycle](test/examples/simple/basic_options_test.go) with
+  `TestLifecycle`. This test **applies and destroys** resources.
 
-## Why 🤔
+This is a pre-1.0 Go library. [Fixture-free validation](https://github.com/Excoriate/tftest/issues/44)
+is a design proposal, not a shipped feature. Follow the [project board](https://github.com/users/Excoriate/projects/7)
+for progress.
 
-This library wraps Terratest to provide simplified functions for common testing patterns in Terraform modules.
-The **problem** that this library aims to solve is to make it so easy to write
-([terraform](https://www.terraform.io/)) tests that you don't need to be a profficient Go developer to write them.
+## Add TFTest to a Go module
 
-## Installation 🛠️
-
-Install it using [Go get](https://golang.org/cmd/go/#hdr-Add_dependencies_to_current_module_and_install_them):
+For the [published release](https://github.com/Excoriate/tftest/releases/tag/v0.0.17),
+run this in your own Go module:
 
 ```bash
-go get github.com/Excoriate/tftest
+go get github.com/Excoriate/tftest/pkg/scenario@v0.0.17
 ```
 
-### Pre-requisites 📋
+That release predates the Terratest v2 migration. To try the current code
+without changing an existing project, use the temporary module below.
 
-- [Go](https://golang.org/doc/install) >= 1.18
+### Migrating to Terratest v2
 
->**NOTE**: For the tools used in this project, please check the [Makefile](./Makefile), and the [Taskfile](./Taskfile.yml) files. You'll also need [pre-commit](https://pre-commit.com/) installed.
+This checkout uses **Terratest v2.0.0**. TFTest's own import path stays the same.
+If you only call `scenario.New` or `scenario.NewWithOptions` and pass their
+options directly to a stage, your code can stay as it is.
 
----
+If you construct `terraform.Options`, implement `scenario.Config` or
+`scenario.Stage`, or use `pkg/terratestopts`, update the import in every
+package that shares options with TFTest. The old and new types are not
+interchangeable.
 
-
-## Usage 🚀
-
-### Simple 'Plan' scenario
-
-```go
-package simple
-
-import (
-    "testing"
-    "github.com/stretchr/testify/assert"
-    "github.com/excoriate/tftest/pkg/scenario"
-)
-
-func TestSimpleOptionsPlanScenario(t *testing.T) {
-    s, err := scenario.New(t, "../../data/tf-random")
-    assert.NoErrorf(t, err, "Failed to create scenario: %s", err)
-
-    s.Stg.PlanStage(t, s.GetTerraformOptions())
-}
-
+```diff
+- import "github.com/gruntwork-io/terratest/modules/terraform"
++ import "github.com/gruntwork-io/terratest/modules/terraform/v2"
 ```
 
-### Expecting changes on plan time for certain resources
+To try the migration before a release, use a throwaway copy of your Go
+module. From that copy, point Go at the absolute path to this checkout:
 
-```go
-
-import (
-"testing"
-"github.com/stretchr/testify/assert"
-"github.com/excoriate/tftest/pkg/scenario"
-)
-
-
-func TestSpecificResourcesExpectedChanges(t *testing.T) {
-    s, err := scenario.New(t, "../../data/tf-random")
-    assert.NoErrorf(t, err, "Failed to create scenario: %s", err)
-
-    s.Stg.PlanWithSpecificResourcesThatWillChange(t, s.GetTerraformOptions(), []string{"random_id.this"})
-}
-
+```bash
+go mod edit -replace=github.com/Excoriate/tftest=/path/to/tftest
+go mod tidy
 ```
 
-### Full lifecycle (init, plan, destroy) scenario
+Compile your test package with `go test -c ./path/to/tests` before running
+any infrastructure scenarios. Keep the local `replace` out of commits.
+For other Terratest helpers, see the [upstream migration guide](https://terratest.gruntwork.io/docs/migrating-to-v2/overview/).
+
+## Check a variable without running Terraform
+
+This test creates a temporary Terraform module and checks that TFTest passes
+`replicas = 3` to Terratest. It tests the **input**, not the resulting plan.
+No Terraform binary, provider or cloud credentials are needed.
 
 ```go
+package example
+
 import (
-"testing"
-"github.com/stretchr/testify/assert"
-"github.com/excoriate/tftest/pkg/scenario"
+	"os"
+	"path/filepath"
+	"testing"
+
+	"github.com/Excoriate/tftest/pkg/scenario"
 )
 
-func TestLifecycle(t *testing.T) {
-    s, err := scenario.New(t, "../../data/tf-random")
-    assert.NoErrorf(t, err, "Failed to create scenario: %s", err)
+func TestReplicas(t *testing.T) {
+	dir := t.TempDir()
+	module := []byte(`variable "replicas" { type = number }`)
+	if err := os.WriteFile(filepath.Join(dir, "main.tf"), module, 0600); err != nil {
+		t.Fatal(err)
+	}
 
-    defer s.Stg.DestroyStage(t, s.GetTerraformOptions())
-
-    s.Stg.PlanStageWithAnySortOfChanges(t, s.GetTerraformOptions())
-    s.Stg.ApplyStage(t, s.GetTerraformOptions())
+	s, err := scenario.NewWithOptions(t, dir, scenario.WithVars(map[string]any{"replicas": 3}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := s.GetTerraformOptions().Vars["replicas"]; got != 3 {
+		t.Fatalf("replicas = %v, want 3", got)
+	}
 }
 ```
 
-### Expecting a variable that should have an expected value on Plan time
+With **Go 1.27.5**, start in the root of a TFTest checkout and switch to a
+temporary directory:
 
-```go
-import (
-"testing"
-"github.com/stretchr/testify/assert"
-"github.com/excoriate/tftest/pkg/scenario"
-)
-
-func TestWithVarOptionsValid(t *testing.T) {
-	workdir := "../../data/tf-random"
-	s, err := scenario.NewWithOptions(t, workdir,
-		scenario.WithVarFiles(workdir, "fixtures/override-random-password.tfvars"))
-
-	assert.NoErrorf(t, err, "Failed to create scenario: %s", err)
-
-	s.Stg.PlanWithSpecificVariableValueToExpect(t, s.GetTerraformOptions(), "random_length_password", "25")
-}
-
+```bash
+export CONSUMER_SOURCE="$PWD"
+cd "$(mktemp -d)"
 ```
 
-More examples will be added in the [examples](./test/examples) folder.
+These commands point a new Go module at the checkout, copy the test from
+this README and run it. Go may download dependencies on the first run.
 
----
+<!-- consumer-check: replicas where=outside -->
 
-## APIs 📚
+```bash
+go mod init example.com/check
+go mod edit -replace="github.com/Excoriate/tftest=$CONSUMER_SOURCE"
+sed -n '/^```go$/,/^```$/p' "$CONSUMER_SOURCE/README.md" | sed '1d;$d' > replicas_test.go
+go test -mod=mod -v
+```
 
-There are more API(s) available for the following common patterns:
+Look for `--- PASS: TestReplicas`. Change just the input to `2` and rerun
+`go test -v` to see `replicas = 2, want 3`. If TFTest reports no Terraform
+files, check that the directory you passed contains a `.tf` file.
 
-- [x] A strict validation of the **terraform directory** (it validates whether it's an actual terraform module, directory integrity and others).
-- [x] A strict validation of `terraform.tfvars` files.
-- [x] Cloud Provider API(s). Currently, [AWS](https://aws.amazon.com/) is supported.
+## Check a real plan
 
+Back in the checkout (`cd "$CONSUMER_SOURCE"`), `just example` runs an isolated plan against the
+[random provider fixture](test/data/tf-random/). It needs Terraform 1.6 or
+later and access to the provider. It does not apply the plan.
 
-## Roadmap 🗓️
-
-- [ ] Add more tests
-- [ ] Add a set of pre-defined error messages
-
->**Note**: This is still work in progress, however, I'll be happy to receive any feedback or contribution. Ensure you've read the [contributing guide](./CONTRIBUTING.md) before doing so.
-
+- [Basic scenarios](test/examples/simple/basic_options_test.go) use `scenario.New`
+  and `PlanStage`, then show how to check for changes to `random_id.this`.
+  **Do not run the whole suite for a plan-only check:** `TestLifecycle` applies
+  and destroys resources.
+- [Scenario options](test/examples/simple/with_options_test.go) show how to pass
+  variables or a `.tfvars` file and check the value in the plan.
+- [Stage methods](pkg/scenario/stage.go) check create, update and delete actions.
+  [Validation helpers](pkg/validation/) check module and variable file paths.
+  The [AWS adapter](pkg/cloudprovider/aws.go) is optional.
 
 ## Contributing
 
-Please read our [contributing guide](./CONTRIBUTING.md).
+Run `just` for the task menu or `just test` for unit tests without cloud access.
+See [Contributing](CONTRIBUTING.md) for setup and `just ci`.
+
+[Report a vulnerability privately](https://github.com/Excoriate/tftest/security/advisories/new)
+· [Security policy](SECURITY.md) · [Apache License 2.0](LICENSE)
