@@ -1,81 +1,36 @@
----
 repos:
-    - repo: https://github.com/adrienverge/yamllint.git
-      rev: v1.35.1
-      hooks:
-          - id: yamllint
-
-    - repo: https://github.com/jumanjihouse/pre-commit-hook-yamlfmt
-      rev: 0.2.3
-      hooks:
-          - id: yamlfmt
-
-    - repo: https://github.com/pre-commit/pre-commit-hooks
-      rev: v4.6.0
-      hooks:
-          - id: trailing-whitespace
-          - id: check-added-large-files
-          - id: check-case-conflict
-          - id: check-merge-conflict
-          - id: check-shebang-scripts-are-executable
-          - id: check-symlinks
-          - id: check-toml
-          - id: check-yaml
-          - id: check-json
-          - id: detect-private-key
-          - id: end-of-file-fixer
-          - id: pretty-format-json
-            args: [--autofix]
-
-    - repo: https://github.com/jumanjihouse/pre-commit-hooks
-      rev: 3.0.0
-      hooks:
-          - id: git-check
-          - id: git-dirty
-          - id: script-must-have-extension
-
-
-    - repo: https://github.com/gruntwork-io/pre-commit
-      rev: v0.1.23
-      hooks:
-          - id: shellcheck
-
-    - repo: https://github.com/mineiros-io/pre-commit-hooks
-      rev: v0.5.1
-      hooks:
-          - id: terraform-fmt
-            files: ^test/data/terraform/.+\.tf$
-          - id: terraform-validate
-            files: ^test/data/terraform/.+\.tf$
-
-    - repo: https://github.com/dnephin/pre-commit-golang
-      rev: v0.5.1
-      hooks:
-          - id: go-fmt
-            files: ^(pkg|cli|cmd)/(.*/)*.*\.go$
-#          - id: go-vet
-#            files: ^(pkg|cli|cmd)/(.*/)*.*\.go$
-          - id: go-build
-            files: ^(pkg|cli|cmd)/(.*/)*.*\.go$
-          - id: go-mod-tidy
-            files: ^(pkg|cli|cmd)/(.*/)*.*\.go$
-
-    - repo: https://github.com/igorshubovych/markdownlint-cli
-      rev: v0.39.0
-      hooks:
-          - id: markdownlint
-            args: [--fix, .]
-
-    - repo: https://github.com/tcort/markdown-link-check
-      rev: v3.12.1
-      hooks:
-          - id: markdown-link-check
-            args:
-                - -q
-                - --config=.markdown-link-check.json
-
-    - repo: https://github.com/golangci/golangci-lint
-      rev: v1.57.2
-      hooks:
-          - id: golangci-lint
-            args: [--config, .golangci.yml]
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # v6.0.0
+    hooks:
+      - id: check-added-large-files
+      - id: check-case-conflict
+      - id: check-merge-conflict
+      - id: check-shebang-scripts-are-executable
+      - id: check-symlinks
+      - id: check-toml
+      - id: check-yaml
+      - id: check-json
+      - id: detect-private-key
+  - repo: https://github.com/adrienverge/yamllint
+    rev: cba56bcde1fdd01c1deb3f945e69764c291a6530  # v1.38.0
+    hooks:
+      - id: yamllint
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: bf6d1792b8bc7f6cc93f10cc27735a4cb0c38e47  # v0.50.1
+    hooks:
+      - id: markdownlint
+        exclude: ^CHANGELOG.md$
+  - repo: https://github.com/tcort/markdown-link-check
+    rev: 275c27c5035a5b4a656fe0e21a4c1403c118c767  # v3.15.0
+    hooks:
+      - id: markdown-link-check
+        args: [-q, --config=.markdown-link-check.json]
+        exclude: ^CHANGELOG.md$
+  - repo: local
+    hooks:
+      - id: go-check
+        name: Go formatting, modules and lint
+        entry: just fmt-check tidy-check vet lint build
+        language: system
+        pass_filenames: false
+        files: '(^justfile$|\.(go|mod|sum|work)$)'

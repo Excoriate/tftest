@@ -8,7 +8,7 @@ dotenv: ['.env.{{.ENV}}.aws', '.env.{{.ENV}}.terraform', '.env.{{.ENV}}.terragru
 
 includes:
     precommit:
-        taskfile: ./taskfiles/taskfile.precommit.yml
+        taskfile: ./taskfiles/Taskfile.precommit.yml
     tf:
         taskfile: ./taskfiles/Taskfile.terraform.yml
     golang:
@@ -23,11 +23,6 @@ tasks:
         cmds:
             - task: precommit:hooks-run
     go-ci:
-        desc: Execute all the go CI tasks in the pkg/root module.
-        dir: cli
+        desc: Check both Go modules (same as just ci)
         cmds:
-            - task: golang:go-tidy
-            - task: golang:go-fmt
-            - task: golang:go-vet
-            - task: golang:go-lint
-            - task: golang:go-test
+            - just ci
