@@ -1,14 +1,13 @@
 # ![TFTest — Terraform testing in Go](img/tftest-banner.svg)
 
-**Will this plan replace a resource I meant to keep?** TFTest lets you ask
-that question in a Go test. It wraps [Terratest](https://terratest.gruntwork.io/)
-so you can check a plan without writing a plan parser.
+**Will this plan change `random_id.this`?** TFTest lets you ask that question
+in a Go test. It wraps [Terratest](https://terratest.gruntwork.io/) so you
+can check a plan without writing a plan parser.
 
-| What you want to check | Where to start | Runs Terraform? |
-| --- | --- | --- |
-| Which inputs reach Terratest? | [Build a scenario](#check-a-variable-without-running-terraform) | No |
-| Which resources will change? | [Check a plan](#check-a-real-plan) with `just example` | Plan only |
-| Does the module deploy and tear down? | [TestLifecycle](test/examples/simple/basic_options_test.go) | **Applies and destroys** |
+- [Check inputs](#check-a-variable-without-running-terraform) without running Terraform.
+- [Check a real plan](#check-a-real-plan) with `just example`. It never applies the plan.
+- [Test the lifecycle](test/examples/simple/basic_options_test.go) with
+  `TestLifecycle`. This test **applies and destroys** resources.
 
 This is a pre-1.0 Go library. [Fixture-free validation](https://github.com/Excoriate/tftest/issues/44)
 is a design proposal, not a shipped feature. Follow the [project board](https://github.com/users/Excoriate/projects/7)
@@ -42,9 +41,17 @@ interchangeable.
 + import "github.com/gruntwork-io/terratest/modules/terraform/v2"
 ```
 
-With your Go module pointing at this checkout, run `go mod tidy` and compile
-your tests before running any infrastructure scenarios. If you also use
-Terratest helpers directly, see the [upstream migration guide](https://terratest.gruntwork.io/docs/migrating-to-v2/overview/).
+To try the migration before a release, use a throwaway copy of your Go
+module. From that copy, point Go at the absolute path to this checkout:
+
+```bash
+go mod edit -replace=github.com/Excoriate/tftest=/path/to/tftest
+go mod tidy
+```
+
+Compile your test package with `go test -c ./path/to/tests` before running
+any infrastructure scenarios. Keep the local `replace` out of commits.
+For other Terratest helpers, see the [upstream migration guide](https://terratest.gruntwork.io/docs/migrating-to-v2/overview/).
 
 ## Check a variable without running Terraform
 
