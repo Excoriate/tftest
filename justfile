@@ -9,7 +9,7 @@ export GOWORK := 'off'
 default:
     @just --list
 
-# Check contributor tools. Terraform is optional: only example and plans need it.
+# Check contributor tools. Terraform is optional: needed for plans, example and tf-fmt-check.
 doctor:
     just --version
     go version
@@ -19,7 +19,7 @@ doctor:
     golangci-lint version
 
 # Check both modules without editing their sources or applying Terraform.
-ci: fmt-check tidy-check verify-deps vet lint test build
+ci: fmt-check tidy-check verify-deps vet lint test build contracts docs-test
 
 # Run the library tests, including the race detector. No cloud account needed.
 test:
@@ -27,11 +27,24 @@ test:
 
 # Build the standalone TFTest CLI in bin/.
 cli:
-    go build -mod=readonly -o bin/tftest ./cmd/tftest
+    go build -buildvcs=false -mod=readonly -o bin/tftest ./cmd/tftest
 
 # Exercise every offline example, including intentional negative controls.
 contracts: cli
     bash examples/check.sh ./bin/tftest
+
+# Test the documented Go and CLI quickstarts as external consumers.
+docs-test: cli
+    bash scripts/check-consumer.sh
+
+# Verify a published version via the public Go proxy, without a local replace.
+[positional-arguments]
+check-release tag:
+    bash scripts/check-consumer.sh "$1"
+
+# Check formatting in the bundled Terraform examples (no init).
+tf-fmt-check:
+    terraform fmt -check -recursive examples
 
 # Run passing and deliberately wrong cases with standalone Terraform (tested on 1.14.6).
 plans: cli
@@ -120,10 +133,9 @@ brand:
     rsvg-convert --export-id=logo --format=svg --width=256 img/tftest-banner.svg --output=img/tftest-logo.svg
     rsvg-convert --page-width=1280 --page-height=640 --top=140 img/tftest-banner.svg --output=img/tftest-social.png
 
-# Open the optional Nix developer shell.
-[env('NIXPKGS_ALLOW_UNFREE', '1')]
+# Add Nix-packaged checks to the host Go and Just toolchain.
 dev:
-    env -u GOWORK nix develop --impure --extra-experimental-features nix-command --extra-experimental-features flakes
+    env -u GOWORK nix --extra-experimental-features 'nix-command flakes' develop --no-write-lock-file
 
 # Search the optional Nix environment by package name.
 [positional-arguments]

@@ -1,28 +1,97 @@
 name: Release
 on:
-  push:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
     branches: [main, '[0-9]+.[0-9]+.x']
   workflow_dispatch:
+    inputs:
+      verify_tag:
+        description: Verify an existing stable Go tag without publishing
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-${{ github.event.workflow_run.head_branch || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
   release-please:
-    if: github.event_name == 'push' || (github.ref_protected && github.ref_type == 'branch')
+    if: >-
+      github.event_name == 'workflow_run' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.path == '.github/workflows/ci.yml' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
+      actions: read
       contents: write
       pull-requests: write
       issues: write
+    outputs:
+      tag: ${{ steps.release.outputs.tag_name }}
+      sha: ${{ steps.preflight.outputs.candidate }}
     steps:
-      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          target-branch: ${{ github.ref_name }}
+          persist-credentials: false
+      - name: Check release-please's pending merge, not just the latest push
+        id: preflight
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          TESTED: ${{ github.event.workflow_run.head_sha }}
+          CI_RUN: ${{ github.event.workflow_run.id }}
+        run: bash scripts/release-candidate.sh
+      - id: release
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        with:
+          skip-github-release: ${{ steps.preflight.outputs.candidate == '' }}
+          target-branch: ${{ github.event.workflow_run.head_branch }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+
+  consumer:
+    name: Verify published Go module and CLI ${{ needs.release-please.outputs.tag || inputs.verify_tag }}
+    needs: release-please
+    if: >-
+      always() && !cancelled() &&
+      ((needs.release-please.result == 'success' && needs.release-please.outputs.tag != '') ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      TAG: ${{ needs.release-please.outputs.tag || inputs.verify_tag }}
+    steps:
+      - name: Resolve the published tag
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ needs.release-please.outputs.sha }}
+        run: |
+          semver='^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
+          [[ "$TAG" =~ $semver ]]
+          api="repos/$GITHUB_REPOSITORY"
+          gh api "$api/releases/tags/$TAG" | jq -e --arg tag "$TAG" '.tag_name==$tag and (.draft or .prerelease | not)'
+          sha=$(gh api "$api/commits/$TAG" --jq .sha)
+          if [[ "$GITHUB_EVENT_NAME" == workflow_run ]]; then
+            [[ "$EXPECTED" == "$sha" ]]
+          else
+            gh api "$api/compare/$sha...main" | jq -e '.status == "ahead" or .status == "identical"'
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.source.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Test ${{ env.TAG }} at ${{ steps.source.outputs.sha }}
+        run: bash scripts/check-consumer.sh "$TAG"

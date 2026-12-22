@@ -8,7 +8,8 @@ reject it, without provisioning anything. This walkthrough uses one real
 repository root, not from this directory. The first six steps need only
 the CLI and these files. If you have only the CLI, [get the matching examples](../README.md#try-the-included-examples).
 Commands marked **intentional failure** are meant to be run one at
-a time. To check the expected exits automatically, run `bash examples/check.sh`.
+a time. To check the expected exits automatically, run `bash examples/check.sh`
+for the installed CLI or `just contracts` for this checkout.
 
 ## 1. Check the rule itself
 
