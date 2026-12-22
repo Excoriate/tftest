@@ -1,21 +1,132 @@
 # ![TFTest — Terraform testing in Go](img/tftest-banner.svg)
 
-**Will this plan change `random_id.this`?** TFTest lets you ask that question
-in a Go test. It wraps [Terratest](https://terratest.gruntwork.io/) so you
-can check a plan without writing a plan parser.
+**Did Terraform reject the name because it was invalid, or because the regex was broken?**
+Both can make `can(regex(...))` return `false`. TFTest checks the pattern first.
+Then it tests which values your module accepts, without running Terraform,
+installing a provider or writing a second module.
 
-- [Check inputs](#check-a-variable-without-running-terraform) without running Terraform.
-- [Check a real plan](#check-a-real-plan) with `just example`. It never applies the plan.
-- [Test the lifecycle](test/examples/simple/basic_options_test.go) with
-  `TestLifecycle`. This test **applies and destroys** resources.
+Use the **CLI** for a quick check or call the same checks from **Go**.
+For questions like “Will this plan change `random_id.this`?”, TFTest wraps
+[Terratest](https://terratest.gruntwork.io/) so you don't need a plan parser.
 
-This is a pre-1.0 Go library. [Fixture-free validation](https://github.com/Excoriate/tftest/issues/44)
-is a design proposal, not a shipped feature. Follow the [project board](https://github.com/users/Excoriate/projects/7)
-for progress.
+[Run the examples](examples/README.md) · [CLI and YAML reference](docs/reference.md) ·
+[How it works](docs/architecture.md) · [Go and Terratest](#add-tftest-to-a-go-module)
+
+## Install the CLI
+
+```bash
+brew install excoriate/tap/tftest
+tftest version
+```
+
+The [Homebrew formula](https://github.com/Excoriate/homebrew-tap/blob/main/Formula/tftest.rb)
+builds a checksum-pinned preview from source. It needs network access and Go
+at install time. The offline checks need neither at run time.
+
+To build this checkout instead, use Go 1.27.5 from the repository root:
+
+```bash
+GOWORK=off go build -mod=readonly -o bin/tftest ./cmd/tftest
+export PATH="$PWD/bin:$PATH"
+tftest --help
+```
+
+## Catch a broken pattern
+
+Try this in any directory. The missing `]` is deliberate.
+
+```bash
+tftest lint - <<'HCL'
+variable "name" {
+  type = string
+  validation {
+    condition     = can(regex("[", var.name))
+    error_message = "Use lowercase letters."
+  }
+}
+HCL
+```
+
+Look for `ERROR pattern name: Invalid regex pattern: missing closing ]` and
+exit **1**. Replace `"["` with `"^[a-z]+$"` and run it again. The pattern now
+passes. That tells you it compiles, not that it accepts the right names.
+
+## Try the included examples
+
+If you installed with Homebrew and don't have the source, these commands
+create a fresh checkout of the [preview](https://github.com/Excoriate/tftest/tree/c184423167e2cf4ba31aac3ed48ef37b8997a1d4/examples)
+that the formula builds. Skip this step if you already have the examples.
+
+```bash
+git clone --no-checkout https://github.com/Excoriate/tftest.git tftest-preview
+cd tftest-preview
+git switch --detach c184423167e2cf4ba31aac3ed48ef37b8997a1d4
+```
+
+### Find a test that would miss a breaking change
+
+In [the names module](examples/names/variables.tf), a name must contain
+3 to 8 lowercase letters. From the root of this checkout:
+
+```bash
+tftest test inputs examples/names
+tftest coverage examples/names
+tftest mutate examples/names
+```
+
+The [five cases](examples/names/tftest.yaml) pass. Now try
+`tftest mutate --suite examples/weak.yaml`. The smaller suite accepts
+`demo` and rejects `ABCD` and `ab`. It still passes if the minimum changes
+from 3 to 4. Only a name right at that edge, such as `abc`, exposes the change.
+
+![CLI recording: detect a malformed regex, check five names, probe both limits, then catch two changes a weaker suite missed](img/tftest-demo.gif)
+
+[Follow the recording in text](examples/README.md) or run
+`bash examples/check.sh` to verify the offline examples, including the
+intentional failures.
+
+## Choose a check
+
+- **Read the module:** `inspect` lists declarations. `lint` checks patterns
+  and defaults. Neither runs Terraform.
+- **Test inputs:** `test inputs` checks examples and optional rejection
+  messages. `boundaries` shows what happens near a limit. `property` tests
+  a range you specify independently.
+- **Test your tests:** `coverage` finds rules with missing cases. `mutate`
+  changes one rule at a time in memory. `compare` replays your cases against
+  a candidate module.
+- **Use Terraform:** `generate` prints plan-only tests **including case values**.
+  `test plan` runs them. [See the isolation limits](docs/reference.md#terraform-execution).
+- **Use Go:** [run the SDK example](examples/sdk/main.go), check
+  [options without Terraform](#check-a-variable-without-running-terraform)
+  or [a real plan](#check-a-real-plan) with `just example`. That recipe never
+  applies the plan. Select trusted tests only with `test go`:
+  [TestLifecycle](test/examples/simple/basic_options_test.go) **applies and
+  destroys resources.**
+
+Offline evaluation covers a [subset of Terraform](docs/reference.md#offline-evaluation).
+For checks, exit **0** means all passed, **1** means a failure or error,
+and **2** means incomplete evidence or no applicable checks. Use
+`--format json`, `junit` or `sarif` in automation. Don't ignore the exit code.
+
+TFTest is pre-1.0. The CLI and contract SDK described here are a preview,
+not part of v0.0.17. See [the original design question](https://github.com/Excoriate/tftest/issues/44)
+and the [project board](https://github.com/users/Excoriate/projects/7).
 
 ## Add TFTest to a Go module
 
-For the [published release](https://github.com/Excoriate/tftest/releases/tag/v0.0.17),
+To try the **contract SDK** in this checkout, run `go run ./examples/sdk`.
+See [the package map and call sequence](docs/architecture.md) before integrating
+the SDK into your tests.
+
+To use the **preview** in your own Go module, pin the same source revision
+as the Homebrew formula:
+
+```bash
+go get github.com/Excoriate/tftest/pkg/contract@c184423167e2
+```
+
+For the older **scenario API** in the [published release](https://github.com/Excoriate/tftest/releases/tag/v0.0.17),
 run this in your own Go module:
 
 ```bash

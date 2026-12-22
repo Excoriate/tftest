@@ -29,7 +29,7 @@ available. The unit tests need neither Terraform nor cloud credentials.
 1. Add a test that fails for the behavior you want to fix. Use temporary
    directories and synthetic values. Keep live providers out of unit tests.
 2. Make the smallest change that passes the test. Update the [README](README.md)
-   or [examples](test/examples/simple/) when the public API or its use changes.
+   or the [contract](examples/README.md) and [Terratest examples](test/examples/simple/) when the public API or its use changes.
 3. Run `just fmt` to format Go files and the `justfile`. If dependencies
    changed, run `just tidy` and review the changes to both modules and the
    Go workspace.
@@ -45,6 +45,13 @@ For the repository checks, install [pre-commit](https://pre-commit.com/) 4.7.0.
 `just precommit` runs all the hooks without installing them in Git. These
 commands download hook environments on first use.
 
+Run `just contracts` to build the CLI and check every offline example's
+exit code. CI runs it separately from `just ci`. To compare both example
+suites with Terraform, run `just plans` with a standalone Terraform binary
+on `PATH` (tested with 1.14.6). No provider is needed for these two modules.
+The final suite intentionally produces one error and one skipped run. The
+recipe checks both outcomes.
+
 For an optional Terraform plan, `just example` uses an isolated copy of the
 [random provider fixture](test/data/tf-random/). It needs Terraform 1.6 or later
 and access to the provider. Look for `--- PASS: TestSpecificResourcesExpectedChanges`.
@@ -59,6 +66,12 @@ and the illustration. Run `just brand` with `rsvg-convert` from librsvg
 [square PNG](img/tftest-logo.png) and [1280 × 640 social card](img/tftest-social.png).
 Review the exports before committing. GitHub's **Settings → General → Social
 preview** uses a separate upload of the social card.
+
+Rebuild the [recording](img/tftest-demo.gif) with `just demo`. It requires
+Python 3, `rsvg-convert` and ImageMagick 7 (`magick`). The [recorder](scripts/demo.py)
+runs the freshly built CLI, checks exit codes, removes repeated source
+locations and adds captions. Inspect all five scenes after changing command
+output. Fonts can vary across machines.
 
 ## Open a pull request
 
