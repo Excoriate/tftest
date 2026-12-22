@@ -1,29 +1,20 @@
 ---
-name: ⭐ Feature Request
-about: Propose a great feature for tftest
-title: "[Feature Title]"
-labels: "enhancement"
+name: Feature request
+about: Suggest a way to make a Terraform module easier to test in Go.
+labels: feature
 ---
 
-## 🌟 Feature Description
-Provide a clear and concise description of the feature you want to suggest.
-For example: "I'd love for the `go-tftest provision` command to support batch resource provisioning."
+# What do you want to test?
 
-## 🚀 What's the Benefit?
-Describe the benefit of implementing the feature from the user's perspective.
-For example: "This feature would speed up the infrastructure setup process by provisioning multiple resources in one command."
+Describe the module behavior you want to check. What is difficult with the
+current TFTest API?
 
-## 🛠️ Proposed Solution
-Propose a solution if you have one in mind. If not, just leave this section blank.
+## What would the test look like?
 
-## 💡 Possible Alternatives
-If applicable, describe any alternative solutions or features you've considered.
+Show a short Go example or describe the inputs and expected result. What
+should make the test fail? Use synthetic values only.
 
-## 🗺️ Example Scenario
-Describe an example where your proposed feature would be beneficial.
+## Alternatives
 
-## 📚 Any Relevant Documentation?
-Add any relevant documents or links that will help us understand the feature request better.
-
-## 🌞 Anything else you would like to add?
-Add any other context or screenshots about the feature request here!
+What do you do today? Link related issues or [project items](https://github.com/users/Excoriate/projects/7)
+if useful.
