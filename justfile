@@ -49,6 +49,7 @@ site-setup:
 # Build the official handbook with strict links. Run site-setup first.
 site:
     build/docs-env/bin/mkdocs build --strict -f website/mkdocs.yml
+    @grep -Fq 'aria-label="Search TFTest documentation"' dist/pages/tftest/index.html || { echo 'Check the search dialog override against the installed Material theme.' >&2; exit 1; }
 
 # Preview Pages at http://127.0.0.1:8000/tftest/ (Ctrl-C to stop).
 site-serve: site

@@ -1,5 +1,11 @@
 {% extends "base.html" %}
 
+{# Material names the search input but leaves its dialog unnamed. #}
+{% block header %}
+  {% set dialog = 'data-md-component="search" role="dialog"' %}
+  {{ super() | replace(dialog ~ '>', dialog ~ ' aria-label="Search TFTest documentation">') }}
+{% endblock %}
+
 {% block scripts %}
   {% if page and page.file.src_uri == "architecture.md" %}
     <script src="{{ 'assets/mermaid.min.js' | url }}"></script>
