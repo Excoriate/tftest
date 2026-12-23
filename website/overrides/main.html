@@ -11,4 +11,12 @@
     <script src="{{ 'assets/mermaid.min.js' | url }}"></script>
   {% endif %}
   {{ super() }}
+  <script>
+    // Material wraps each copy button in a nav, but it doesn't navigate.
+    window.addEventListener("load", () => {
+      document.querySelectorAll("pre > nav.md-code__nav").forEach(nav => {
+        nav.setAttribute("role", "presentation")
+      })
+    })
+  </script>
 {% endblock %}
