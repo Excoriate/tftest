@@ -39,7 +39,7 @@ func TestEvaluateOutcomes(t *testing.T) {
 		{"bad arity in can", `can(length(var.x, var.x))`, cty.StringVal("x"), false, "", diagnostic.Unknown, "expression"},
 		{"missing reference in try", `try(data.x, false)`, cty.StringVal("x"), false, "", diagnostic.Unknown, "expression"},
 		{"invalid pattern", `can(regex("[", var.x))`, cty.StringVal("secret"), false, "", diagnostic.Error, "pattern"},
-		{"dynamic pattern", `can(regex(var.x, "foo"))`, cty.StringVal("["), false, "", diagnostic.Unknown, "expression"},
+		{"dynamic pattern", `can(regex(var.x, "foo"))`, cty.StringVal("["), false, "", diagnostic.Unknown, "pattern"},
 		{"alltrue", `alltrue([var.x != "", length(var.x) == 1])`, cty.StringVal("x"), true, "", diagnostic.Pass, "match"},
 		{"try", `try(regex("^a", var.x), "") == ""`, cty.StringVal("b"), true, "", diagnostic.Pass, "match"},
 	}
@@ -47,7 +47,7 @@ func TestEvaluateOutcomes(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			m := evalModule(t, tt.expr)
 			r, truth := Evaluate(m, Case{Variable: "x", Value: tt.value, Accept: tt.accept, Message: tt.message})
-			if r.Status != tt.status || (r.Code != tt.code && !(tt.name == "dynamic pattern" && r.Code == "pattern")) {
+			if r.Status != tt.status || r.Code != tt.code {
 				t.Fatalf("got %#v", r)
 			}
 			if (r.Status == diagnostic.Unknown || r.Status == diagnostic.Error) && truth != nil {

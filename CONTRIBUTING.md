@@ -68,7 +68,7 @@ checkout, including deliberately wrong expectations. Both run in `just ci`.
 Hosted CI runs `bash scripts/test-release-candidate.sh` (requires jq and
 Bash) to check release selection without publishing. It checks Terraform formatting and runs plan-only examples.
 Reproduce those checks with `just tf-fmt-check plans` and a standalone Terraform binary
-on `PATH` (tested with 1.14.6). No provider is needed for these two modules.
+on `PATH` (tested with 1.17.3). No provider is needed for these two modules.
 The final suite intentionally produces one error and one skipped run. The
 recipe checks both outcomes.
 
@@ -94,7 +94,7 @@ Edit the Markdown in `docs/`, [the worked examples](examples/README.md) or
 this file. GitHub Pages builds those same files. No generated HTML belongs
 in a pull request.
 
-With Python 3.13, Just, curl, tar and shasum installed, run:
+With Python 3.15, Just, curl, tar and shasum installed, run:
 
 ```bash
 just site-setup

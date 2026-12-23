@@ -17,8 +17,12 @@ Want to try it without a checkout? [Install the CLI](#install-the-cli)
 and [catch a broken regex](#catch-a-broken-pattern) in one command.
 To test your own rules, start with [four example inputs](docs/cli.md#3-say-which-names-should-work).
 
+Using a coding agent? [Give it the TFTest skill](docs/cli.md#use-tftest-with-a-coding-agent)
+to check a module offline and explain failures without running a plan.
+
 ## Run TFTest in GitHub Actions
 
+Find [TFTest on GitHub Marketplace](https://github.com/marketplace/actions/tftest-terraform-input-contracts).
 After checking out a module with `tftest.yaml`, add this step to your job:
 
 ```yaml

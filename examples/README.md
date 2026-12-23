@@ -146,7 +146,7 @@ See [report fields and exit codes](../docs/reference.md#reports-and-exit-codes).
 
 ## 7. Check the same cases with Terraform
 
-Use a standalone Terraform binary on `PATH` (tested with 1.14.6). These two
+Use a standalone Terraform binary on `PATH` (tested with 1.17.3). These two
 modules don't use providers. **Generated HCL contains your input values.**
 Use synthetic data. Only run plans against code you trust.
 
@@ -161,7 +161,7 @@ a failure on `var.name` for `ab`. The two plan commands run Terraform in
 temporary directories. Look for 5 and 13 passes respectively.
 
 **Intentional failure:** `tftest test plan --suite examples/wrong.yaml`
-produces an error for the first case and skips the second on Terraform 1.14.6.
+produces an error for the first case and skips the second on Terraform 1.17.3.
 Fix the first error before interpreting the rest. Run `just plans` to check all
 three outcomes. See [what the runner copies](../docs/reference.md#terraform-execution).
 

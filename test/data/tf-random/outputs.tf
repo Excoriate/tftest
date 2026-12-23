@@ -1,32 +1,27 @@
 output "is_enabled" {
   value       = local.is_enabled
-  description = "Whether the module is enabled or not."
+  description = "The input flag echoed by the fixture."
 }
 
 output "tags_set" {
   value       = var.tags
-  description = "The tags set for the module."
+  description = "The input tags echoed by the fixture."
 }
 
-/*
--------------------------------------
-Custom outputs
--------------------------------------
-*/
 output "random_id" {
   value       = random_id.this
   description = "The random id generated."
 }
 
 output "random_password" {
-  value       = random_password.this
+  value       = random_password.this.result
   sensitive   = true
-  description = "The random pet generated."
+  description = "The generated password."
 }
 
 output "random_string" {
-  value       = random_string.this
-  description = "The random string generated."
+  value       = random_string.this.result
+  description = "The generated string."
 }
 
 output "random_uuid" {

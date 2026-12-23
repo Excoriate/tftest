@@ -122,7 +122,7 @@ cases use `expect_failures = [var.name]`, which identifies the variable,
 not a particular rule or message. Neither native command accepts `message`.
 
 `test plan` requires a standalone Terraform executable on `PATH` (tested
-with 1.14.6). Use trusted, self-contained modules with defaults for all
+with 1.17.3). Use trusted, self-contained modules with defaults for all
 other inputs. The CLI allows five minutes for the run.
 
 1. Copy regular root `.tf` files and the optional `.terraform.lock.hcl` into a

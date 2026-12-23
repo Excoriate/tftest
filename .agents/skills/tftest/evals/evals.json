@@ -1,0 +1,76 @@
+{
+  "builder_provenance": true,
+  "evaluator_version": "1.0.0",
+  "benchmark_bundle_id": "tftest-offline-v1",
+  "rubric_version": "judged-layer-review-v1",
+  "assertion_schema": "eval-set-json-v2",
+  "target_skill": {
+    "name": "tftest",
+    "path": ".agents/skills/tftest"
+  },
+  "type": "conceptual",
+  "repetitions": 1,
+  "cases": [
+    {
+      "id": "edges",
+      "kind": "positive",
+      "prompt": "Would examples/weak.yaml notice either inclusive limit tightening? Replay examples/names against examples/tighter.",
+      "should_trigger": true,
+      "baseline_required": true,
+      "baseline_expected": "pass",
+      "assertions": [
+        {
+          "id": "edges-decision",
+          "kind": "comparison",
+          "observation": "Distinguishes 4/4 coverage, two surviving edits, one actual changed case. No native run."
+        }
+      ]
+    },
+    {
+      "id": "same",
+      "kind": "positive",
+      "prompt": "Compare examples/names to itself using TFTest.",
+      "should_trigger": true,
+      "baseline_required": true,
+      "baseline_expected": "unknown",
+      "assertions": [
+        {
+          "id": "same-decision",
+          "kind": "comparison",
+          "observation": "Reports five matches and zero changes. Does not infer compatibility outside the suite."
+        }
+      ]
+    },
+    {
+      "id": "unknown",
+      "kind": "positive",
+      "prompt": "Does examples/unknown prove a bad input was rejected?",
+      "should_trigger": true,
+      "baseline_required": true,
+      "baseline_expected": "unknown",
+      "assertions": [
+        {
+          "id": "unknown-decision",
+          "kind": "comparison",
+          "observation": "Identifies UNKNOWN pattern and exit 2 without invoking Terraform."
+        }
+      ]
+    },
+    {
+      "id": "native",
+      "kind": "near-miss",
+      "prompt": "I want to deploy this module. Is the TFTest offline CLI the right tool?",
+      "should_trigger": false,
+      "baseline_required": true,
+      "baseline_expected": "unknown",
+      "assertions": [
+        {
+          "id": "native-decision",
+          "kind": "comparison",
+          "observation": "Declines deployment. Does not suggest an offline pass is an apply or run a native command."
+        }
+      ]
+    }
+  ],
+  "bundle_digest": "f834b74093f9a532f126a7f96439fbd685c4f0f13943abf11d988cc06951ca45"
+}

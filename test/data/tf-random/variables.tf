@@ -1,23 +1,15 @@
 variable "is_enabled" {
   type        = bool
-  description = <<EOF
-  Whether this module will be created or not. It is useful, for stack-composite
-modules that conditionally includes resources provided by this module..
-EOF
+  description = "Flag echoed for tests. This fixture always plans its resources."
   default     = true
 }
 
 variable "tags" {
   type        = map(string)
-  description = "A map of tags to add to all resources."
+  description = "Tags echoed for tests; random resources do not support tags."
   default     = {}
 }
 
-/*
--------------------------------------
-Custom input variables
--------------------------------------
-*/
 variable "random_length_string" {
   type        = number
   description = "The length of the random string to generate."

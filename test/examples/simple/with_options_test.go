@@ -9,6 +9,9 @@ import (
 	"github.com/Excoriate/tftest/pkg/scenario"
 )
 
+// Compile this consumer against Terratest v2 even when no lifecycle test runs.
+var _ func(*scenario.Client) *terraform.Options = (*scenario.Client).GetTerraformOptions
+
 func TestWithVarOptionsInvalid(t *testing.T) {
 	workdir := "../../data/tf-random"
 	_, err := scenario.NewWithOptions(t, workdir,
@@ -35,8 +38,7 @@ func TestWithVarsValid(t *testing.T) {
 
 	assert.NoErrorf(t, err, "Failed to create scenario: %s", err)
 
-	var options *terraform.Options = s.GetTerraformOptions()
-	s.Stg.PlanWithSpecificVariableValueToExpect(t, options, "random_length_password", "10")
+	s.Stg.PlanWithSpecificVariableValueToExpect(t, s.GetTerraformOptions(), "random_length_password", "10")
 }
 
 func TestWithParallelism(t *testing.T) {

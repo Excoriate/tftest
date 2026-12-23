@@ -1,31 +1,17 @@
 package utils
 
 import (
-	"io/ioutil"
 	"os"
 	"path/filepath"
 	"testing"
 )
 
 func TestIsValidDirE(t *testing.T) {
-	// Create a temporary directory to simulate a valid directory.
-	tempDir, err := ioutil.TempDir("", "testdir")
-	if err != nil {
-		t.Fatalf("Failed to create temporary directory: %v", err)
+	tempDir := t.TempDir()
+	tempFilePath := filepath.Join(tempDir, "not-a-directory")
+	if err := os.WriteFile(tempFilePath, nil, 0o600); err != nil {
+		t.Fatal(err)
 	}
-	defer func(path string) {
-		_ = os.RemoveAll(path)
-	}(tempDir) // Clean up after the test.
-
-	// Create a temporary file to simulate an invalid directory (not a directory).
-	tempFile, err := ioutil.TempFile("", "testfile")
-	if err != nil {
-		t.Fatalf("Failed to create temporary file: %v", err)
-	}
-	tempFilePath := tempFile.Name()
-	defer func(name string) {
-		_ = os.Remove(name)
-	}(tempFilePath) // Clean up after the test.
 
 	tests := []struct {
 		name    string
@@ -48,14 +34,7 @@ func TestIsValidDirE(t *testing.T) {
 }
 
 func TestDirExistAndHasContent(t *testing.T) {
-	// Reuse tempDir from the previous test setup.
-	tempDir, err := ioutil.TempDir("", "testdir")
-	if err != nil {
-		t.Fatalf("Failed to create temporary directory: %v", err)
-	}
-	defer func(path string) {
-		_ = os.RemoveAll(path)
-	}(tempDir) // Clean up after the test.
+	tempDir := t.TempDir()
 
 	tests := []struct {
 		name    string

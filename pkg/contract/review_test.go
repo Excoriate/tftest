@@ -1,20 +1,21 @@
 package contract
 
 import (
+	"testing"
+
 	"github.com/Excoriate/tftest/pkg/diagnostic"
 	"github.com/zclconf/go-cty/cty"
-	"testing"
 )
 
 func TestNoSuccessOnInvalidDeclaration(t *testing.T) {
-	m, ds := Parse("test.tf", []byte(`variable "x" {
+	_, ds := Parse("test.tf", []byte(`variable "x" {
  type = string
  defaut = "typo"
 }`))
 	if diagnostic.ExitCode(ds) != 1 {
 		t.Errorf("typo accepted: %v", ds)
 	}
-	m, ds = Parse("test.tf", []byte(`variable "x" {
+	m, ds := Parse("test.tf", []byte(`variable "x" {
  type = string
  validation {
    condition = can(regex("^ok$", var.x))

@@ -54,7 +54,7 @@ go build -buildvcs=false -mod=readonly -gcflags='all=-N -l' -o ./bin/tftest-debu
 ./bin/tftest-debug test inputs --suite examples/wrong.yaml
 ```
 
-Expect the same exit 1. If you have Delve (tested with 1.27.1) and local
+Expect the same exit 1. If you have Delve (tested with 1.28.0) and local
 debugging permissions, start a new session:
 
 ```bash

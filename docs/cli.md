@@ -70,8 +70,8 @@ tftest lint
 
 Look for a required string with **2 validations** and a valid pattern.
 Now change just
-`"^[a-z]+$"` to `"["` and rerun it. Look for an error with the location
-of the missing bracket. Restore the original pattern before moving on.
+`"^[a-z]+$"` to `"["` and rerun `tftest lint`. Expect `ERROR pattern` at the
+pattern, not a successful rejection. Restore the original pattern before moving on.
 
 ## 3. Say which names should work
 
@@ -112,9 +112,30 @@ set `module` relative to the YAML file and use `tftest test inputs --suite FILE`
 | 1 | A case failed or a check encountered an error | Read the first failure. Check the location, then the expectation. |
 | 2 | Evidence is missing or inconclusive | Check [supported expressions](reference.md#offline-evaluation). Verify unsupported behavior with Terraform. |
 
+If you see `name case 3 reject`, count accepted examples first, then
+rejected examples for that variable. In the suite above that's the first
+rejection. The location for a mismatch points to the variable declaration,
+not the YAML item. For `UNKNOWN expression`, check the whole validation
+block against the [supported functions](reference.md#offline-evaluation).
+`tftest --help` lists all commands; the [reference](reference.md) explains
+each flag.
+
 For a module with resources, remember that source checks don't plan or
 apply anything. Only run [execution commands](reference.md#terraform-execution)
 on trusted code. They can contact external services.
+
+## Use TFTest with a coding agent
+
+If your agent reads project skills from `.agents/skills/`, copy the
+[complete tftest folder](../.agents/skills/tftest/) there from a trusted
+checkout. Keep any existing skill of the same name. Start a new session
+with the CLI on its path. Otherwise, point your agent at
+[the instructions](../.agents/skills/tftest/SKILL.md) directly.
+
+Try: “Use TFTest on this module and its suite. Would the tests notice if
+the minimum length increased by one? Stay offline and don't edit files.”
+Look for the specific change the suite caught or missed, not just a
+coverage count. The skill doesn't install software or grant permissions.
 
 **Next:** [run the bundled examples](../examples/README.md) ·
 [run it on GitHub](guides/github-action.md) ·
