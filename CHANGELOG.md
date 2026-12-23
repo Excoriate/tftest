@@ -1,5 +1,39 @@
 # Changelog
 
+## [0.1.0](https://github.com/Excoriate/tftest/compare/v0.0.17...v0.1.0) (2026-12-23)
+
+
+### ⚠ BREAKING CHANGES
+
+* explicit *terraform.Options callers, interface implementations and helpers must use github.com/gruntwork-io/terratest/modules/terraform/v2. TFTest keeps its own import path.
+
+### Features
+
+* migrate public Terraform options and stage methods to Terratest v2 ([a429106](https://github.com/Excoriate/tftest/commit/a4291064fc8775daf6fea724fa3af0dc5b62aacb))
+* run Terraform input checks or install the CLI with GitHub Actions ([516b0d0](https://github.com/Excoriate/tftest/commit/516b0d0326f0b141a6c0d524fcf6421128c0ad43))
+* run Terraform input checks or install the CLI with GitHub Actions ([7bdb822](https://github.com/Excoriate/tftest/commit/7bdb82293bec073426de667f55e9d78874da3c80))
+* test Terraform input contracts offline and run explicit plan or Go tests ([c993226](https://github.com/Excoriate/tftest/commit/c99322602aa8ad9fe3f86fca80db361b593e751c))
+* test Terraform input contracts offline and run explicit plan or Go tests ([c184423](https://github.com/Excoriate/tftest/commit/c184423167e2cf4ba31aac3ed48ef37b8997a1d4)), refs [#44](https://github.com/Excoriate/tftest/issues/44)
+
+
+### Bug Fixes
+
+* copy parallel fixtures when the checkout has a hidden parent ([7f27b36](https://github.com/Excoriate/tftest/commit/7f27b36f7c37d092f412cc538a949006df401ae6))
+* initialize option-based stages and pass environment overrides without logging inputs ([2bbae9b](https://github.com/Excoriate/tftest/commit/2bbae9beac1e40c4b9695d224f6b39fc53ffe719))
+* isolate saved plans and enforce change and JSONPath assertions ([cc62f0a](https://github.com/Excoriate/tftest/commit/cc62f0adc2fbd06c467eaaf3a3e3922bd52b0e2c))
+* keep structured action reports out of workflow logs ([5293461](https://github.com/Excoriate/tftest/commit/52934614687f95a849597193003c84197aeb0786))
+* verify released Go and CLI examples and replace Task with Just ([fddea8a](https://github.com/Excoriate/tftest/commit/fddea8ac75701a3eb939432a2654d9abfd457b1a))
+* verify released Go and CLI examples and replace Task with Just ([ace4d8f](https://github.com/Excoriate/tftest/commit/ace4d8fd7491a188a265b4f148bc62a6b61f7ca1))
+
+
+### Docs
+
+* introduce the TFTest mark, banner and feature guide ([08dd007](https://github.com/Excoriate/tftest/commit/08dd007452adcaa93c8e8144f3f3a78c3cdc804f))
+* match the plan example and show how to try the v2 checkout ([f1e1f4c](https://github.com/Excoriate/tftest/commit/f1e1f4c4bf93542225cf02792aee8b72af5901ac))
+* remove a stray filename from the Apache license heading ([91fe3cf](https://github.com/Excoriate/tftest/commit/91fe3cf151df305d64cad4e22b846c96a59a5228))
+* show the released import and a runnable local Go consumer ([2c388b2](https://github.com/Excoriate/tftest/commit/2c388b2a36e24242275233e2df8ba25edaeeae4e))
+* walk through Terraform input rules, test strength and execution limits ([27ac31e](https://github.com/Excoriate/tftest/commit/27ac31e3a5bc75a3ade488d660c0504d4748e582))
+
 ## [0.0.17](https://github.com/Excoriate/tftest/compare/v0.0.16...v0.0.17) (2024-05-31)
 
 
