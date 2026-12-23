@@ -54,4 +54,8 @@ TFTEST_FORMAT=text
 TFTEST_PATH=''
 run 0
 test -z "$report"
-test "$("$(cat "$GITHUB_PATH")/tftest" version)" = 'tftest v0.1.0'
+cli="$(cat "$GITHUB_PATH")/tftest"
+test "$("$cli" version)" = "tftest $TFTEST_REF"
+test ! -e .agents
+"$cli" skills install
+cmp .agents/skills/tftest/SKILL.md "$GITHUB_ACTION_PATH/.agents/skills/tftest/SKILL.md"

@@ -9,6 +9,8 @@ providers or cloud account required.
 
 - **[From the terminal](cli.md)** — install the CLI, copy a tiny module and
   test four names. Remove one case to see which breaking change goes unnoticed.
+- **[With a coding agent](guides/agent-skill.md)** — install the bundled skill
+  and ask whether your suite would catch a tighter limit.
 - **[From Go](go.md)** — write a test with `testing.T`, then deliberately
   expect the wrong result. You'll see which case failed and why.
 - **[In GitHub Actions](guides/github-action.md)** — try a workflow without

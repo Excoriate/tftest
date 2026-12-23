@@ -88,7 +88,7 @@ vet:
 # Run the configured Go linters on the library.
 lint:
     golangci-lint config verify
-    golangci-lint run --modules-download-mode=readonly ./...
+    golangci-lint run --modules-download-mode=readonly ./... ./.agents/skills
 
 # Verify the downloaded module cache against its recorded hashes in both modules.
 verify-deps:
@@ -101,11 +101,11 @@ security: verify-deps
 # Fail on unformatted Go or Just sources. Use `just fmt` to repair.
 fmt-check:
     just --fmt --check
-    @files="$(gofmt -l cmd internal pkg examples/sdk test/examples/simple)"; if [[ -n "$files" ]]; then printf 'Run just fmt:\n%s\n' "$files" >&2; exit 1; fi
+    @files="$(gofmt -l cmd internal pkg .agents/skills/embed.go examples/sdk test/examples/simple)"; if [[ -n "$files" ]]; then printf 'Run just fmt:\n%s\n' "$files" >&2; exit 1; fi
 
 # Format Go sources and the justfile in place.
 fmt:
-    gofmt -w cmd internal pkg examples/sdk test/examples/simple
+    gofmt -w cmd internal pkg .agents/skills/embed.go examples/sdk test/examples/simple
     just --fmt
 
 # Detect stale manifests and checksums without rewriting them.

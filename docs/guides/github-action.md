@@ -105,7 +105,8 @@ the report to a temporary runner file and log only the exit status. The
 Action uploads no artifacts. Only print fields you're comfortable sharing.
 
 `command: install` takes no additional inputs. It puts the binary on PATH
-for later steps. Use it for other commands such as `tftest compare` or
+for later steps. It doesn't install the [coding agent skill](agent-skill.md).
+Use it for other commands such as `tftest compare` or
 `tftest property`. Only run [plans and Go tests](../reference.md#terraform-execution)
 on trusted code. They can contact services and run code with the job's access.
 

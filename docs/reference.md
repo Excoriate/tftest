@@ -5,6 +5,19 @@ Use `tftest --help` for the command list and `tftest version` to identify a
 build. Homebrew sets the version at build time. Go installs report the
 embedded module version. A local `just cli` build reports `dev`.
 
+## Agent skill installer
+
+`tftest skills install [--agent NAME] [--global] [--dry-run]` writes the
+bundled skill under the current directory. `--agent` selects `codex`
+(default), `claude`, `copilot` or `cursor`. `--global` uses your home directory
+instead. `--dry-run` checks the destination without writing. No positional
+path or report format is accepted.
+
+Exit 0 prints a preview, a successful install or an existing match to
+stdout. Exit 1 reports a usage error, conflict or filesystem error on
+stderr. See [destinations and recovery](guides/agent-skill.md#choose-a-destination)
+or run `tftest skills --help`.
+
 ## Select the source
 
 Run `tftest COMMAND [PATH] [flags]`. The default path is the current directory.

@@ -48,6 +48,7 @@ nav:
   - Start here: README.md
   - First checks:
       - CLI quickstart: cli.md
+      - Coding agent skill: guides/agent-skill.md
       - Go quickstart: go.md
       - GitHub Actions: guides/github-action.md
   - Testing modules:

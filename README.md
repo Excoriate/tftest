@@ -2,7 +2,7 @@
 
 [![Latest stable release](https://img.shields.io/github/v/release/Excoriate/tftest?label=release&color=7452c7)](https://github.com/Excoriate/tftest/releases/latest) [![CI on main](https://github.com/Excoriate/tftest/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/Excoriate/tftest/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush) [![Go Reference](https://pkg.go.dev/badge/github.com/Excoriate/tftest/pkg/contract.svg)](https://pkg.go.dev/github.com/Excoriate/tftest/pkg/contract)
 
-**[Documentation](https://excoriate.github.io/tftest/)** · [CLI quickstart](docs/cli.md) · [Go quickstart](docs/go.md) · [GitHub Actions](docs/guides/github-action.md) · [Examples](examples/README.md)
+**[Documentation](https://excoriate.github.io/tftest/)** · [CLI quickstart](docs/cli.md) · [Agent skill](docs/guides/agent-skill.md) · [Go quickstart](docs/go.md) · [GitHub Actions](docs/guides/github-action.md) · [Examples](examples/README.md)
 
 **Did Terraform reject the name because it was invalid, or because the regex was broken?**
 Both can make `can(regex(...))` return `false`. TFTest checks the pattern first.
@@ -17,7 +17,7 @@ Want to try it without a checkout? [Install the CLI](#install-the-cli)
 and [catch a broken regex](#catch-a-broken-pattern) in one command.
 To test your own rules, start with [four example inputs](docs/cli.md#3-say-which-names-should-work).
 
-Using a coding agent? [Give it the TFTest skill](docs/cli.md#use-tftest-with-a-coding-agent)
+Using a coding agent? [Install the TFTest skill](#install-the-agent-skill)
 to check a module offline and explain failures without running a plan.
 
 ## Run TFTest in GitHub Actions
@@ -50,15 +50,29 @@ access and Go. Offline checks need neither at run time. See the
 asks you to trust the formula. Upgrading from a preview? Run `brew update`,
 then `brew upgrade excoriate/tap/tftest`.
 
-Prefer Go? Install the CLI from the v0.1.0 module instead:
+Prefer Go? Install the latest CLI instead:
 
 ```bash
-go install github.com/Excoriate/tftest/cmd/tftest@v0.1.0
+go install github.com/Excoriate/tftest/cmd/tftest@latest
 ```
 
 Make sure your Go binary directory is on `PATH`. Use `command -v tftest`
 and `tftest version` to check which copy you're running. To build from a
 checkout, run `just cli` and use `./bin/tftest` explicitly.
+
+## Install the agent skill
+
+From your project root, preview the destination, then install:
+
+```bash
+tftest skills install --dry-run
+tftest skills install
+```
+
+This adds `.agents/skills/tftest/SKILL.md` and its supporting files.
+It works offline and won't overwrite local edits. For Claude Code, add
+`--agent claude` to both commands. Run `tftest skills --help` or see
+[client locations, personal installs and upgrades](docs/guides/agent-skill.md).
 
 ## Catch a broken pattern
 

@@ -48,6 +48,10 @@ Offline
   version         Show the installed build version
   generate        Print plan-only .tftest.hcl (includes case values)
 
+Agent setup · local files only
+  skills install  Add tftest to .agents/skills in this directory
+                  See tftest skills --help for --agent, --global and --dry-run
+
 Explicit execution · trusted code only
   test plan       Run generated tests with Terraform in a temporary directory
   test go         Run one Go test in PATH with --run TestName (may deploy)
@@ -142,6 +146,13 @@ func Run(ctx context.Context, args []string, in io.Reader, out, stderr io.Writer
 	if args[0] == "version" || args[0] == "--version" {
 		_, err := fmt.Fprintln(out, "tftest", version())
 		return writeExit(err)
+	}
+	if args[0] == "skills" {
+		if err := skillCommand(ctx, args[1:], out); err != nil {
+			fmt.Fprintln(stderr, "tftest:", err)
+			return 1
+		}
+		return 0
 	}
 	q, err := parse(args)
 	if errors.Is(err, pflag.ErrHelp) {
