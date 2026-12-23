@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+
+{% block scripts %}
+  {% if page and page.file.src_uri == "architecture.md" %}
+    <script src="{{ 'assets/mermaid.min.js' | url }}"></script>
+  {% endif %}
+  {{ super() }}
+{% endblock %}

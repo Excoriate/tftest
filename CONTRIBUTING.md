@@ -88,6 +88,31 @@ Use the [consumer workflow](docs/guides/github-action.md) in another repository
 to verify the released ref. A GitHub release and a Marketplace listing are
 separate: check the listed version before announcing availability.
 
+## Preview the documentation site
+
+Edit the Markdown in `docs/`, [the worked examples](examples/README.md) or
+this file. GitHub Pages builds those same files. No generated HTML belongs
+in a pull request.
+
+With Python 3.13, Just, curl, tar and shasum installed, run:
+
+```bash
+just site-setup
+just site-serve
+```
+
+Open `http://127.0.0.1:8000/tftest/`. Check the changed page, its links
+and any code you expect a reader to copy. Stop with Ctrl-C and rerun
+`just site-serve` after edits. Use `just site` for a strict build without
+the preview server. If you change the builder version, regenerate
+`website/requirements.txt` with the command in its header and rerun setup.
+
+The **Documentation** workflow builds the site on pull requests. After
+push CI passes on the current `main`, the workflow rebuilds and publishes
+the site. To retry a failed deployment, inspect **Actions → Documentation →
+Publish documentation** first, then run **Documentation** on `main`.
+This does not rerun or block the TFTest release workflow.
+
 ## Update the artwork
 
 Edit the [banner](img/tftest-banner.svg), the source for the test-tube mark

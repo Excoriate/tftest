@@ -6,6 +6,8 @@ at runtime, a Terraform binary, providers or a cloud account.
 
 ## 1. Install and locate the CLI
 
+**With Homebrew:**
+
 ```bash
 brew install excoriate/tap/tftest
 command -v tftest
@@ -18,6 +20,17 @@ Already installed the preview? Run `brew update` and
 with `v`. If they disagree, use `type -a tftest` to find an older copy
 earlier on your path. Homebrew builds the CLI from verified source, so the
 installation needs network access and a Go toolchain that Homebrew manages.
+
+**With Go 1.27.5 or later**, use this instead:
+
+```bash
+go install github.com/Excoriate/tftest/cmd/tftest@v0.1.0
+```
+
+If `tftest` isn't on your path, run `go env GOBIN`. An empty result means
+Go normally installs commands under `$(go env GOPATH)/bin`. Add the
+installation directory to `PATH`, then check `tftest version`. For this
+release, expect `tftest v0.1.0`.
 
 ## 2. Make a tiny module
 
@@ -100,5 +113,6 @@ apply anything. Only run [execution commands](reference.md#terraform-execution)
 on trusted code. They can contact external services.
 
 **Next:** [run the bundled examples](../examples/README.md) ·
+[run it on GitHub](guides/github-action.md) ·
 [write a Go test](go.md) · [debug a failure](contributing.md) ·
 [look up a flag](reference.md)

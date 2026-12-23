@@ -37,6 +37,23 @@ contracts: cli
 docs-test: cli
     bash scripts/check-consumer.sh
 
+# Install the pinned docs builder and the local diagram renderer (Python 3.13).
+site-setup:
+    python3 -m venv build/docs-env
+    build/docs-env/bin/python -m pip install --require-hashes --only-binary=:all: -r website/requirements.txt
+    mkdir -p build/diagrams
+    curl -fsSL https://registry.npmjs.org/mermaid/-/mermaid-11.17.2.tgz -o build/diagrams/mermaid.tgz
+    echo '6ad2f42c3fc26bbf9e45cbb6d11898972573ea52b33a5f4ff51952899f950ffd  build/diagrams/mermaid.tgz' | shasum -a 256 -c -
+    tar -xzf build/diagrams/mermaid.tgz -C build/diagrams --strip-components=1 package/dist/mermaid.min.js package/LICENSE
+
+# Build the official handbook with strict links. Run site-setup first.
+site:
+    build/docs-env/bin/mkdocs build --strict -f website/mkdocs.yml
+
+# Preview Pages at http://127.0.0.1:8000/tftest/ (Ctrl-C to stop).
+site-serve: site
+    python3 -m http.server 8000 --bind 127.0.0.1 --directory dist/pages
+
 # Verify a published version via the public Go proxy, without a local replace.
 [positional-arguments]
 check-release tag:

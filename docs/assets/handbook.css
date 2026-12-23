@@ -1,0 +1,42 @@
+:root {
+  --md-text-font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --md-code-font: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --md-primary-fg-color: #10132b;
+  --md-primary-bg-color: #fafaff;
+  --md-accent-fg-color: #443098;
+}
+
+[data-md-color-scheme="default"] {
+  --md-typeset-a-color: #5537b7;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #141629;
+  --md-typeset-a-color: #bfafff;
+  --md-accent-fg-color: #67f6d2;
+  --md-code-bg-color: #0c0e1e;
+}
+
+.md-header {
+  background: #10132b;
+  color: #fafaff;
+  border-bottom: 2px solid #67f6d2;
+}
+
+.md-header__button.md-logo img { width: 1.65rem; height: 1.65rem; }
+.md-typeset h1, .md-typeset h2 { color: inherit; font-weight: 680; letter-spacing: -.025em; }
+.md-typeset h1 { line-height: 1.15; margin-bottom: .65em; }
+.md-typeset h2 { font-size: 1.38em; line-height: 1.25; }
+.md-typeset { line-height: 1.68; }
+.md-typeset a:not(.headerlink) { text-decoration: underline; text-underline-offset: .17em; }
+.md-typeset pre > code { line-height: 1.62; }
+.md-typeset table:not([class]) { font-size: .92em; }
+.md-typeset .mermaid { overflow-x: auto; }
+.md-typeset a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.md-typeset h1 + p { font-size: 1.06em; }
+.md-nav__link--active { font-weight: 650; }
+
+@media (max-width: 40em) {
+  .md-typeset h1 { font-size: 1.68em; }
+  .md-typeset h2 { font-size: 1.25em; }
+}
