@@ -51,6 +51,58 @@ jobs:
           git diff --exit-code
           test -z "$(git status --porcelain --untracked-files=normal)"
 
+  action:
+    name: CLI action contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./
+        id: names
+        with:
+          path: examples/names
+          format: json
+      - uses: ./
+        id: wrong
+        continue-on-error: true
+        with:
+          suite: examples/wrong.yaml
+          format: json
+      - uses: ./
+        id: unknown
+        continue-on-error: true
+        with:
+          command: lint
+          path: examples/unknown
+          format: json
+      - uses: ./
+        id: setup
+        with:
+          command: install
+      - name: Check CLI identity, step outcomes and reports, including nonzero exits
+        env:
+          CLI: ${{ steps.setup.outputs.cli }}
+          PASS_CODE: ${{ steps.names.outputs.exit-code }}
+          PASS_REPORT: ${{ steps.names.outputs.report }}
+          FAIL_OUTCOME: ${{ steps.wrong.outcome }}
+          FAIL_CODE: ${{ steps.wrong.outputs.exit-code }}
+          FAIL_REPORT: ${{ steps.wrong.outputs.report }}
+          UNKNOWN_OUTCOME: ${{ steps.unknown.outcome }}
+          UNKNOWN_CODE: ${{ steps.unknown.outputs.exit-code }}
+          UNKNOWN_REPORT: ${{ steps.unknown.outputs.report }}
+        run: |
+          test "$(command -v tftest)" = "$CLI"
+          test "$PASS_CODE" = 0
+          jq -e '.counts.pass == 5' "$PASS_REPORT"
+          test "$FAIL_OUTCOME:$FAIL_CODE" = failure:1
+          jq -e '.counts.fail == 1' "$FAIL_REPORT"
+          test "$UNKNOWN_OUTCOME:$UNKNOWN_CODE" = failure:2
+          jq -e '.counts.unknown == 1' "$UNKNOWN_REPORT"
+          tftest lint examples/names
+          bash scripts/test-action.sh
+
   repository:
     name: YAML, Markdown and links
     runs-on: ubuntu-latest
@@ -68,7 +120,7 @@ jobs:
   required:
     name: CI required
     if: ${{ always() }}
-    needs: [verify, repository]
+    needs: [verify, repository, action]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

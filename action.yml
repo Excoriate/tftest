@@ -1,0 +1,48 @@
+name: TFTest Terraform Input Contracts
+description: Check Terraform input validations offline, report failures in CI, or install the TFTest CLI.
+author: Excoriate
+branding:
+  icon: check-circle
+  color: purple
+
+inputs:
+  command:
+    description: 'Offline check: test inputs, lint, inspect, coverage, mutate or boundaries. Use install for CLI-only setup.'
+    default: test inputs
+  path:
+    description: Module directory relative to the workspace. Defaults to the current directory. Omit when using suite.
+    default: ''
+  suite:
+    description: Alternative YAML file for test inputs, coverage or mutate. Its module path is relative to the file.
+    default: ''
+  format:
+    description: Report format for a check (text, json, junit or sarif).
+    default: text
+
+outputs:
+  cli:
+    description: Absolute path to the freshly built executable.
+    value: ${{ steps.tftest.outputs.cli }}
+  exit-code:
+    description: 'CLI status: 0 passed, 1 failed or invalid, 2 unknown. Empty if setup failed.'
+    value: ${{ steps.tftest.outputs.exit-code }}
+  report:
+    description: Private runner file containing the check report. Empty for install or if no report was produced.
+    value: ${{ steps.tftest.outputs.report }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+      with:
+        go-version: '1.27.5'
+        cache: false
+    - id: tftest
+      shell: bash
+      env:
+        TFTEST_COMMAND: ${{ inputs.command }}
+        TFTEST_PATH: ${{ inputs.path }}
+        TFTEST_SUITE: ${{ inputs.suite }}
+        TFTEST_FORMAT: ${{ inputs.format }}
+        TFTEST_REF: ${{ github.action_ref }}
+      run: bash "$GITHUB_ACTION_PATH/scripts/action.sh"

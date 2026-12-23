@@ -78,6 +78,16 @@ and access to the provider. Look for `--- PASS: TestSpecificResourcesExpectedCha
 Don't run the entire example module as a substitute: `TestLifecycle` also
 applies and destroys resources.
 
+## Check the GitHub Action
+
+Run `bash scripts/test-action.sh` from the repository root with jq installed.
+The test builds in a temporary directory, passes a path containing spaces
+and checks successful, failed and inconclusive reports. CI also runs
+[the composite Action](action.yml) directly, including CLI-only installation.
+Use the [consumer workflow](docs/guides/github-action.md) in another repository
+to verify the released ref. A GitHub release and a Marketplace listing are
+separate: check the listed version before announcing availability.
+
 ## Update the artwork
 
 Edit the [banner](img/tftest-banner.svg), the source for the test-tube mark
