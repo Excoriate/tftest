@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.1.1](https://github.com/Excoriate/tftest/compare/v0.1.0...v0.1.1) (2026-12-23)
+
+
+### Features
+
+* **cli:** install the bundled TFTest skill for coding agents ([354d6da](https://github.com/Excoriate/tftest/commit/354d6da117b6755fe6483e4d3105d01bc093a27d))
+
+
+### Other
+
+* guide CLI agents and refresh contributor tooling ([6808850](https://github.com/Excoriate/tftest/commit/68088503f439c1950360024377c373173fe84ba9))
+* guide CLI agents and refresh contributor tooling ([c648bcc](https://github.com/Excoriate/tftest/commit/c648bcc781e6f1663b38453e5ee8448e8562235f))
+
+
+### Docs
+
+* link the official handbook and show live release, CI and Go badges ([3b6a217](https://github.com/Excoriate/tftest/commit/3b6a217dbcad143ca2113c262d0818d27fe9a6bc))
+* link the official handbook and show live release, CI and Go badges ([bf091a8](https://github.com/Excoriate/tftest/commit/bf091a86b2b77023ce0ce3d1893d41726e1f2ff1))
+* name the handbook search dialog for assistive technology ([2fc23ee](https://github.com/Excoriate/tftest/commit/2fc23ee0fcd327499fcefd5d12142e17c2916b9f))
+* publish the Terraform testing handbook on GitHub Pages ([a917200](https://github.com/Excoriate/tftest/commit/a9172004ae619f519875e27c7525489230ba3fcf))
+* publish the Terraform testing handbook on GitHub Pages ([0f47a12](https://github.com/Excoriate/tftest/commit/0f47a127969453097d88b271be9fe5ed877ada0d))
+
 ## [0.1.0](https://github.com/Excoriate/tftest/compare/v0.0.17...v0.1.0) (2026-12-23)
 
 
