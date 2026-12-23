@@ -62,6 +62,7 @@ check-release tag:
 # Check formatting in the bundled Terraform examples (no init).
 tf-fmt-check:
     terraform fmt -check -recursive examples
+    terraform fmt -check -recursive test/data
 
 # Run passing and deliberately wrong cases with standalone Terraform (tested on 1.17.3).
 plans: cli
