@@ -30,6 +30,14 @@ TFTEST_PATH=''
 TFTEST_SUITE="$GITHUB_ACTION_PATH/examples/wrong.yaml"
 run 1
 jq -e '.counts.fail == 1' "$report"
+if grep -Fq 'name case 1' "$tmp/log"; then
+  echo 'Unexpected JSON diagnostic in the workflow log' >&2
+  exit 1
+fi
+TFTEST_FORMAT=text
+run 1
+grep -Fq 'FAIL mismatch name case 1' "$tmp/log"
+TFTEST_FORMAT=json
 jq -e '.counts.pass == 5' "$first"
 TFTEST_COMMAND=lint
 run 1

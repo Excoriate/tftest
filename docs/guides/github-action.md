@@ -92,7 +92,12 @@ For a step with `id: cases`, read `steps.cases.outputs.exit-code`,
 - **1:** a case failed, input was invalid or the CLI encountered an error.
 - **2:** results are inconclusive or empty. Both 1 and 2 fail the step.
 - No exit code? Check setup and compilation first. If no report was produced,
-  the report path is empty. A report stays on the runner; it isn't uploaded.
+  the report path is empty.
+
+**Log visibility:** the default `text` format prints the full report to
+the workflow log, including paths and identifiers. The other formats write
+the report to a temporary runner file and log only the exit status. The
+Action uploads no artifacts. Only print fields you're comfortable sharing.
 
 `command: install` takes no additional inputs. It puts the binary on PATH
 for later steps. Use it for other commands such as `tftest compare` or

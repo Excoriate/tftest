@@ -27,7 +27,7 @@ outputs:
     description: 'CLI status: 0 passed, 1 failed or invalid, 2 unknown. Empty if setup failed.'
     value: ${{ steps.tftest.outputs.exit-code }}
   report:
-    description: Private runner file containing the check report. Empty for install or if no report was produced.
+    description: Runner file containing the check report. Text results are also logged. Empty for install or if no report was produced.
     value: ${{ steps.tftest.outputs.report }}
 
 runs:

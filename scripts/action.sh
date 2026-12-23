@@ -54,11 +54,15 @@ code=0
 "$cli" "${args[@]}" > "$report" || code=$?
 if [[ -s "$report" ]]; then
   echo "report=$report" >> "$GITHUB_OUTPUT"
-  # A filename in a diagnostic must not turn into a runner command.
-  marker="tftest-${work##*.}"
-  echo "::stop-commands::$marker"
-  cat "$report"
-  printf '\n::%s::\n' "$marker"
+  if [[ $TFTEST_FORMAT == text ]]; then
+    # A filename in a diagnostic must not turn into a runner command.
+    marker="tftest-${work##*.}"
+    echo "::stop-commands::$marker"
+    cat "$report"
+    printf '\n::%s::\n' "$marker"
+  else
+    echo "TFTest exited $code. Read the report step output for details."
+  fi
 elif [[ $code == 0 ]]; then
   echo 'TFTest: no report was produced' >&2
   code=1
