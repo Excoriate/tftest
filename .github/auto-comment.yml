@@ -1,5 +1,0 @@
----
-pullRequestOpened: |
-    Please include the result of `just ci` in your PR description or note why
-    you couldn't run it. If the change affects callers, show how an existing
-    Go test would use the new behavior. Keep state, plans and credentials private.

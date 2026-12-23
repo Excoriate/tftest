@@ -1,6 +1,6 @@
 # TFTest in GitHub Actions
 
-Use the Action to check a Terraform module in a pull request or to put
+Use the [TFTest Action](https://github.com/marketplace/actions/tftest-terraform-input-contracts) to check a Terraform module in a pull request or to put
 `tftest` on your job's PATH. It builds the CLI from the Action revision,
 not your repository. You don't need a cloud account or Terraform to run
 the offline checks. The build downloads Go and its dependencies.

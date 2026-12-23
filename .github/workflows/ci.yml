@@ -37,11 +37,11 @@ jobs:
           install-only: true
       - run: just ci
       - run: bash scripts/test-release-candidate.sh
-      - name: Check plan-only examples with standalone Terraform 1.14.6
+      - name: Check plan-only examples with standalone Terraform 1.17.3
         run: |
           cd "$RUNNER_TEMP"
-          curl -fsSLo terraform.zip https://releases.hashicorp.com/terraform/1.14.6/terraform_1.14.6_linux_amd64.zip
-          echo "364c6ee08b0cb8fcbb28a115aacb2aa48e88abc56c149170bd65c2f75d98ea8d  terraform.zip" | sha256sum --check
+          curl -fsSLo terraform.zip https://releases.hashicorp.com/terraform/1.17.3/terraform_1.17.3_linux_amd64.zip
+          echo "c020da3e2b9e6ab1484119034bfe4233aa2b1669fc10e2455edded020ccd0510  terraform.zip" | sha256sum --check
           unzip -q terraform.zip terraform
           cd "$GITHUB_WORKSPACE"
           PATH="$RUNNER_TEMP:$PATH" just tf-fmt-check plans
