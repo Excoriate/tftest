@@ -40,6 +40,11 @@ Look for `tftest v0.1.0` and `Valid regex pattern`. Change the pattern
 to `"["` in a test copy. The same check should fail with
 `Invalid regex pattern: missing closing ]`, not accept the broken rule.
 
+[See the released Action run in a separate repository](https://github.com/Excoriate/homebrew-tap/actions/runs/51256374170).
+That workflow also tests a deliberate failure. It expects two names to
+pass even though one is too short. The workflow succeeds only if TFTest
+fails the step with exit 1 and reports exactly one mismatch.
+
 ## Test your module on pull requests
 
 This version assumes [the two quickstart files](../cli.md) are in the
@@ -106,6 +111,8 @@ on trusted code. They can contact services and run code with the job's access.
 
 Use the versioned release above or pin the full commit from the matching
 [GitHub release](https://github.com/Excoriate/tftest/releases) for an immutable
-reference. A commit-pinned build reports `dev` rather than guessing its tag.
+reference. For v0.1.0, use
+`Excoriate/tftest@9d19d38f9dc095770ca7960cbaef9f22ee0254ef`.
+A commit-pinned build reports `dev` rather than guessing its tag.
 The examples target GitHub-hosted Ubuntu runners. See the [Action metadata](../../action.yml)
 and [CLI reference](../reference.md) for all settings and report fields.

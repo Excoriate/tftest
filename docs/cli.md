@@ -14,6 +14,10 @@ command -v tftest
 tftest version
 ```
 
+If Homebrew asks for trust, review the [formula](https://github.com/Excoriate/homebrew-tap/blob/main/Formula/tftest.rb)
+first. If you trust it, run `brew trust --formula excoriate/tap/tftest`
+and retry the installation. You don't need to trust the whole tap.
+
 Already installed the preview? Run `brew update` and
 `brew upgrade excoriate/tap/tftest`. Compare `tftest version` to
 `brew list --versions excoriate/tap/tftest`. The CLI prefixes its version

@@ -86,9 +86,12 @@ files live in a `module/` directory next to the test. Keep the
 `len(loadResults)` check. Change the cases and exact message to match
 the behavior your callers need. Omit `message` to check only rejection.
 
+For types, function signatures and return values, open the
+[contract package on pkg.go.dev](https://pkg.go.dev/github.com/Excoriate/tftest/pkg/contract).
+For a complete program outside a test, see the [SDK example](../examples/sdk/main.go).
+
 This evaluator supports a [documented subset](reference.md#offline-evaluation),
 not every Terraform expression or behavior. For real Terraform and Terratest
 scenarios, see [Go and Terratest in the README](../README.md#add-tftest-to-a-go-module),
 the [Go execution reference](reference.md#go-execution), and the
-[architecture guide](architecture.md#use-the-go-api). For another SDK example,
-see [`examples/sdk/main.go`](../examples/sdk/main.go).
+[architecture guide](architecture.md#use-the-go-api).
