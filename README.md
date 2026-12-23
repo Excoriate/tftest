@@ -9,8 +9,8 @@ Use the **CLI** for a quick check or call the same checks from **Go**.
 For questions like “Will this plan change `random_id.this`?”, TFTest wraps
 [Terratest](https://terratest.gruntwork.io/) so you don't need a plan parser.
 
-[Run the examples](examples/README.md) · [CLI and YAML reference](docs/reference.md) ·
-[How it works](docs/architecture.md) · [Go and Terratest](#add-tftest-to-a-go-module)
+**Start here:** [Use the CLI](docs/cli.md) · [Write a Go test](docs/go.md) ·
+[Debug a failure](docs/contributing.md) · [All guides](docs/README.md)
 
 ## Install the CLI
 
@@ -20,16 +20,19 @@ tftest version
 ```
 
 The [Homebrew formula](https://github.com/Excoriate/homebrew-tap/blob/main/Formula/tftest.rb)
-builds a checksum-pinned preview from source. It needs network access and Go
-at install time. The offline checks need neither at run time.
+builds from a checksum-pinned source archive. Installation needs network
+access and Go. Offline checks need neither at run time. Upgrading from a
+preview? Run `brew update`, then `brew upgrade excoriate/tap/tftest`.
 
-To build this checkout instead, use Go 1.27.5 from the repository root:
+Prefer Go? Install the CLI from the v0.1.0 module instead:
 
 ```bash
-GOWORK=off go build -mod=readonly -o bin/tftest ./cmd/tftest
-export PATH="$PWD/bin:$PATH"
-tftest --help
+go install github.com/Excoriate/tftest/cmd/tftest@v0.1.0
 ```
+
+Make sure your Go binary directory is on `PATH`. Use `command -v tftest`
+and `tftest version` to check which copy you're running. To build from a
+checkout, run `just cli` and use `./bin/tftest` explicitly.
 
 ## Catch a broken pattern
 
@@ -53,14 +56,12 @@ passes. That tells you it compiles, not that it accepts the right names.
 
 ## Try the included examples
 
-If you installed with Homebrew and don't have the source, these commands
-create a fresh checkout of the [preview](https://github.com/Excoriate/tftest/tree/c184423167e2cf4ba31aac3ed48ef37b8997a1d4/examples)
-that the formula builds. Skip this step if you already have the examples.
+If you only have the CLI, get the examples for v0.1.0. Skip this step if
+you're already in the checkout.
 
 ```bash
-git clone --no-checkout https://github.com/Excoriate/tftest.git tftest-preview
-cd tftest-preview
-git switch --detach c184423167e2cf4ba31aac3ed48ef37b8997a1d4
+git clone --branch v0.1.0 --depth 1 https://github.com/Excoriate/tftest.git
+cd tftest
 ```
 
 ### Find a test that would miss a breaking change
@@ -82,8 +83,8 @@ from 3 to 4. Only a name right at that edge, such as `abc`, exposes the change.
 ![CLI recording: detect a malformed regex, check five names, probe both limits, then catch two changes a weaker suite missed](img/tftest-demo.gif)
 
 [Follow the recording in text](examples/README.md) or run
-`bash examples/check.sh` to verify the offline examples, including the
-intentional failures.
+`bash examples/check.sh` to check the **installed** CLI, including intentional
+failures. To build and test this **checkout** instead, run `just contracts`.
 
 ## Choose a check
 
@@ -109,36 +110,30 @@ For checks, exit **0** means all passed, **1** means a failure or error,
 and **2** means incomplete evidence or no applicable checks. Use
 `--format json`, `junit` or `sarif` in automation. Don't ignore the exit code.
 
-TFTest is pre-1.0. The CLI and contract SDK described here are a preview,
-not part of v0.0.17. See [the original design question](https://github.com/Excoriate/tftest/issues/44)
-and the [project board](https://github.com/users/Excoriate/projects/7).
+TFTest is pre-1.0. See the [release notes](https://github.com/Excoriate/tftest/releases),
+[original design question](https://github.com/Excoriate/tftest/issues/44)
+and [project board](https://github.com/users/Excoriate/projects/7).
 
 ## Add TFTest to a Go module
 
-To try the **contract SDK** in this checkout, run `go run ./examples/sdk`.
-See [the package map and call sequence](docs/architecture.md) before integrating
-the SDK into your tests.
-
-To use the **preview** in your own Go module, pin the same source revision
-as the Homebrew formula:
+Use Go 1.27.5 or later. In your own module, choose the package you need:
 
 ```bash
-go get github.com/Excoriate/tftest/pkg/contract@c184423167e2
+# Test input validations without Terraform
+go get github.com/Excoriate/tftest/pkg/contract@v0.1.0
+
+# Or use Terratest scenarios for plans and lifecycle tests
+go get github.com/Excoriate/tftest/pkg/scenario@v0.1.0
 ```
 
-For the older **scenario API** in the [published release](https://github.com/Excoriate/tftest/releases/tag/v0.0.17),
-run this in your own Go module:
-
-```bash
-go get github.com/Excoriate/tftest/pkg/scenario@v0.0.17
-```
-
-That release predates the Terratest v2 migration. To try the current code
-without changing an existing project, use the temporary module below.
+[Write your first contract test](docs/go.md) in an empty directory, or run
+`go run ./examples/sdk` from the checkout. The [package map](docs/architecture.md)
+shows how to check diagnostics before using a module.
 
 ### Migrating to Terratest v2
 
-This checkout uses **Terratest v2.0.0**. TFTest's own import path stays the same.
+[TFTest v0.0.17](https://github.com/Excoriate/tftest/releases/tag/v0.0.17) predates the contract SDK and still uses Terratest v1.
+TFTest v0.1.0 uses **Terratest v2.0.0**. TFTest's own import path stays the same.
 If you only call `scenario.New` or `scenario.NewWithOptions` and pass their
 options directly to a stage, your code can stay as it is.
 
@@ -152,7 +147,7 @@ interchangeable.
 + import "github.com/gruntwork-io/terratest/modules/terraform/v2"
 ```
 
-To try the migration before a release, use a throwaway copy of your Go
+To test local edits before a release, use a throwaway copy of your Go
 module. From that copy, point Go at the absolute path to this checkout:
 
 ```bash
@@ -198,24 +193,24 @@ func TestReplicas(t *testing.T) {
 }
 ```
 
-With **Go 1.27.5**, start in the root of a TFTest checkout and switch to a
-temporary directory:
+To try this against the published package, start at the root of the
+v0.1.0 examples checkout and switch to a temporary directory:
 
 ```bash
 export CONSUMER_SOURCE="$PWD"
 cd "$(mktemp -d)"
 ```
 
-These commands point a new Go module at the checkout, copy the test from
-this README and run it. Go may download dependencies on the first run.
+These commands download the package, copy the test from this README and
+run it. Go may download dependencies on the first run.
 
 <!-- consumer-check: replicas where=outside -->
 
 ```bash
 go mod init example.com/check
-go mod edit -replace="github.com/Excoriate/tftest=$CONSUMER_SOURCE"
+go get github.com/Excoriate/tftest/pkg/scenario@v0.1.0
 sed -n '/^```go$/,/^```$/p' "$CONSUMER_SOURCE/README.md" | sed '1d;$d' > replicas_test.go
-go test -mod=mod -v
+go test -v
 ```
 
 Look for `--- PASS: TestReplicas`. Change just the input to `2` and rerun
@@ -241,7 +236,7 @@ later and access to the provider. It does not apply the plan.
 ## Contributing
 
 Run `just` for the task menu or `just test` for unit tests without cloud access.
-See [Contributing](CONTRIBUTING.md) for setup and `just ci`.
+See [Contributing](CONTRIBUTING.md) for setup and `just ci`, or [debug a failing case](docs/contributing.md).
 
 [Report a vulnerability privately](https://github.com/Excoriate/tftest/security/advisories/new)
 · [Security policy](SECURITY.md) · [Apache License 2.0](LICENSE)

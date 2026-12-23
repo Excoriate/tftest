@@ -2,7 +2,8 @@
 
 Start with the [walkthrough](../examples/README.md) for a runnable example.
 Use `tftest --help` for the command list and `tftest version` to identify a
-build. A local build reports `dev` unless the distributor sets a version.
+build. Homebrew sets the version at build time. Go installs report the
+embedded module version. A local `just cli` build reports `dev`.
 
 ## Select the source
 

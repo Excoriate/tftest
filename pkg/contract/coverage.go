@@ -35,9 +35,6 @@ func Coverage(m *Module, s Suite) []diagnostic.Result {
 		}
 		e, exists := observed[c.Variable]
 		if !exists {
-			if r.Status == diagnostic.Pass {
-				results = append(results, diagnostic.New(diagnostic.Fail, "coverage", suiteSubject(c, ordinals[c.Variable]), "case names an undeclared variable", hcl.Range{}))
-			}
 			continue
 		}
 		if r.Status != diagnostic.Pass || len(truth) != len(e.positive) {

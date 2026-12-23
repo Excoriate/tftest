@@ -8,6 +8,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"runtime/debug"
 	"time"
 
 	"github.com/Excoriate/tftest/pkg/contract"
@@ -19,7 +20,17 @@ import (
 )
 
 // Version is set by the distributor at build time.
-var Version = "dev"
+var Version string
+
+func version() string {
+	if Version != "" {
+		return Version
+	}
+	if info, ok := debug.ReadBuildInfo(); ok && info.Main.Version != "" && info.Main.Version != "(devel)" {
+		return info.Main.Version
+	}
+	return "dev"
+}
 
 const help = `TFTest · Terraform testing in Go
 
@@ -41,8 +52,10 @@ Explicit execution · trusted code only
   test plan       Run generated tests with Terraform in a temporary directory
   test go         Run one Go test in PATH with --run TestName (may deploy)
 
-Use a directory (default .) or --suite FILE (default PATH/tftest.yaml).
-inspect, lint, boundaries and property also accept a .tf file or - for stdin.
+PATH defaults to the current directory. Source checks (inspect, lint, boundaries
+and property) also accept a .tf file or - for stdin.
+test inputs, coverage, mutate, compare, generate and test plan read PATH/tftest.yaml.
+For those commands, use --suite FILE instead of PATH to select a different suite.
 Reports: --format text|json|junit|sarif. Exit 0 passed, 1 failed/error, 2 unknown/empty.
 Example: tftest test inputs examples/names
 `
@@ -127,7 +140,7 @@ func Run(ctx context.Context, args []string, in io.Reader, out, stderr io.Writer
 		return writeExit(err)
 	}
 	if args[0] == "version" || args[0] == "--version" {
-		_, err := fmt.Fprintln(out, "tftest", Version)
+		_, err := fmt.Fprintln(out, "tftest", version())
 		return writeExit(err)
 	}
 	q, err := parse(args)

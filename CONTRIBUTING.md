@@ -1,7 +1,7 @@
 # Contributing to TFTest
 
 For a bug, [open an issue](https://github.com/Excoriate/tftest/issues/new/choose)
-with a small Go test that reproduces it. For a new API or a breaking change,
+with a small Go test or CLI example that reproduces it. For a new API or a breaking change,
 check the [project board](https://github.com/users/Excoriate/projects/7) and
 discuss the use case before writing code. For a security concern, read the
 [security policy](SECURITY.md) and [report it privately on GitHub](https://github.com/Excoriate/tftest/security/advisories/new).
@@ -23,6 +23,23 @@ just test
 command is missing or fails locally. Go downloads missing modules on the first
 run. `just test` uses Go's race detector, so enable cgo and have a C compiler
 available. The unit tests need neither Terraform nor cloud credentials.
+
+If you use Nix, keep Go and Just on your host `PATH` and run `just dev`
+to add golangci-lint, pre-commit, Git and jq. On Intel Macs, the last
+compatible Nix package set only supplies Git and jq here; install the linter
+and pre-commit separately. Run `just doctor` inside the shell. The old shell supplied outdated Go and Just versions. The new one
+doesn't install Terraform, Dagger or unrelated project generators.
+
+Follow [Debug a failure](docs/contributing.md) for a focused edit/test loop.
+
+### Switching from Task to Just
+
+The legacy Taskfiles are retired. There is no Task installation or shim.
+Replace `task go-ci` with `just ci`, `task pc-run` with `just precommit`,
+and `task golang:go-test` with `just test`. For style checks, use
+`just fmt-check vet lint`. Just doesn't load the old Task dotenv files.
+Automatic apply, destroy and cleanup shortcuts have no replacements.
+The plan-only commands below are the supported way to check the examples.
 
 ## Make and verify a change
 
@@ -46,8 +63,11 @@ For the repository checks, install [pre-commit](https://pre-commit.com/) 4.7.0.
 commands download hook environments on first use.
 
 Run `just contracts` to build the CLI and check every offline example's
-exit code. CI runs it separately from `just ci`. To compare both example
-suites with Terraform, run `just plans` with a standalone Terraform binary
+exit code. `just docs-test` runs the CLI and Go quickstarts outside the
+checkout, including deliberately wrong expectations. Both run in `just ci`.
+Hosted CI runs `bash scripts/test-release-candidate.sh` (requires jq and
+Bash) to check release selection without publishing. It checks Terraform formatting and runs plan-only examples.
+Reproduce those checks with `just tf-fmt-check plans` and a standalone Terraform binary
 on `PATH` (tested with 1.14.6). No provider is needed for these two modules.
 The final suite intentionally produces one error and one skipped run. The
 recipe checks both outcomes.
@@ -72,6 +92,29 @@ Python 3, `rsvg-convert` and ImageMagick 7 (`magick`). The [recorder](scripts/de
 runs the freshly built CLI, checks exit codes, removes repeated source
 locations and adds captions. Inspect all five scenes after changing command
 output. Fonts can vary across machines.
+
+## Check a release
+
+GitHub Actions runs [release-please](.github/workflows/release.yaml) after
+successful push CI on the current release branch tip. Review the generated
+version and changelog in its PR. After that PR merges, the next successful
+push build lets release-please create the GitHub release and Go module tag.
+The workflow checks the pending release's merge commit separately if main
+advanced. A newer green commit cannot stand in for a failed release commit.
+If the release is still pending, check CI for that exact merge first, then
+re-run the Release workflow for the current successful push if necessary.
+Don't edit generated release files or move a published tag.
+
+The workflow then installs the tagged CLI and tests the Go examples through
+the public Go proxy without a local replacement. Reproduce this step with
+`just check-release v0.1.0`. If it fails, check the tag and release before
+retrying. A proxy delay is not a reason to publish again. Use **Actions →
+Release → Run workflow** on main with the existing tag to repeat only the
+consumer check. [The tap](https://github.com/Excoriate/homebrew-tap) owns the
+formula. After the Go check passes, run **TFTest formula** on the tap's
+`main` branch with the same tag. Check the existing formula and run status
+before retrying a failed promotion. Verify `tftest version` and
+`brew test excoriate/tap/tftest` separately after updating Homebrew.
 
 ## Open a pull request
 

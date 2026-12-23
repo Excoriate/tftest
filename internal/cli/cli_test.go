@@ -50,7 +50,8 @@ func TestNoExternalProgramsNeeded(t *testing.T) {
 		{"lint names --fake", 1, "unknown flag"},
 		{"bad", 1, "unknown command"},
 		{"version", 0, "tftest"},
-		{"--help", 0, "--suite"},
+		{"--help", 0, "test inputs, coverage, mutate, compare, generate and test plan read PATH/tftest.yaml"},
+		{"lint --suite wrong.yaml", 1, "unknown flag"},
 	} {
 		t.Run(tt.cmd, func(t *testing.T) {
 			var out, stderr bytes.Buffer
@@ -82,5 +83,15 @@ func TestStdinLocationAndExitPrecedence(t *testing.T) {
 	}
 	if got != 1 || json.Unmarshal(out.Bytes(), &doc) != nil || doc.Counts.Error != 1 || doc.Counts.Unknown != 1 || len(doc.Results) != 2 || doc.Results[1].Range.Start.Line != 3 || doc.Results[1].Range.Filename != "<stdin>" || strings.Contains(out.String(), "secret") || stderr.Len() != 0 {
 		t.Fatalf("%d: %s %s", got, &out, &stderr)
+	}
+}
+
+func TestDistributionVersionTakesPrecedence(t *testing.T) {
+	previous := Version
+	t.Cleanup(func() { Version = previous })
+	Version = "v0.1.0"
+	var out bytes.Buffer
+	if code := Run(context.Background(), []string{"version"}, nil, &out, &out); code != 0 || out.String() != "tftest v0.1.0\n" {
+		t.Fatalf("version exit %d: %s", code, &out)
 	}
 }
