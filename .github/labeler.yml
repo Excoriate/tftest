@@ -1,6 +1,6 @@
 ci/cd:
   - changed-files:
-      - any-glob-to-any-file: ['.github/workflows/**', '.github/dependabot.yml', 'justfile']
+      - any-glob-to-any-file: ['.github/workflows/**', '.github/dependabot.yml', 'justfile', 'action.yml', 'scripts/action.sh']
 documentation:
   - changed-files:
       - any-glob-to-any-file: ['**/*.md']

@@ -12,6 +12,21 @@ For questions like “Will this plan change `random_id.this`?”, TFTest wraps
 **Start here:** [Use the CLI](docs/cli.md) · [Write a Go test](docs/go.md) ·
 [Debug a failure](docs/contributing.md) · [All guides](docs/README.md)
 
+## Run TFTest in GitHub Actions
+
+After checking out a module with `tftest.yaml`, add this step to your job:
+
+```yaml
+- uses: Excoriate/tftest@v0.1.0
+  with:
+    command: test inputs
+    path: .
+```
+
+A mismatch or an inconclusive result fails the step. No Terraform binary or
+cloud credentials are needed. To install the CLI for later steps instead,
+use only `command: install`. [Try the complete workflow and read results](docs/guides/github-action.md).
+
 ## Install the CLI
 
 ```bash
