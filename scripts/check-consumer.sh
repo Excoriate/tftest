@@ -66,6 +66,19 @@ if go test -mod=readonly -count=1 ./scenario > negative.log 2>&1; then
 fi
 grep -Fq 'replicas = 2, want 3' negative.log
 
+# Older tags predate the installer. Compare the embedded files with the same
+# checkout or proxy module that supplied the CLI, not a local replacement.
+if [[ "$tag" != v0.1.0 && "$tag" != v0.0.* ]]; then
+  skill=.agents/skills/tftest
+  "$cli" skills install --dry-run
+  test ! -e .agents
+  "$cli" skills install
+  for file in SKILL.md references/reports.md examples/limits/{README,clean}.md; do
+    cmp "$root/$skill/$file" "$skill/$file"
+  done
+  "$cli" skills install | grep -F 'Already installed'
+fi
+
 snippet docs/cli.md hcl > variables.tf
 snippet docs/cli.md yaml > tftest.yaml
 [[ $# != 0 || "$("$cli" version)" == 'tftest dev' ]]

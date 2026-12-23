@@ -28,13 +28,13 @@ installation needs network access and a Go toolchain that Homebrew manages.
 **With Go 1.27.5 or later**, use this instead:
 
 ```bash
-go install github.com/Excoriate/tftest/cmd/tftest@v0.1.0
+go install github.com/Excoriate/tftest/cmd/tftest@latest
 ```
 
 If `tftest` isn't on your path, run `go env GOBIN`. An empty result means
 Go normally installs commands under `$(go env GOPATH)/bin`. Add the
-installation directory to `PATH`, then check `tftest version`. For this
-release, expect `tftest v0.1.0`.
+installation directory to `PATH`, then check `tftest version`. Compare it to the
+[latest release](https://github.com/Excoriate/tftest/releases/latest).
 
 ## 2. Make a tiny module
 
@@ -126,16 +126,13 @@ on trusted code. They can contact external services.
 
 ## Use TFTest with a coding agent
 
-If your agent reads project skills from `.agents/skills/`, copy the
-[complete tftest folder](../.agents/skills/tftest/) there from a trusted
-checkout. Keep any existing skill of the same name. Start a new session
-with the CLI on its path. Otherwise, point your agent at
-[the instructions](../.agents/skills/tftest/SKILL.md) directly.
+From your project root, run `tftest skills install --dry-run` to preview
+the destination. Run `tftest skills install` to write the bundled skill to
+`.agents/skills/tftest/`. If you use Claude Code, add `--agent claude`
+to both commands.
 
-Try: “Use TFTest on this module and its suite. Would the tests notice if
-the minimum length increased by one? Stay offline and don't edit files.”
-Look for the specific change the suite caught or missed, not just a
-coverage count. The skill doesn't install software or grant permissions.
+[Choose a client and try the skill](guides/agent-skill.md) on the module
+above. Ask whether your suite would catch a stricter minimum length.
 
 **Next:** [run the bundled examples](../examples/README.md) ·
 [run it on GitHub](guides/github-action.md) ·
