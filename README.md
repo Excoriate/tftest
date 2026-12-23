@@ -1,5 +1,9 @@
 # ![TFTest — Terraform testing in Go](img/tftest-banner.svg)
 
+[![Latest stable release](https://img.shields.io/github/v/release/Excoriate/tftest?label=release&color=7452c7)](https://github.com/Excoriate/tftest/releases/latest) [![CI on main](https://github.com/Excoriate/tftest/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/Excoriate/tftest/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush) [![Go Reference](https://pkg.go.dev/badge/github.com/Excoriate/tftest/pkg/contract.svg)](https://pkg.go.dev/github.com/Excoriate/tftest/pkg/contract)
+
+**[Documentation](https://excoriate.github.io/tftest/)** · [CLI quickstart](docs/cli.md) · [Go quickstart](docs/go.md) · [GitHub Actions](docs/guides/github-action.md) · [Examples](examples/README.md)
+
 **Did Terraform reject the name because it was invalid, or because the regex was broken?**
 Both can make `can(regex(...))` return `false`. TFTest checks the pattern first.
 Then it tests which values your module accepts, without running Terraform,
@@ -9,8 +13,9 @@ Use the **CLI** for a quick check or call the same checks from **Go**.
 For questions like “Will this plan change `random_id.this`?”, TFTest wraps
 [Terratest](https://terratest.gruntwork.io/) so you don't need a plan parser.
 
-**Start here:** [Use the CLI](docs/cli.md) · [Write a Go test](docs/go.md) ·
-[Debug a failure](docs/contributing.md) · [All guides](docs/README.md)
+Want to try it without a checkout? [Install the CLI](#install-the-cli)
+and [catch a broken regex](#catch-a-broken-pattern) in one command.
+To test your own rules, start with [four example inputs](docs/cli.md#3-say-which-names-should-work).
 
 ## Run TFTest in GitHub Actions
 
@@ -36,8 +41,10 @@ tftest version
 
 The [Homebrew formula](https://github.com/Excoriate/homebrew-tap/blob/main/Formula/tftest.rb)
 builds from a checksum-pinned source archive. Installation needs network
-access and Go. Offline checks need neither at run time. Upgrading from a
-preview? Run `brew update`, then `brew upgrade excoriate/tap/tftest`.
+access and Go. Offline checks need neither at run time. See the
+[installation guide](docs/cli.md#1-install-and-locate-the-cli) if Homebrew
+asks you to trust the formula. Upgrading from a preview? Run `brew update`,
+then `brew upgrade excoriate/tap/tftest`.
 
 Prefer Go? Install the CLI from the v0.1.0 module instead:
 
