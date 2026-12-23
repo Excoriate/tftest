@@ -45,3 +45,8 @@
 .direnv/
 .env
 .env.*
+
+website/__pycache__/
+
+# Local design review captures
+.design/

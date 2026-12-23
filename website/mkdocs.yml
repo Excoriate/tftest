@@ -1,0 +1,59 @@
+site_name: TFTest
+site_description: Test Terraform input rules in Go, in GitHub Actions or from your terminal. No provider or cloud account needed for offline checks.
+site_url: https://excoriate.github.io/tftest/
+repo_url: https://github.com/Excoriate/tftest
+repo_name: Excoriate/tftest
+docs_dir: ../docs
+site_dir: ../dist/pages/tftest
+strict: true
+hooks:
+  - guides.py
+validation:
+  links:
+    anchors: warn
+    unrecognized_links: warn
+theme:
+  name: material
+  custom_dir: overrides
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  font: false
+  features:
+    - content.code.copy
+    - navigation.expand
+    - navigation.footer
+    - search.highlight
+    - search.suggest
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+extra_css:
+  - assets/handbook.css
+markdown_extensions:
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+nav:
+  - Start here: README.md
+  - First checks:
+      - CLI quickstart: cli.md
+      - Go quickstart: go.md
+      - GitHub Actions: guides/github-action.md
+  - Testing modules:
+      - Worked examples: examples.md
+      - CLI and suite reference: reference.md
+      - How it works: architecture.md
+  - Contributing:
+      - Debug a failure: contributing.md
+      - Development and releases: contribute.md

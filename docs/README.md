@@ -1,16 +1,27 @@
-# TFTest guides
+# Test Terraform inputs before you plan
 
-Start with the question you need to answer. The first two guides use a
-tiny module you can copy into an empty directory. Neither runs Terraform.
+Change `length(var.name) >= 3` to `length(var.name) > 3` and `abc` stops
+working. Would your tests notice? TFTest checks your module's validation
+rules against examples you expect to pass or fail. No Terraform binary,
+providers or cloud account required.
 
-| I want to… | Start here | You'll know it worked when… |
-| --- | --- | --- |
-| Check a rule from my terminal | [CLI quickstart](cli.md) | Four cases pass, then removing one exposes a missing edge test. |
-| Use TFTest in my Go tests | [Go quickstart](go.md) | `TestNameValidation` passes and a deliberately wrong rejection fails. |
-| Explore everything in the repository | [Eight-step walkthrough](../examples/README.md) | You can show why a minimum of four breaks a caller that supplies `abc`. |
-| Run checks on GitHub | [GitHub Action](guides/github-action.md) | The job checks a pattern, then fails if you break it. |
-| Run a real plan | [Plan-only tests](../examples/README.md#7-check-the-same-cases-with-terraform) | Terraform reports 5 and 13 passing cases. |
-| Debug or change TFTest | [Contributor walkthrough](contributing.md) | You can reproduce a failure and isolate the relevant Go test. |
+## Run your first check
+
+- **[From the terminal](cli.md)** — install the CLI, copy a tiny module and
+  test four names. Remove one case to see which breaking change goes unnoticed.
+- **[From Go](go.md)** — write a test with `testing.T`, then deliberately
+  expect the wrong result. You'll see which case failed and why.
+- **[In GitHub Actions](guides/github-action.md)** — try a workflow without
+  a module first. Then check your own module on every pull request.
+
+## Go further
+
+[Follow the worked examples](../examples/README.md) to check a broken regex,
+test a boundary and compare two versions of a module. To confirm the
+results with Terraform, jump to the [plan-only checks](../examples/README.md#7-check-the-same-cases-with-terraform).
+
+Working on TFTest itself? [Reproduce a failure](contributing.md) and stop
+at the input decision in the Go debugger.
 
 ## Look something up
 
