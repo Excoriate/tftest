@@ -191,7 +191,7 @@ Two commands run an engine on your module:
   [null guard needs a newer version](guides/verdicts.md#null-guards-and-older-engines).
 
 Both use `terraform` from `PATH`. Add `--engine tofu` for OpenTofu. They were tested
-with Terraform 1.14.6 and OpenTofu 1.9.1, and `test plan` also with Terraform 1.17.3.
+with Terraform 1.14.6 and 1.17.3 and with OpenTofu 1.9.1 and 1.13.13.
 Use trusted, self-contained modules. Every variable without a default needs a value
 under `given`; otherwise the result names what is missing. The CLI allows five minutes
 for the run.

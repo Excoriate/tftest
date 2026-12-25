@@ -165,6 +165,7 @@ type computedFixture struct {
 	Want                        Timing
 	CallerDecides               bool `yaml:"caller_decides"`
 	Now, Earlier                string
+	Later                       string // with newer Unicode tables, where that differs
 }
 
 func computedFixtures(t *testing.T) []computedFixture {
@@ -341,7 +342,7 @@ func TestComputedInputsMatchEngines(t *testing.T) {
 			}
 			t.Parallel()
 			records := unknownRecords(t)
-			module := unknownInputs + "output \"r\" {\n  value = [\n    var.ub && false,\n"
+			module := unknownInputs + "output \"r\" {\n  value = [\n    var.ub && false,\n    length(\"क्त\") == 1,\n"
 			for _, r := range records {
 				module += "    (" + r.expr + "),\n"
 			}
@@ -357,23 +358,24 @@ func TestComputedInputsMatchEngines(t *testing.T) {
 			}
 			var plan struct {
 				Outputs map[string]struct {
+					After   []any
 					Unknown []any `json:"after_unknown"`
 				} `json:"output_changes"`
 			}
 			if err := json.Unmarshal(text, &plan); err != nil {
 				t.Fatal(err)
 			}
-			unknown := plan.Outputs["r"].Unknown
-			if len(unknown) != len(records)+1 {
-				t.Fatalf("%d answers for %d expressions", len(unknown), len(records)+1)
+			after, unknown := plan.Outputs["r"].After, plan.Outputs["r"].Unknown
+			if len(unknown) != len(records)+2 || len(after) < 2 {
+				t.Fatalf("%d answers for %d expressions", len(unknown), len(records)+2)
 			}
-			earlier := unknown[0] == true
+			earlier, laterUnicode := unknown[0] == true, after[1] == true
 			for i, r := range records {
 				want, got := r.now, "settled"
 				if earlier {
 					want = r.earlier
 				}
-				if unknown[i+1] == true {
+				if unknown[i+2] == true {
 					got = "waits"
 				}
 				if got != want {
@@ -386,6 +388,9 @@ func TestComputedInputsMatchEngines(t *testing.T) {
 				want := f.Now
 				if earlier {
 					want = f.Earlier
+				}
+				if laterUnicode && f.Later != "" {
+					want = f.Later
 				}
 				if passed != (want == "passes") {
 					t.Errorf("%s: plan passed %t, recorded %s\n%s", f.Name, passed, want, out)

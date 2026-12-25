@@ -17,8 +17,8 @@ import (
 )
 
 // Engines carry the Unicode tables of the Go release and libraries they were built
-// with. Those of Terraform up to 1.16.5 and OpenTofu 1.9.1 are Unicode 15; this
-// package may have newer ones. Where the answer for a text depends on that, the
+// with. Those of Terraform up to 1.17.3 and OpenTofu before 1.13 are Unicode 15; later
+// ones and this package may have newer tables. Where the answer for a text depends on that, the
 // functions below give a doubt, which leaves the case undecided.
 const (
 	engineUnicode = "15.0.0"

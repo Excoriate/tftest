@@ -99,9 +99,12 @@ func TestReviewInputs(t *testing.T) {
 			if got.Status != tt.want || got.Code != tt.code {
 				t.Errorf("got %v, want %s %s", got, tt.want, tt.code)
 			}
-			for _, engine := range enginesOrNone(t) {
-				if accepted := planAccepts(t, engine, tt.src, tt.vars); accepted != tt.accepted {
-					t.Errorf("%s accepts: %t, recorded %t", engine, accepted, tt.accepted)
+			if len(enginesOrNone(t)) == 0 {
+				return
+			}
+			for _, engine := range engines(t) {
+				if accepted := planAccepts(t, engine.name, tt.src, tt.vars); accepted != tt.accepted && !engine.disputes(got.Status, tt.accepted) {
+					t.Errorf("%s accepts: %t, recorded %t", engine.name, accepted, tt.accepted)
 				}
 			}
 		})

@@ -21,8 +21,17 @@ import (
 // installed is an engine on PATH. Current ones settle && and || without a failed
 // operand; see Module.OlderEngines.
 type installed struct {
-	name    string
-	current bool
+	name         string
+	current      bool
+	findsNull    bool // contains accepts a null item
+	laterUnicode bool // newer tables than engineUnicode
+}
+
+// disputes reports a recorded plan that an engine with newer Unicode tables may
+// contradict: this package makes no claim, or passes a rule beside a problem that the
+// rule does not read. Any other verdict has to hold there too.
+func (e installed) disputes(got diagnostic.Status, accepts bool) bool {
+	return e.laterUnicode && (got == diagnostic.Unknown || got == diagnostic.Pass && !accepts)
 }
 
 func engines(t *testing.T) []installed {
@@ -37,7 +46,8 @@ func engines(t *testing.T) []installed {
 		if _, err := fmt.Sscanf(regexp.MustCompile(`v\d+\.\d+`).FindString(string(out)), "v%d.%d", &a, &b); err != nil {
 			t.Fatalf("no version in %q", out)
 		}
-		found = append(found, installed{name, a > 1 || b >= minor})
+		since := func(minor int) bool { return a > 1 || b >= minor }
+		found = append(found, installed{name, since(minor), since(findsNullSince[name]), name == "tofu" && since(13)})
 	}
 	if len(found) == 0 {
 		t.Skip("no engine on PATH")

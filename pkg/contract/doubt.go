@@ -48,6 +48,7 @@ const (
 	caseDoubt       = "the upper or lower case of a letter depends on the Unicode version of the engine"
 	patternDoubt    = "what the pattern matches depends on the Unicode version of the engine"
 	lengthDoubt     = "the length of a text depends on the Unicode version of the engine"
+	nullItemDoubt   = "function contains got a null, which Terraform before 1.16 and OpenTofu before 1.13 refuse"
 	numberDoubt     = "a calculation meets " + numberRange
 	comparisonDoubt = "comparing a value that is partly unknown can end either way"
 )
@@ -58,7 +59,7 @@ func newLogic() *logic {
 	// computed/functions.tsv for what they know about an unknown result. They do not
 	// know that strcontains, can and try give a value. docs/reference.md lists the set.
 	l.functions = map[string]function.Function{
-		"contains": l.watched(evalContains(), true), lengthName: evalLength(l.meet), regexName: evalPattern(stdlib.RegexFunc, l.meet), evalRegexAll: evalPattern(stdlib.RegexAllFunc, l.meet),
+		"contains": evalContains(l.watched(stdlib.ContainsFunc, true), l.meet), lengthName: evalLength(l.meet), regexName: evalPattern(stdlib.RegexFunc, l.meet), evalRegexAll: evalPattern(stdlib.RegexAllFunc, l.meet),
 		alltrueName: evalAllAny(true), anytrueName: evalAllAny(false), canName: tryfunc.CanFunc, tryName: tryfunc.TryFunc,
 		lowerName: evalCase(stdlib.LowerFunc, l.meet), upperName: evalCase(stdlib.UpperFunc, l.meet), "trimspace": neverNull(stdlib.TrimSpaceFunc),
 		"join": stdlib.JoinFunc, "split": stdlib.SplitFunc, "keys": stdlib.KeysFunc, "values": stdlib.ValuesFunc,

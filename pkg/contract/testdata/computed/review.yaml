@@ -156,6 +156,7 @@
   want: undecided
   now: fails
   earlier: fails
+  later: passes
 - name: message-always-fails
   module: |
     variable "x" {
@@ -227,6 +228,7 @@
   want: undecided
   now: fails
   earlier: fails
+  later: passes
 - name: message-reads-a-rejected-default
   module: |
     variable "bad" {
@@ -376,6 +378,7 @@
   want: undecided
   now: fails
   earlier: fails
+  later: passes
 - name: message-hides-an-unsupported-function
   module: |
     variable "x" {

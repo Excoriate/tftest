@@ -102,6 +102,10 @@ func TestFirstPassMatchesRecord(t *testing.T) {
 				if engine == "tofu" && form == "X[0]" && ty == "object" {
 					continue
 				}
+				// Later versions accept the null, so this package makes no claim.
+				if form == "contains(X, null)" && got[j] == '?' && slices.Contains([]string{"list", "set", "tuple"}, ty) {
+					continue
+				}
 				if got[j] != want[k][j] {
 					t.Errorf("%s, X is %s: %c, but %s says %c", question, ty, got[j], engine, want[k][j])
 				}
@@ -169,9 +173,21 @@ func TestFirstPassRecordIsCurrent(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for i, line := range strings.Split(record, "\n") {
-		if was := strings.Split(string(old), "\n"); i >= len(was) || was[i] != line {
-			t.Errorf("the engines now say %q", line)
+	was := strings.Split(string(old), "\n")[1:]
+	for i, form := range firstForms {
+		recorded := strings.Split(was[i], "\t")
+		for _, engine := range engines(t) {
+			column := map[string]int{"terraform": 0, "tofu": 1}[engine.name]
+			want := recorded[column]
+			if engine.current {
+				want = recorded[0] // the record holds a current terraform and an older tofu
+			}
+			if form == "contains(X, null)" && engine.findsNull {
+				want = strings.Repeat(".", size) // it waits for the input
+			}
+			if got := strings.Split(lines[i], "\t")[column]; got != want {
+				t.Errorf("%s: %s now says %s, recorded %s", form, engine.name, got, want)
+			}
 		}
 	}
 }
@@ -286,7 +302,7 @@ func shownMessages(t *testing.T, engine, src string) map[string]bool {
 }
 
 // Terraform shows the message of every rule that is false at the point where it stops,
-// OpenTofu 1.9 only the first. Shown lists the rules that speak for x = "a", for each.
+// OpenTofu only the first. This package answers as Terraform does. Shown lists the rules that speak for x = "a", for each.
 func TestMessagesThatEnginesShow(t *testing.T) {
 	t.Parallel()
 	const no, yes, early, newOnly = `var.x == "z"`, `var.x == "a"`, "try(null == (var.x > 2), true)", `var.x == "z" && local.off`
@@ -354,7 +370,7 @@ func TestMessagesThatEnginesShow(t *testing.T) {
 			}
 			for _, engine := range engines(t) {
 				want := tt.before
-				if engine.current {
+				if engine.current && (engine.name == "terraform" || tt.name == "early last for one family") {
 					want = tt.current
 				}
 				shown := shownMessages(t, engine.name, src)

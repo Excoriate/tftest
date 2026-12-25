@@ -10,8 +10,9 @@ tftest test inputs modules/...
 ```
 
 If nothing turned red, you have nothing to do. If something did, find its message below.
-The new results were compared with real plans in Terraform 1.14.6 and OpenTofu 1.9.1. The
-number limits are a limit of TFTest: the engines accept such numbers.
+The new results were compared with real plans in Terraform 1.14.6 and 1.17.3 and in
+OpenTofu 1.9.1 and 1.13.13. The number limits are a limit of TFTest: the engines accept
+such numbers.
 
 ## A check that passed is now an error
 
@@ -39,13 +40,13 @@ Exit 2. TFTest cannot confirm the old answer.
 | --- | --- | --- |
 | `in error_message, var.NAME is sensitive` (or `ephemeral`) | The value is rejected, but Terraform refuses to print the message. | Remove the variable from `error_message`. |
 | `evaluation failed, whatever the inputs are` | The rule fails before Terraform knows any value, so every plan fails. | Fix the rule. |
-| `function contains failed for this case` | `contains` got a null. A plan fails. | Guard it: `var.x == null ? false : contains(...)`. |
+| `function contains got a null` | Terraform before 1.16 and OpenTofu before 1.13 refuse the plan. Later versions look for the null in the list. | Guard it: `var.x == null ? false : contains(...)`. |
 | `function alltrue failed` or `function anytrue failed` | The argument is a map, or holds an item that is not a boolean. A plan fails. | Pass a list of booleans. For a map, use `values(var.x)`. |
 | `depends on the Unicode version of the engine` | `upper`, `lower`, `length`, a regex class or a comparison met a character that engines treat differently. | Use another character in the case. |
 | `a number outside the supported range` in the module, or `a text becomes a number outside the supported range` | The same limits as in a suite. | Use a number inside the limits. |
 
 Inside `can`, a function that fails counts as `false` instead. So
-`can(contains(["a"], null))` changes from accepted to rejected, and a case that expects
+`can(alltrue(var.x))` with a map changes from accepted to rejected, and a case that expects
 `accept` now fails. Terraform rejects the value as well: correct the expectation or the
 rule.
 

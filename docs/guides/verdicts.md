@@ -121,8 +121,9 @@ if something else failed. The message names the cause, for example
 | --- | --- |
 | A function that is not in the list above, even inside `can` or `try` | Check the case with `tftest test plan`. |
 | A regex pattern that comes from a local or a variable | Write the pattern in the rule, or test it with Terraform. |
-| A function that fails for this value, such as `contains(list, null)` | Terraform refuses that plan. Guard the value first, for example with `var.x == null ? false : contains(...)`. |
-| A case with a `message`, when several rules reject the value and you ask for `--older-engines` | Test a value that only one rule rejects. OpenTofu 1.9.1 prints only the first message, Terraform prints them all. |
+| A function that fails for this value, such as `length(null)` | Terraform refuses that plan. Guard the value first, for example with `var.x == null ? false : length(var.x) > 3`. |
+| `contains` looks for a null, also inside `can` or `try` | Guard the value in the same way. Terraform before 1.16 and OpenTofu before 1.13 refuse the null, later versions accept it. |
+| A case with a `message`, when several rules reject the value and you ask for `--older-engines` | Test a value that only one rule rejects. OpenTofu prints only the first message, Terraform prints them all. Without the flag, TFTest answers as Terraform does. |
 | An error message that shows a `sensitive` or `ephemeral` variable, when the value is rejected | Remove the variable from the message. Terraform refuses to print it. |
 | A character that Unicode versions treat differently, in `upper`, `lower`, `length`, a regex class or a comparison. Inside `can`, `try` or a conditional, also when the answer may not need it | Use another character in the case. Engines can disagree about this one. |
 | Two objects or maps are compared before all their values are known | Compare the attributes one by one. Terraform itself can answer either way. |
@@ -138,9 +139,8 @@ A malformed pattern is an `ERROR`, not a rejection, also inside `can`.
 of `||` and refuse the plan. `&&` differs in the same way.
 
 TFTest follows the current engines: Terraform 1.12 and later, OpenTofu 1.10 and
-later. The OpenTofu 1.10 behavior comes from its
-[changelog](https://github.com/opentofu/opentofu/blob/v1.10/CHANGELOG.md); TFTest has
-been compared with OpenTofu 1.9.1 only.
+later. It has been compared with Terraform 1.14.6 and 1.17.3 and with OpenTofu 1.9.1 and
+1.13.13.
 
 If callers still run older versions, add `--older-engines` to any offline check that
 evaluates rules. A result that would differ there becomes `UNKNOWN` and says why. This

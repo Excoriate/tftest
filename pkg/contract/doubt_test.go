@@ -105,9 +105,12 @@ func TestDoubtsAreNeverLost(t *testing.T) {
 			if at < 0 || lint[at].Status != want {
 				t.Errorf("lint: %v, want %s", lint, want)
 			}
-			for _, engine := range enginesOrNone(t) {
-				if accepts := planAccepts(t, engine, tt.src, map[string]string{"x": "1"}); accepts != tt.accepts {
-					t.Errorf("%s accepts: %t, recorded %t", engine, accepts, tt.accepts)
+			if len(enginesOrNone(t)) == 0 {
+				return
+			}
+			for _, engine := range engines(t) {
+				if accepts := planAccepts(t, engine.name, tt.src, map[string]string{"x": "1"}); accepts != tt.accepts && !engine.disputes(r.Status, tt.accepts) {
+					t.Errorf("%s accepts: %t, recorded %t", engine.name, accepts, tt.accepts)
 				}
 			}
 		})
@@ -162,9 +165,12 @@ func TestDoubtsBehindALostError(t *testing.T) {
 			if r.Status != tt.want || (tt.want == diagnostic.Unknown && truths != nil) {
 				t.Errorf("got %v, want %s", r, tt.want)
 			}
-			for _, engine := range enginesOrNone(t) {
-				if accepts := planAccepts(t, engine, src, map[string]string{"x": hclText(t, c.Value)}); accepts != tt.accepts {
-					t.Errorf("%s accepts: %t, recorded %t", engine, accepts, tt.accepts)
+			if len(enginesOrNone(t)) == 0 {
+				return
+			}
+			for _, engine := range engines(t) {
+				if accepts := planAccepts(t, engine.name, src, map[string]string{"x": hclText(t, c.Value)}); accepts != tt.accepts && !engine.disputes(r.Status, tt.accepts) {
+					t.Errorf("%s accepts: %t, recorded %t", engine.name, accepts, tt.accepts)
 				}
 			}
 		})

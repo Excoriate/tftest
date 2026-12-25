@@ -103,11 +103,27 @@ func evalAllAny(all bool) function.Function {
 	})
 }
 
-// evalContains refuses a null value as the engines do. The library alone accepts one.
-func evalContains() function.Function {
-	return function.New(&function.Spec{Params: []function.Parameter{{Name: "list", Type: cty.DynamicPseudoType}, {Name: "item", Type: cty.DynamicPseudoType}}, Type: function.StaticReturnType(cty.Bool), Impl: func(args []cty.Value, _ cty.Type) (cty.Value, error) {
-		return stdlib.Contains(args[0], args[1])
-	}})
+// evalContains leaves a null item open. Terraform before 1.16 and OpenTofu before 1.13
+// refuse one, and later versions look for it in the list.
+func evalContains(f function.Function, d doubter) function.Function {
+	return function.New(&function.Spec{
+		Params: []function.Parameter{
+			{Name: "list", Type: cty.DynamicPseudoType, AllowUnknown: true},
+			{Name: "item", Type: cty.DynamicPseudoType, AllowUnknown: true, AllowDynamicType: true, AllowNull: true},
+		},
+		Type: func(args []cty.Value) (cty.Type, error) {
+			if args[1].IsNull() {
+				return cty.Bool, nil
+			}
+			return f.ReturnTypeForValues(args)
+		},
+		Impl: func(args []cty.Value, _ cty.Type) (cty.Value, error) {
+			if ty := args[0].Type(); args[1].IsNull() && (ty.IsListType() || ty.IsSetType() || ty.IsTupleType()) {
+				return d(nullItemDoubt)
+			}
+			return f.Call(args)
+		},
+	})
 }
 
 const enginesDiffer = "&& or || meets a null or failed operand, which versions before Terraform 1.12 and OpenTofu 1.10 refuse"

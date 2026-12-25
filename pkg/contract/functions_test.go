@@ -247,10 +247,9 @@ var engineCalls = []struct{ call, want string }{
 	{`anytrue(var.lnull)`, `error`},
 	// contains
 	{`contains(["a", null], "a")`, `true`},
-	{`contains(["a"], null)`, `error`},
-	{`contains([null], null)`, `error`},
-	{`contains(["a"], var.snull)`, `error`},
-	{`contains([], null)`, `error`},
+	{`contains("a", var.snull)`, `error`},
+	{`contains(var.m, var.snull)`, `error`},
+	{`contains(var.lnull, var.snull)`, `error`},
 	{`contains(var.ls, "a")`, `true`},
 	{`contains(var.ss, "a")`, `true`},
 	{`contains(var.m, "1")`, `error`},
@@ -465,9 +464,7 @@ var engineCalls = []struct{ call, want string }{
 
 // splitCalls depend on the version. Current engines settle && and || without a
 // null or failed operand; older ones refuse it. Recorded with terraform 1.14.6 as
-// current and tofu 1.9.1 as older. That OpenTofu changed in 1.10 comes from its
-// changelog and was not run here: the live test checks it once a newer one is
-// installed.
+// current and tofu 1.9.1 as older. OpenTofu 1.10.0 and 1.13.13 answer as current.
 var splitCalls = []struct{ call, current, older string }{
 	{`var.snull == null || length(var.snull) > 1`, `true`, `error`},
 	{`var.snull != null && length(var.snull) > 1`, `false`, `error`},
@@ -480,6 +477,22 @@ var splitCalls = []struct{ call, current, older string }{
 	{`false && var.bnull`, `false`, `error`},
 	{`alltrue([for x in var.lsn : x == null || length(x) > 0])`, `true`, `error`},
 	{`[for x in var.lsn : x if x != null && length(x) > 0]`, `["a"]`, `error`},
+}
+
+var findsNullSince = map[string]int{"terraform": 16, "tofu": 13}
+
+// nullItemCalls look for a null, which this package leaves undecided. Versions before
+// those in findsNullSince refuse it. Later is what the others answer, or empty
+// where the console shows no value because the null has no type.
+var nullItemCalls = []struct{ call, later string }{
+	{`contains(["a"], var.snull)`, `false`},
+	{`contains(["a", var.snull], var.snull)`, `true`},
+	{`contains(var.lsn, var.snull)`, `true`},
+	{`contains(var.ss, var.snull)`, `false`},
+	{`contains([], var.snull)`, `false`},
+	{`contains(["a"], null)`, ``},
+	{`contains([null], null)`, ``},
+	{`contains([], null)`, ``},
 }
 
 func engineAnswer(t *testing.T, m *Module, call string) string {
@@ -540,6 +553,9 @@ func TestEngineAnswersRecorded(t *testing.T) {
 				}
 				check(tt.call, tt.current)
 			}
+			for _, tt := range nullItemCalls {
+				check(tt.call, "undecided")
+			}
 		})
 	}
 }
@@ -593,6 +609,15 @@ func TestEngineAnswersMatchConsole(t *testing.T) {
 					add(tt.call, tt.current)
 				} else {
 					add(tt.call, tt.older)
+				}
+			}
+			findsNull := major > 1 || minor >= findsNullSince[engine]
+			for _, tt := range nullItemCalls {
+				switch {
+				case !findsNull:
+					add(tt.call, "error")
+				case tt.later != "":
+					add(tt.call, tt.later)
 				}
 			}
 			// The console reads one line, and a line has a limited length.
