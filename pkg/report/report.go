@@ -10,6 +10,7 @@ import (
 	"net/url"
 	"strings"
 
+	"github.com/Excoriate/tftest/internal/terminal"
 	"github.com/Excoriate/tftest/pkg/diagnostic"
 )
 
@@ -39,17 +40,19 @@ func count(rs []diagnostic.Result) counts {
 }
 
 // Write emits results in input order. Unknown or absent evidence is never a pass.
+// Text is for people: one line for each result, with control and invisible format
+// characters replaced. The other formats keep every name as it is.
 func Write(w io.Writer, format string, results []diagnostic.Result) error {
 	var b bytes.Buffer
 	c := count(results)
 	switch format {
 	case "text":
 		for _, r := range results {
-			fmt.Fprintf(&b, "%s %s %s: %s", r.Status, r.Code, r.Subject, r.Message)
+			line := fmt.Sprintf("%s %s %s: %s", r.Status, r.Code, r.Subject, r.Message)
 			if r.Range.Filename != "" && r.Range.Start.Line > 0 && r.Range.Start.Column > 0 {
-				fmt.Fprintf(&b, " (%s:%d:%d)", r.Range.Filename, r.Range.Start.Line, r.Range.Start.Column)
+				line += fmt.Sprintf(" (%s:%d:%d)", r.Range.Filename, r.Range.Start.Line, r.Range.Start.Column)
 			}
-			b.WriteByte('\n')
+			b.WriteString(terminal.Clean(line) + "\n")
 		}
 		noun := "errors"
 		if c.Error == 1 {
