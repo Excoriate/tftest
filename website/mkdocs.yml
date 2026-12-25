@@ -53,7 +53,11 @@ nav:
       - GitHub Actions: guides/github-action.md
   - Testing modules:
       - Worked examples: examples.md
+      - What a result means: guides/verdicts.md
+      - Add to existing modules: guides/existing-module.md
+      - Before a release: guides/release.md
       - CLI and suite reference: reference.md
+      - Upgrade from v0.1.1: guides/upgrade.md
       - How it works: architecture.md
   - Contributing:
       - Debug a failure: contributing.md

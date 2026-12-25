@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: Excoriate/tftest@v0.1.0
+      - uses: Excoriate/tftest@v0.1.0 # x-release-please-version
         with:
           command: install
       - name: Check a pattern without installing Terraform
@@ -36,9 +36,13 @@ jobs:
           HCL
 ```
 
+<!-- x-release-please-start-version -->
+
 Look for `tftest v0.1.0` and `Valid regex pattern`. Change the pattern
 to `"["` in a test copy. The same check should fail with
 `Invalid regex pattern: missing closing ]`, not accept the broken rule.
+
+<!-- x-release-please-end -->
 
 [See the released Action run in a separate repository](https://github.com/Excoriate/homebrew-tap/actions/runs/51256374170).
 That workflow also tests a deliberate failure. It expects two names to
@@ -65,7 +69,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: Excoriate/tftest@v0.1.0
+      - uses: Excoriate/tftest@v0.1.0 # x-release-please-version
         id: cases
         with:
           path: .
@@ -86,7 +90,7 @@ reads the report; it doesn't undo the failure.
 | Input | Default | What to set |
 | --- | --- | --- |
 | `command` | `test inputs` | `test inputs`, `lint`, `inspect`, `coverage`, `mutate`, `boundaries` or `install`. |
-| `path` | Current directory | Module directory. For source checks, you can also use one native `.tf` file. |
+| `path` | Current directory | Module directory. For source checks, you can also use one native `.tf` file. After v0.1.1, `modules/...` checks every module below `modules` with `test inputs`, `lint`, `coverage` or `mutate`. |
 | `suite` | None | Instead of `path`, specify a YAML file for `test inputs`, `coverage` or `mutate`. |
 | `format` | `text` | `text`, `json`, `junit` or `sarif`. |
 
@@ -106,8 +110,8 @@ Action uploads no artifacts. Only print fields you're comfortable sharing.
 
 `command: install` takes no additional inputs. It puts the binary on PATH
 for later steps. It doesn't install the [coding agent skill](agent-skill.md).
-Use it for other commands such as `tftest compare` or
-`tftest property`. Only run [plans and Go tests](../reference.md#terraform-execution)
+Use it for other commands and flags, such as `tftest release`, `tftest computed` or
+`--baseline`; the Action's inputs don't cover them. Only run [plans and Go tests](../reference.md#terraform-execution)
 on trusted code. They can contact services and run code with the job's access.
 
 Use the versioned release above or pin the full commit from the matching
