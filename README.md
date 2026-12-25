@@ -25,12 +25,16 @@ to check a module offline and explain failures without running a plan.
 Find [TFTest on GitHub Marketplace](https://github.com/marketplace/actions/tftest-terraform-input-contracts).
 After checking out a module with `tftest.yaml`, add this step to your job:
 
+<!-- x-release-please-start-version -->
+
 ```yaml
 - uses: Excoriate/tftest@v0.1.0
   with:
     command: test inputs
     path: .
 ```
+
+<!-- x-release-please-end -->
 
 A mismatch or an inconclusive result fails the step. No Terraform binary or
 cloud credentials are needed. To install the CLI for later steps instead,
@@ -96,6 +100,8 @@ passes. That tells you it compiles, not that it accepts the right names.
 
 ## Try the included examples
 
+<!-- x-release-please-start-version -->
+
 If you only have the CLI, get the examples for v0.1.0. Skip this step if
 you're already in the checkout.
 
@@ -103,6 +109,8 @@ you're already in the checkout.
 git clone --branch v0.1.0 --depth 1 https://github.com/Excoriate/tftest.git
 cd tftest
 ```
+
+<!-- x-release-please-end -->
 
 ### Find a test that would miss a breaking change
 
@@ -119,8 +127,9 @@ The [five cases](examples/names/tftest.yaml) pass. Now try
 `tftest mutate --suite examples/weak.yaml`. The smaller suite accepts
 `demo` and rejects `ABCD` and `ab`. It still passes if the minimum changes
 from 3 to 4. Only a name right at that edge, such as `abc`, exposes the change.
+`tftest suggest --suite examples/weak.yaml` prints the cases it misses.
 
-![CLI recording: detect a malformed regex, check five names, probe both limits, then catch two changes a weaker suite missed](img/tftest-demo.gif)
+![CLI recording: detect a malformed regex, check five names, catch two changes a weaker suite missed, then print two more suggested cases](img/tftest-demo.gif)
 
 [Follow the recording in text](examples/README.md) or run
 `bash examples/check.sh` to check the **installed** CLI, including intentional
@@ -134,29 +143,43 @@ failures. To build and test this **checkout** instead, run `just contracts`.
   messages. `boundaries` shows what happens near a limit. `property` tests
   a range you specify independently.
 - **Test your tests:** `coverage` finds rules with missing cases. `mutate`
-  changes one rule at a time in memory. `compare` replays your cases against
-  a candidate module.
-- **Use Terraform:** `generate` prints plan-only tests **including case values**.
-  `test plan` runs them. [See the isolation limits](docs/reference.md#terraform-execution).
-- **Use Go:** [run the SDK example](examples/sdk/main.go), check
+  changes one rule at a time in memory. `suggest` prints the cases you miss, and
+  `tui` lets you accept them on screen.
+- **Start or reuse a suite:** `init` drafts one from the module. `import` reads a
+  `.tftest.hcl` file. Review a draft: it records bugs too.
+- **Release a module:** `compare` replays your cases against a new version. `release`
+  searches for other calls that would break. Finding none is not proof.
+- **Plan with computed values:** `computed` shows which inputs must be known at plan,
+  for the accepted cases in your suite.
+- **Check many modules:** end the path in `/...`, and
+  [set known failures aside](docs/guides/existing-module.md#set-known-failures-aside) with `--baseline`.
+- **Use Terraform or OpenTofu:** `generate` prints plan-only tests **including case values**.
+  `test plan` runs them. `verify` compares TFTest's answers with the engine's.
+  [See the isolation limits](docs/reference.md#terraform-execution).
+- **Use Go:** [write cases and fuzz rules with contracttest](docs/go.md#write-shorter-tests),
+  [run the SDK example](examples/sdk/main.go), check
   [options without Terraform](#check-a-variable-without-running-terraform)
   or [a real plan](#check-a-real-plan) with `just example`. That recipe never
   applies the plan. Select trusted tests only with `test go`:
   [TestLifecycle](test/examples/simple/basic_options_test.go) **applies and
   destroys resources.**
 
-Offline evaluation covers a [subset of Terraform](docs/reference.md#offline-evaluation).
+Offline evaluation covers a [subset of Terraform](docs/guides/verdicts.md).
 For checks, exit **0** means all passed, **1** means a failure or error,
 and **2** means incomplete evidence or no applicable checks. Use
 `--format json`, `junit` or `sarif` in automation. Don't ignore the exit code.
+Run `tftest help COMMAND` for the flags of one command.
 
-TFTest is pre-1.0. See the [release notes](https://github.com/Excoriate/tftest/releases),
+TFTest is pre-1.0. [Upgrading from v0.1.1?](docs/guides/upgrade.md) A few results
+change. See the [release notes](https://github.com/Excoriate/tftest/releases),
 [original design question](https://github.com/Excoriate/tftest/issues/44)
 and [project board](https://github.com/users/Excoriate/projects/7).
 
 ## Add TFTest to a Go module
 
 Use Go 1.27.5 or later. In your own module, choose the package you need:
+
+<!-- x-release-please-start-version -->
 
 ```bash
 # Test input validations without Terraform
@@ -165,6 +188,8 @@ go get github.com/Excoriate/tftest/pkg/contract@v0.1.0
 # Or use Terratest scenarios for plans and lifecycle tests
 go get github.com/Excoriate/tftest/pkg/scenario@v0.1.0
 ```
+
+<!-- x-release-please-end -->
 
 [Write your first contract test](docs/go.md) in an empty directory, or run
 `go run ./examples/sdk` from the checkout. The [package map](docs/architecture.md)
@@ -233,6 +258,8 @@ func TestReplicas(t *testing.T) {
 }
 ```
 
+<!-- x-release-please-start-version -->
+
 To try this against the published package, start at the root of the
 v0.1.0 examples checkout and switch to a temporary directory:
 
@@ -241,8 +268,12 @@ export CONSUMER_SOURCE="$PWD"
 cd "$(mktemp -d)"
 ```
 
+<!-- x-release-please-end -->
+
 These commands download the package, copy the test from this README and
 run it. Go may download dependencies on the first run.
+
+<!-- x-release-please-start-version -->
 
 <!-- consumer-check: replicas where=outside -->
 
@@ -252,6 +283,8 @@ go get github.com/Excoriate/tftest/pkg/scenario@v0.1.0
 sed -n '/^```go$/,/^```$/p' "$CONSUMER_SOURCE/README.md" | sed '1d;$d' > replicas_test.go
 go test -v
 ```
+
+<!-- x-release-please-end -->
 
 Look for `--- PASS: TestReplicas`. Change just the input to `2` and rerun
 `go test -v` to see `replicas = 2, want 3`. If TFTest reports no Terraform

@@ -45,6 +45,14 @@ jobs:
           unzip -q terraform.zip terraform
           cd "$GITHUB_WORKSPACE"
           PATH="$RUNNER_TEMP:$PATH" just tf-fmt-check plans
+      - name: Compare verdicts with Terraform 1.17.3 and OpenTofu 1.13.13
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSLo tofu.zip https://github.com/opentofu/opentofu/releases/download/v1.13.13/tofu_1.13.13_linux_amd64.zip
+          echo "fd5382d25a14f19fd03c6190407bd1e940492b81cbf72c00a6d0743a0eba7068  tofu.zip" | sha256sum --check
+          unzip -q tofu.zip tofu
+          cd "$GITHUB_WORKSPACE"
+          PATH="$RUNNER_TEMP:$PATH" bash scripts/check-engines.sh
       - run: ./bin/tftest test go test/examples/simple --run TestWithVarOptionsInvalid
       - name: Confirm checks left the checkout unchanged
         run: |

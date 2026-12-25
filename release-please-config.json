@@ -62,7 +62,9 @@
       ],
       "draft": false,
       "extra-files": [
-        "README.md"
+        "README.md",
+        "docs/go.md",
+        "docs/guides/github-action.md"
       ],
       "prerelease": false,
       "release-type": "go"

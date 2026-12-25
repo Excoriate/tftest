@@ -22,9 +22,10 @@ func TestInputs(m *Module, s Suite) []diagnostic.Result {
 	}
 	results := make([]diagnostic.Result, 0, len(s.Cases))
 	ordinals := make(map[string]int)
+	e := newEvaluator(m)
 	for _, c := range s.Cases {
 		ordinals[c.Variable]++
-		r, _ := Evaluate(m, c)
+		r, _ := e.evaluate(c)
 		r.Subject = suiteSubject(c, ordinals[c.Variable])
 		results = append(results, r)
 	}

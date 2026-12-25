@@ -1,0 +1,610 @@
+# Checked against terraform 1.14.6 (now) and tofu 1.9.1 (earlier) by TestComputedInputsMatchEngines.
+- name: a04-count-null-idiom
+  module: |
+    variable "s" {
+      type = string
+      default = null
+    }
+    resource "terraform_data" "x" {
+      count = var.s == null ? 0 : 1
+    }
+  suite: |
+    module: .
+    variables:
+      s: {accept: [ok]}
+  caller: |
+    s = terraform_data.up.id
+  input: var.s
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: a08-eq-null-via-local
+  module: |
+    variable "s" {
+      type = string
+      default = "d"
+    }
+    locals { t = upper(var.s) }
+    resource "terraform_data" "x" {
+      count = local.t == null ? 1 : 0
+    }
+  suite: |
+    module: .
+    variables:
+      s: {accept: [d]}
+  caller: |
+    s = terraform_data.up.id
+  input: var.s
+  meta: count
+  want: plan
+  now: passes
+  earlier: passes
+- name: a10-count-null-idiom-unrefined
+  module: |
+    variable "s" {
+      type = string
+      default = null
+    }
+    resource "terraform_data" "x" {
+      count = var.s == null ? 0 : 1
+    }
+  suite: |
+    module: .
+    variables:
+      s: {accept: [ok]}
+  caller: |
+    s = terraform_data.dyn.output
+  input: var.s
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: fails
+  earlier: fails
+- name: b01-prefix-startswith
+  module: |
+    variable "s" {
+      type = string
+      validation {
+        condition = startswith(var.s, "y-")
+        error_message = "must start y-"
+      }
+    }
+  suite: |
+    module: .
+    variables:
+      s: {accept: ["y-ok"]}
+  caller: |
+    s = "x-${terraform_data.up.id}"
+  input: var.s
+  want: can-wait
+  caller_decides: true
+  now: fails
+  earlier: fails
+- name: b04-prefix-regex
+  module: |
+    variable "s" {
+      type = string
+      validation {
+        condition = can(regex("^y-", var.s))
+        error_message = "regex"
+      }
+    }
+  suite: |
+    module: .
+    variables:
+      s: {accept: ["y-ok"]}
+  caller: |
+    s = "x-${terraform_data.up.id}"
+  input: var.s
+  want: can-wait
+  now: passes
+  earlier: passes
+- name: b06-count-prefix-eq
+  module: |
+    variable "s" {
+      type = string
+    }
+    resource "terraform_data" "x" {
+      count = var.s == "never" ? 1 : 0
+    }
+  suite: |
+    module: .
+    variables:
+      s: {accept: ["never"]}
+  caller: |
+    s = "x-${terraform_data.up.id}"
+  input: var.s
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: c03-try-missing-attr
+  module: |
+    variable "o" {
+      type = object({ a = string })
+      validation {
+        condition = try(var.o.zzz, "d") == "zzz"
+        error_message = "x"
+      }
+    }
+  suite: |
+    module: .
+    variables:
+      o: {accept: [{a: x}]}
+  caller: |
+    o = { a = terraform_data.up.id }
+  input: var.o
+  want: plan
+  now: fails
+  earlier: fails
+- name: c04c-try-any-jsondecode-dynamic
+  module: |
+    variable "d" {
+      type = any
+      validation {
+        condition = try(var.d.x, "def") == "zzz"
+        error_message = "x"
+      }
+    }
+  suite: |
+    module: .
+    variables:
+      d: {accept: [ok]}
+  caller: |
+    d = jsondecode(terraform_data.up.id)
+  input: var.d
+  want: can-wait
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: d01-and-unknown-right
+  module: |
+    variable "o" {
+      type = object({ a = string, b = string })
+      validation {
+        condition = var.o.a == "ok" && var.o.b == "x"
+        error_message = "x"
+      }
+    }
+  suite: |
+    module: .
+    variables:
+      o: {accept: [{a: bad, b: y}]}
+  caller: |
+    o = { a = "bad", b = terraform_data.up.id }
+  input: var.o.b
+  want: engine-dependent
+  caller_decides: true
+  now: fails
+  earlier: passes
+- name: d05-count-or-true
+  module: |
+    variable "o" {
+      type = object({ a = string, b = string })
+    }
+    resource "terraform_data" "x" {
+      count = (var.o.a == "ok" || var.o.b == "x") ? 1 : 0
+    }
+  suite: |
+    module: .
+    variables:
+      o: {accept: [{a: ok, b: y}]}
+  caller: |
+    o = { a = "ok", b = terraform_data.up.id }
+  input: var.o.b
+  meta: count
+  want: engine-dependent
+  caller_decides: true
+  now: passes
+  earlier: fails
+- name: e02-foreach-map-unknown-value
+  module: |
+    variable "tags" { type = map(string) }
+    resource "terraform_data" "x" {
+      for_each = var.tags
+      input = each.value
+    }
+  suite: |
+    module: .
+    variables:
+      tags: {accept: [{k: v}]}
+  caller: |
+    tags = { k = terraform_data.up.id }
+  input: "var.tags[*]"
+  meta: for_each
+  want: plan
+  now: passes
+  earlier: passes
+- name: e04-foreach-set-var
+  module: |
+    variable "ids" { type = set(string) }
+    resource "terraform_data" "x" {
+      for_each = var.ids
+    }
+  suite: |
+    module: .
+    variables:
+      ids: {accept: [[a]]}
+  caller: |
+    ids = toset([terraform_data.up.id])
+  input: "var.ids[*]"
+  meta: for_each
+  want: must-be-known
+  now: fails
+  earlier: fails
+- name: u02-alltrue-known-false-elem
+  module: |
+    variable "ids" {
+      type = list(string)
+      validation {
+        condition = alltrue([for s in var.ids : length(s) > 3])
+        error_message = "short"
+      }
+    }
+  suite: |
+    module: .
+    variables:
+      ids: {accept: [[abcd, ab]]}
+  caller: |
+    ids = [terraform_data.up.id, "ab"]
+  input: "var.ids[*]"
+  want: can-wait
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: new-middle-item
+  module: |
+    variable "ids" {
+      type = list(string)
+      validation {
+        condition     = var.ids[1] == "b"
+        error_message = "x"
+      }
+    }
+  suite: |
+    module: .
+    variables:
+      ids: {accept: [[a, b, c]]}
+  caller: |
+    ids = ["a", terraform_data.up.id, "c"]
+  input: "var.ids[*]"
+  want: can-wait
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: new-null-guard
+  module: |
+    variable "o" {
+      type = object({ a = string })
+      default = null
+      validation {
+        condition     = var.o == null || var.o.a == "x"
+        error_message = "x"
+      }
+    }
+  suite: |
+    module: .
+    variables:
+      o: {accept: [null]}
+  caller: |
+    o = null
+  input: var.o
+  want: engine-dependent
+  now: passes
+  earlier: fails
+- name: new-count-behind-switch
+  module: |
+    variable "on" {
+      type = bool
+      default = false
+    }
+    variable "ids" {
+      type = list(string)
+    }
+    resource "terraform_data" "x" {
+      count = var.on ? length(var.ids) : 0
+    }
+  suite: |
+    module: .
+    cases:
+      - {variable: ids, value: [a], expect: accept}
+      - {variable: ids, value: [a], given: {on: true}, expect: accept}
+  caller: |
+    on = true
+    ids = jsondecode(terraform_data.up.id)
+  input: var.ids
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: fails
+  earlier: fails
+- name: new-foreach-nested-attr
+  module: |
+    variable "items" {
+      type = map(object({ size = string }))
+    }
+    resource "terraform_data" "x" {
+      for_each = var.items
+    }
+  suite: |
+    module: .
+    variables:
+      items: {accept: [{k: {size: s}}]}
+  caller: |
+    items = { k = { size = terraform_data.up.id } }
+  input: "var.items[*].size"
+  meta: for_each
+  want: plan
+  now: passes
+  earlier: passes
+- name: new-foreach-key-from-attr
+  module: |
+    variable "items" {
+      type = list(object({ name = string }))
+    }
+    resource "terraform_data" "x" {
+      for_each = { for i in var.items : i.name => i }
+    }
+  suite: |
+    module: .
+    variables:
+      items: {accept: [[{name: a}, {name: b}]]}
+  caller: |
+    items = [{ name = "a" }, { name = terraform_data.up.id }]
+  input: "var.items[*].name"
+  meta: for_each
+  want: must-be-known
+  now: fails
+  earlier: fails
+- name: new-count-local-chain
+  module: |
+    variable "off" {
+      type = bool
+    }
+    locals {
+      on = !var.off
+      n  = local.on ? 2 : 0
+    }
+    resource "terraform_data" "x" {
+      count = local.n
+    }
+  suite: |
+    module: .
+    variables:
+      off: {accept: [true]}
+  caller: |
+    off = terraform_data.up.id == "x"
+  input: var.off
+  meta: count
+  want: must-be-known
+  now: fails
+  earlier: fails
+- name: new-branch-not-taken
+  module: |
+    variable "o" {
+      type = object({ mode = string, key = string })
+      validation {
+        condition     = var.o.mode == "a" ? false : length(var.o.key) > 3
+        error_message = "x"
+      }
+    }
+  suite: |
+    module: .
+    variables:
+      o: {accept: [{mode: a, key: k}]}
+  caller: |
+    o = { mode = "a", key = terraform_data.up.id }
+  input: var.o.key
+  want: plan
+  now: fails
+  earlier: fails
+- name: new-alltrue-false-first
+  module: |
+    variable "o" {
+      type = object({ a = string, b = string })
+      validation {
+        condition     = alltrue([var.o.a == "ok", var.o.b == "ok"])
+        error_message = "x"
+      }
+    }
+  suite: |
+    module: .
+    variables:
+      o: {accept: [{a: bad, b: k}]}
+  caller: |
+    o = { a = "bad", b = terraform_data.up.id }
+  input: var.o.b
+  want: plan
+  now: fails
+  earlier: fails
+- name: new-any-inside-object
+  module: |
+    variable "o" {
+      type = object({ x = any })
+      validation {
+        condition     = try(var.o.x.y, "d") == "z"
+        error_message = "x"
+      }
+    }
+  suite: |
+    module: .
+    variables:
+      o: {accept: [{x: text}]}
+  caller: |
+    o = { x = jsondecode(terraform_data.up.id) }
+  input: var.o.x
+  want: can-wait
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: new-non-nullable
+  module: |
+    variable "s" {
+      type = string
+      nullable = false
+    }
+    resource "terraform_data" "x" {
+      count = var.s == null ? 0 : 1
+    }
+  suite: |
+    module: .
+    variables:
+      s: {accept: [a]}
+  caller: |
+    s = terraform_data.dyn.output
+  input: var.s
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: fails
+  earlier: fails
+- name: new-any-foreach
+  module: |
+    variable "d" {
+      type = any
+    }
+    resource "terraform_data" "x" {
+      for_each = var.d
+    }
+  suite: |
+    module: .
+    variables:
+      d: {accept: [{k: v}]}
+  caller: |
+    d = jsondecode(terraform_data.up.id)
+  input: var.d
+  meta: for_each
+  want: must-be-known
+  now: fails
+  earlier: fails
+- name: new-logic-in-local
+  module: |
+    variable "f" {
+      type = bool
+    }
+    variable "g" {
+      type = bool
+      default = false
+    }
+    locals { on = var.f && var.g }
+    resource "terraform_data" "x" {
+      count = local.on ? 1 : 0
+    }
+  suite: |
+    module: .
+    variables:
+      f: {accept: [true]}
+  caller: |
+    f = terraform_data.up.id == "x"
+  input: var.f
+  meta: count
+  want: engine-dependent
+  now: passes
+  earlier: fails
+- name: new-other-variables-rule
+  module: |
+    variable "a" {
+      type = string
+      default = "px"
+      validation {
+        condition     = startswith(var.a, "p") && length(var.b) < 3
+        error_message = "x"
+      }
+    }
+    variable "b" {
+      type = string
+    }
+  suite: |
+    module: .
+    variables:
+      b: {accept: [yy]}
+  caller: |
+    b = terraform_data.up.id
+  input: var.b
+  want: can-wait
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: new-optional-default
+  module: |
+    variable "o" {
+      type = object({ a = string, n = optional(number, 1) })
+    }
+    resource "terraform_data" "x" {
+      count = var.o.n
+    }
+  suite: |
+    module: .
+    variables:
+      o: {accept: [{a: x}]}
+  caller: |
+    o = { a = terraform_data.up.id }
+  input: var.o.a
+  meta: count
+  want: plan
+  now: passes
+  earlier: passes
+- name: new-logic-inside-try
+  module: |
+    variable "o" {
+      type = object({ a = string, b = string })
+      validation {
+        condition     = try(var.o.a == "ok" && var.o.b == "ok", false)
+        error_message = "x"
+      }
+    }
+  suite: |
+    module: .
+    variables:
+      o: {accept: [{a: bad, b: k}]}
+  caller: |
+    o = { a = "bad", b = terraform_data.up.id }
+  input: var.o.b
+  want: engine-dependent
+  caller_decides: true
+  now: fails
+  earlier: passes
+- name: new-set-item
+  module: |
+    variable "ids" {
+      type = set(string)
+      validation {
+        condition     = contains(var.ids, "b")
+        error_message = "x"
+      }
+    }
+  suite: |
+    module: .
+    variables:
+      ids: {accept: [[a, b]]}
+  caller: |
+    ids = ["a", terraform_data.up.id]
+  input: "var.ids[*]"
+  want: can-wait
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: new-null-idiom-object
+  module: |
+    variable "o" {
+      type    = object({ a = string })
+      default = null
+    }
+    resource "terraform_data" "x" {
+      count = var.o == null ? 0 : 1
+    }
+  suite: |
+    module: .
+    variables:
+      o: {accept: [{a: x}]}
+  caller: |
+    o = jsondecode(terraform_data.up.id)
+  input: var.o
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: fails
+  earlier: fails

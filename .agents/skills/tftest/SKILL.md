@@ -20,10 +20,13 @@ metadata:
 MUST and NEVER are binding. A missing prerequisite leaves that claim
 BLOCKED, not passed. Report the narrowest result you can establish.
 
-This skill is read-only. NEVER run `terraform`, `tftest test plan` or
-`tftest test go` as a fallback. Plans can run provider code; Go tests can
-change infrastructure. NEVER print or save generated HCL as a diagnostic:
-`generate` includes the case values and does not check the module.
+This skill is read-only. NEVER run `terraform`, `tofu`, `tftest test plan`,
+`tftest verify` or `tftest test go` as a fallback. Plans can run provider code;
+Go tests can change infrastructure. NEVER print or save generated HCL as a diagnostic:
+`generate` includes the case values and does not check the module. `suggest`,
+`init`, `import` and `release --cases` print values too: run them only when the caller
+asks for cases. NEVER open `tftest tui`, which can change the suite, and NEVER write a
+baseline to turn a failing run green.
 
 ## Triage the question
 
@@ -38,7 +41,10 @@ edit. None of those is a Terraform plan.
 | Do these examples behave as promised? | `tftest test inputs DIR` | Matching accept/reject cases, one variable at a time |
 | Did we exercise each rule? | `tftest coverage DIR` | A positive witness and a rejection failing only that rule |
 | Would a small edit escape? | `tftest mutate DIR` | In-memory rule removals and inclusive/exclusive flips |
+| Which case is missing? | `tftest suggest DIR` | Today's verdict for each missed edit, which may be the bug |
 | Did a candidate break callers? | `tftest compare OLD --against NEW` | Old expectations replayed on new source |
+| Would it break other calls? | `tftest release OLD --against NEW` | A bounded search. "No break found" is not compatibility |
+| Can this input be computed? | `tftest computed DIR` | Only the accepted cases in the suite. `PASS` means answered; read the code |
 | What happens around a limit? | `tftest boundaries DIR` | Observations, not a verdict about intended policy |
 | Does it match an independent range? | `tftest property DIR --var size --min 1 --max 5 --seed 7` | Sampled integers or lowercase string lengths, inclusive bounds |
 
@@ -71,7 +77,8 @@ get a green result.
 2. MUST confirm a trusted binary with `command -v tftest` and
    `tftest version`, or use the caller's explicit build throughout.
    If absent, point to the [install guide](https://excoriate.github.io/tftest/cli/)
-   and stop. `tftest --help` lists commands, not per-command details.
+   and stop. `tftest help COMMAND` explains one command. If it is unknown, the
+   binary is older than this skill: report that instead of guessing.
 3. MUST choose the smallest applicable check above. For suite checks,
    missing expectations block the verdict. Offer a synthetic example
    instead of modifying the caller's files:
@@ -84,7 +91,7 @@ get a green result.
    ```
 
    List inputs need nested lists. Quote numeric-looking strings. Other
-   variables use defaults. An optional `message` applies to every rejection
+   variables use defaults, or the values under `given`. An optional `message` applies to every rejection
    for that variable; a message mismatch can fail a correct rejection.
 4. MUST capture the command's own exit code and its report together.
    For automation, append `--format json`; read `results` and `counts`.
@@ -101,7 +108,8 @@ CONDITION: A command returned nonzero, or a caller expects rejection.
 
 ACTION: MUST separate each result, including unknowns alongside failures.
 
-- **0:** all reported checks passed. State the tested scope.
+- **0:** all reported checks passed, or `--baseline` marks each failure as known.
+  State the tested scope and any known failures.
 - **1:** at least one `FAIL` or `ERROR`, or a usage problem. A
   `mismatch` is a missed expectation. An invalid regex is a source error,
   not a valid rejection. Check the code before proposing a change.
@@ -134,7 +142,7 @@ If the question is about a particular rejection, NEVER infer rule identity
 from aggregate coverage. Look for an existing suite with that one rejection
 and a positive control, targeted separately at each revision. Compare the
 isolated witnesses and source conditions, not just rule numbers. Without
-those controls, report the gap. Only `compare` accepts `--against`.
+those controls, report the gap. Only `compare` and `release` accept `--against`.
 
 **Return** the scoped verdict first, then binary version, check and target,
 exit, counts, relevant status/code, safe identifier and one next step.

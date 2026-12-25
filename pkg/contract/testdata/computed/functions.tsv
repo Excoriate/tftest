@@ -1,0 +1,92 @@
+# terraform 1.14.6	tofu 1.9.1	what each engine knows about the unknown result of a function or operator
+settled	settled	contains(["a"], var.u) == null
+settled	settled	contains(var.ul, "a") == null
+waits	waits	contains(var.dyn, "a") == null
+settled	settled	length(var.u) == null
+settled	settled	length(var.dyn) == null
+settled	settled	length(var.um) == null
+waits	waits	length(var.u) < 0
+waits	waits	length(var.ul) < 0
+waits	waits	length(var.um) < 0
+waits	waits	length(var.dyn) < 0
+waits	waits	length(var.p) < 2
+settled	settled	regex("a", var.u) == null
+settled	settled	regex("a", var.dyn) == null
+waits	waits	startswith(regex("^x-", var.p), "y")
+settled	settled	regexall("a", var.dyn) == null
+waits	waits	length(regexall("a", var.u)) < 0
+settled	settled	alltrue([var.ub]) == null
+settled	settled	alltrue(var.ul2) == null
+settled	settled	alltrue(var.dyn) == null
+settled	settled	anytrue([var.ub]) == null
+settled	settled	anytrue(var.ul2) == null
+settled	settled	anytrue(var.dyn) == null
+waits	waits	can(var.u) == null
+waits	waits	can(var.dyn.x) == null
+waits	waits	try(var.u, "a") == null
+waits	waits	try(var.n, "a") == null
+waits	waits	try(var.p, "a") == "y"
+waits	waits	try(var.rn, 0) > 5
+waits	waits	length(try(var.el, []))
+settled	settled	lower(var.u) == null
+settled	settled	upper(var.u) == null
+settled	settled	trimspace(var.u) == null
+settled	settled	lower(var.dyn) == null
+settled	settled	upper(var.dyn) == null
+settled	settled	trimspace(var.dyn) == null
+waits	waits	upper(var.p) == "y"
+waits	waits	trimspace(var.p) == "y"
+waits	waits	length(lower(var.p)) < 1
+settled	settled	join(",", var.ul) == null
+settled	settled	join(",", var.dyn) == null
+settled	settled	join(var.u, ["a", "b"]) == null
+waits	waits	startswith(join("", [var.p]), "y")
+waits	waits	length(join(",", var.ul)) < 0
+settled	settled	split(var.u, "a,b") == null
+settled	settled	split(",", var.dyn) == null
+waits	waits	length(split(",", var.u)) < 0
+waits	waits	length(split(",", var.u)) < 1
+waits	waits	length(keys(var.um)) < 0
+waits	waits	keys(var.dyn) == null
+settled	settled	values(var.um) == null
+waits	waits	values(var.dyn) == null
+waits	waits	length(values(var.um)) < 0
+waits	waits	length(values(var.rm)) > 1
+settled	settled	startswith(var.u, "x") == null
+settled	settled	startswith("abc", var.u) == null
+settled	settled	startswith(var.dyn, "x") == null
+settled	settled	endswith(var.u, "x") == null
+settled	settled	endswith("abc", var.u) == null
+settled	settled	endswith(var.dyn, "x") == null
+waits	waits	strcontains(var.u, "x") == null
+waits	waits	strcontains("abc", var.u) == null
+waits	waits	strcontains(var.dyn, "x") == null
+waits	waits	toset(var.dyn) == null
+waits	waits	toset(split(",", var.u)) == null
+waits	waits	length(toset(var.ul)) < 0
+waits	waits	length(toset(var.rl)) > 2
+settled	settled	(var.ub && true) == null
+settled	settled	(true && var.ub) == null
+settled	settled	(var.ub || false) == null
+settled	settled	(!var.ub) == null
+settled	settled	(var.num > 1) == null
+settled	settled	(var.num >= 1) == null
+settled	settled	(var.num + 1) == null
+settled	settled	(var.num * 2) == null
+settled	settled	(var.num / 2) == null
+settled	settled	(var.num % 2) == null
+settled	settled	(-var.num) == null
+settled	settled	(var.u == "a") == null
+settled	settled	(var.u != "a") == null
+waits	waits	(var.ub ? "a" : null) == null
+waits	waits	(var.ub ? var.u : "a") == null
+waits	waits	var.ul[0] == null
+waits	waits	var.um["a"] == null
+waits	waits	var.uo.a == null
+waits	waits	[for s in var.ul : s] == null
+waits	waits	[for s in var.ul : s if s != ""] == null
+waits	waits	{for s in var.ul : s => s} == null
+settled	settled	var.ul[*] == null
+waits	waits	var.dyn.x == null
+settled	settled	(var.dyn == "a") == null
+settled	settled	(var.dyn && true) == null

@@ -1,0 +1,11 @@
+ERROR    name
+         Regex pattern must be a string
+         names/variables.tf:8:31
+         8 | condition     = can(regex(local.pattern, var.name))
+           |                           ^~~~~~~~~~~~~
+
+Next
+  Fix the pattern, then:
+    tftest lint names
+
+ERROR    lint: 1 error

@@ -1,0 +1,24 @@
+{
+ "controls": {
+  "interruption-ignored": "441517a2574f9eaa82fb7f68e5a0a49bba89948e781c8d5f686cc32ab633a558",
+  "model-calls-an-incomplete-run-undecided": "0cd4a6168b730213514f3077d7ef6f76a8f681cb59ae863a0cfa431475cd4c5b",
+  "model-forgets-the-interruption": "309dec561622de411ea466eb5f0bc3a0277a14173ebae75e2006a2363aaef5d3",
+  "model-never-passes": "cc34d17143b8b7cbee487cb7fba6c12a4e4ad63fb23138a4f6c9f9bc78e87009",
+  "model-two-modules": "3880fe4250f0b15fe014bfceb8419d47a5fcf4285699e16d3872dd5355d065ff",
+  "other-words": "2fabefd2323c36f8d601042e51bf50752f8549d351e98e964e7ac5fa8d9c9365",
+  "unknown-exits-zero": "7f9c1bb9308c0dfb1ea30e8c0b85f5f00e8558876a716ebdf9fa0514a3a27c8b",
+  "unknown-taken-for-known": "98a8c0c5da79ff9b3e70478603bb2392be3e107d3a08f7616bd5ff645d866134",
+  "unreadable-directory-skipped": "8e7283d45faf2a46ac81978e1e8aa2e96dbe0754c653b4844910debf14c53bd4"
+ },
+ "correspondence": {
+  "outcome-code": "0bca5a5bc3df7ac34229e84e44a472d980c72ec34b38fb10033774f60b0bbe06",
+  "outcome-model": "19dc0ab90f49bee0c7a0c841262bcc349641c951c27dec0b3719db4e355e0403"
+ },
+ "manifest": "verification/obligations.toml",
+ "obligations": {
+  "outcome-code": "bf4f04e1e417b2ac8bdb47bf32c7478dcf00e503fa9c30b8fda9a50c2a8303a7",
+  "outcome-model": "f57a3e442b5c84741de0bcca3ba2336ea60805ed056b982040abbbad42258da6",
+  "outcome-model-can-pass": "dcdf5011f02cb2be8b9a9219298949b1a6cf1932ab580749e769d0704ad6beaa"
+ },
+ "schema": "fv-laws-lock/1"
+}

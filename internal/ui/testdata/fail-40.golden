@@ -1,0 +1,33 @@
+FAIL     mutate: 3 failed, 1 passed
+
+FAIL     name rule 1 edge 1
+         No case tells >= from > here:
+         add one exactly at the limit.
+         names/variables.tf:4:38
+         4 | ...name) >= 3 && length(...
+           |          ^~
+
+FAIL     name rule 1 edge 2
+         No case tells <= from < here:
+         add one exactly at the limit.
+         names/variables.tf:4:63
+         4 | ...name) <= 8
+           |          ^~
+
+FAIL     name rule 2 disabled
+         No case needs this rule:
+         without it, every case still
+         passes.
+         names/variables.tf:8:21
+         8 | ...    = can(regex(local...
+           |          ^~~~~~~~~~~~~~~
+
+Passed (1)
+  name  rule 1 disabled
+
+Next
+  Get a case for each gap, and decide
+  whether it is right:
+    tftest suggest PATH
+
+FAIL     mutate: 3 failed, 1 passed

@@ -1,0 +1,19 @@
+[1;33mUNKNOWN  [0m[1mname case 7 reject[0m
+         Validation could not be
+         determined
+         The condition uses a function,
+         reference or value that TFTest
+         cannot evaluate offline.
+         [36mnames/variables.tf:3:3[0m
+         [2m4 | [0mlength(var.name) >= 3 &&...
+         [2m  | [0m[1;33m^~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+[1mNext[0m
+  Terraform can decide this. Print a
+  native test to review and run
+  yourself:
+    [36mtftest generate PATH[0m
+
+Unknown is not a pass: TFTest could not
+decide those checks either way.
+[1;33mUNKNOWN  [0m[1mtest inputs: 1 unknown[0m

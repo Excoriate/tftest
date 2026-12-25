@@ -1,0 +1,14 @@
+[1;31mFAIL     [0m[1mname case 101 accept[0m
+         rejected; expected acceptance
+         [36mnames/variables.tf:1:1[0m
+         [2m1 | [0mvariable "name" {
+         [2m  | [0m[1;31m^~~~~~~~~~~~~~~[0m
+
+[1;32mPassed (199)[0m
+  name  case 1 accept, case 2 accept, case 3 accept, case 4 accept, +195 more
+
+[1mNext[0m
+  Decide whether the rule or the case is wrong. See where the limits are:
+    [36mtftest boundaries names[0m
+
+[1;31mFAIL     [0m[1mtest inputs: 1 failed, 199 passed[0m

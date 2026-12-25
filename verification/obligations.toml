@@ -1,0 +1,64 @@
+schema = "fv-obligations/1"
+
+[[obligation]]
+id = "outcome-model"
+required = true
+authority = "rule:.ai/harness/rules/go/contract-evaluation.md 'Return exit 0 only when every result is Pass'; docs/reference.md exit codes; user 2026-12-25 'This must be bug free, that's why it has a formal verification'"
+law = "A run exits 0 only if it saw every module, checked at least one, and found nothing but passes and failures the baseline records. A failure, an error, an interruption or something unreadable exits 1. Anything undecided exits 2."
+interpretation = "In every reachable state of the model with three modules. Laws compare the exit code with what is true of the modules, not with what the run recorded. Forbidden: exit 0 with an unknown, an unreadable directory, an interruption or nothing checked. Allowed: exit 0 with known failures and idle modules beside a checked one."
+property_kind = "safety"
+subject = "model"
+backend = "tlc"
+required_evidence = "finite-model-complete"
+properties = ["UnknownIsNeverAPass", "FailureIsNeverAPass", "NothingUnseenPasses", "NothingCheckedNeverPasses", "FailureBeatsUnknown", "IncompleteIsOne", "CleanRunPasses", "UndecidedIsTwo"]
+command = ["java", "-XX:+UseParallelGC", "-Xmx2g", "-cp", "${TLA2TOOLS_JAR}", "tlc2.TLC", "-workers", "auto", "-config", "Outcome.cfg", "Outcome.tla"]
+cwd = "verification/models"
+timeout_s = 120
+law_inputs = ["verification/models/Outcome.tla", "verification/models/Outcome.cfg"]
+impl_inputs = ["internal/cli/many.go", "internal/cli/baseline.go", "pkg/diagnostic/result.go"]
+tool_version_cmd = ["java", "-cp", "${TLA2TOOLS_JAR}", "tlc2.TLC", "-help"]
+assumptions = ["three modules", "each check reports what is true of its module", "a baseline match is right"]
+exclusions = ["whether the offline evaluator is right", "baseline fingerprints", "files that change during a run"]
+correspondence = "reviewed-mapping"
+snapshot_exclude = [".ai/**", ".claude/**", ".cursor/**", ".codex/**", ".omp/**", ".opencode/**", ".pi/**", "bin/**", "build/**", "dist/**", "website/**"]
+
+[[obligation]]
+id = "outcome-model-can-pass"
+required = true
+authority = "derived: vacuity guard for outcome-model"
+law = "Some run passes with a known failure and a module that has nothing to check."
+interpretation = "The invariant that this never happens must be violated."
+property_kind = "safety"
+subject = "model"
+backend = "tlc"
+witness = true
+required_evidence = "finite-model-trace"
+properties = ["NeverGreenWithKnownAndIdle"]
+command = ["java", "-XX:+UseParallelGC", "-Xmx2g", "-cp", "${TLA2TOOLS_JAR}", "tlc2.TLC", "-workers", "auto", "-config", "OutcomeWitness.cfg", "Outcome.tla"]
+cwd = "verification/models"
+timeout_s = 120
+law_inputs = ["verification/models/Outcome.tla", "verification/models/OutcomeWitness.cfg"]
+tool_version_cmd = ["java", "-cp", "${TLA2TOOLS_JAR}", "tlc2.TLC", "-help"]
+snapshot_exclude = [".ai/**", ".claude/**", ".cursor/**", ".codex/**", ".omp/**", ".opencode/**", ".pi/**", "bin/**", "build/**", "dist/**", "website/**"]
+
+[[obligation]]
+id = "outcome-code"
+required = true
+authority = "same law as outcome-model"
+law = "The real code gives the exit code of the law."
+interpretation = "Every combination of status sets for three modules through collect and exitCode; lint over real trees where each of three directories is each of seven kinds, in all five formats; test inputs interrupted at every poll, over a tree and over one module; trees with an unreadable module that has no suite. lawExit is written from the law and pinned by TestLawBoundaries."
+property_kind = "safety"
+subject = "implementation"
+backend = "command"
+required_evidence = "test-observation"
+properties = ["TestLawEveryCombinationOfThreeModules", "TestLawTreesOnDisk", "TestLawInterruptedRunNeverPasses", "TestLawUnreadableModuleWithoutSuite", "TestLawBoundaries"]
+command = ["go", "test", "-mod=readonly", "-count=1", "-json", "-run", "^TestLaw", "./internal/cli"]
+cwd = "."
+timeout_s = 180
+law_inputs = ["internal/cli/law_test.go"]
+impl_inputs = ["internal/cli/*.go", "internal/baseline/*.go", "internal/ui/*.go", "internal/disk/*.go", "pkg/diagnostic/*.go", "pkg/report/*.go", "pkg/contract/*.go"]
+tool_version_cmd = ["go", "version"]
+assumptions = ["the user running it is not root"]
+exclusions = ["Windows", "more than three modules", "commands other than lint and test inputs"]
+correspondence = "tested-observation"
+snapshot_exclude = [".ai/**", ".claude/**", ".cursor/**", ".codex/**", ".omp/**", ".opencode/**", ".pi/**", "bin/**", "build/**", "dist/**", "website/**"]

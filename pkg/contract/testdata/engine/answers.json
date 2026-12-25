@@ -1,0 +1,5682 @@
+{
+ "blank / none / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "doubtful / none / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.x",
+    "var.x",
+    "var.x",
+    "var.x"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.x",
+    "var.x",
+    "var.x",
+    "var.x"
+   ]
+  }
+ },
+ "doubtful but whole / none / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "doubtful when it holds / none / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "EPEE",
+   "Causes": [
+    "var.x",
+    "",
+    "?",
+    "? var.x"
+   ]
+  },
+  "Older": {
+   "Runs": "EPEE",
+   "Causes": [
+    "var.x",
+    "",
+    "var.x",
+    "? var.x"
+   ]
+  }
+ },
+ "fails / none / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.x",
+    "var.x",
+    "var.x",
+    "var.x"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.x",
+    "var.x",
+    "var.x",
+    "var.x"
+   ]
+  }
+ },
+ "fails when it does not / none / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "PEEE",
+   "Causes": [
+    "",
+    "? var.x",
+    "var.x",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PEEE",
+   "Causes": [
+    "",
+    "var.x",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "fails when it holds / none / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "EPEE",
+   "Causes": [
+    "var.x",
+    "",
+    "?",
+    "? var.x"
+   ]
+  },
+  "Older": {
+   "Runs": "EPEE",
+   "Causes": [
+    "var.x",
+    "",
+    "var.x",
+    "? var.x"
+   ]
+  }
+ },
+ "list / none / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "PEEE",
+   "Causes": [
+    "",
+    "var.x",
+    "? var.x",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PEEE",
+   "Causes": [
+    "",
+    "var.x",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "null / none / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "number / none / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / a doubt it does not need / another local / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / a doubt it does not need / condition / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / a doubt it does not need / condition after or / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / a doubt it does not need / condition in can / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / a doubt it does not need / condition of y / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / a doubt it does not need / count / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / a doubt it does not need / message / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / a doubt it does not need / message of y / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / a doubt it does not need / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / a doubt it does not need / output / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / doubtful / another local / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / doubtful / condition / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / doubtful / condition after or / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / doubtful / condition in can / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / doubtful / condition of y / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / doubtful / count / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / doubtful / message / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / doubtful / message of y / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / doubtful / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / doubtful / output / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / doubtful in y / another local / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "? local.l",
+    "? local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l var.x",
+    "? local.l"
+   ]
+  }
+ },
+ "plain / doubtful in y / condition / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "? local.l",
+    "local.l",
+    "? local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "? local.l",
+    "local.l",
+    "? local.l"
+   ]
+  }
+ },
+ "plain / doubtful in y / condition after or / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "? local.l",
+    "local.l",
+    "? local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "? local.l",
+    "local.l",
+    "? local.l"
+   ]
+  }
+ },
+ "plain / doubtful in y / condition in can / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "? local.l",
+    "local.l",
+    "? local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "? local.l",
+    "local.l",
+    "? local.l"
+   ]
+  }
+ },
+ "plain / doubtful in y / condition of y / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  }
+ },
+ "plain / doubtful in y / count / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "? local.l",
+    "? local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l var.x",
+    "? local.l"
+   ]
+  }
+ },
+ "plain / doubtful in y / message / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "? local.l",
+    "local.l",
+    "? local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "? local.l",
+    "local.l",
+    "? local.l"
+   ]
+  }
+ },
+ "plain / doubtful in y / message of y / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  }
+ },
+ "plain / doubtful in y / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "? local.l",
+    "? local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l var.x",
+    "? local.l"
+   ]
+  }
+ },
+ "plain / doubtful in y / output / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "? local.l",
+    "? local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l var.x",
+    "? local.l"
+   ]
+  }
+ },
+ "plain / doubtful inside a list / another local / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / doubtful inside a list / condition / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / doubtful inside a list / condition after or / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / doubtful inside a list / condition in can / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / doubtful inside a list / condition of y / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / doubtful inside a list / count / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / doubtful inside a list / message / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / doubtful inside a list / message of y / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / doubtful inside a list / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / doubtful inside a list / output / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / fails / another local / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / fails / condition / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / fails / condition after or / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / fails / condition in can / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / fails / condition of y / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / fails / count / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / fails / message / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / fails / message of y / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / fails / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / fails / output / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / fails for a bad x / another local / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / fails for a bad x / condition / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  }
+ },
+ "plain / fails for a bad x / condition after or / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  }
+ },
+ "plain / fails for a bad x / condition in can / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  }
+ },
+ "plain / fails for a bad x / condition of y / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / fails for a bad x / count / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / fails for a bad x / message / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  }
+ },
+ "plain / fails for a bad x / message of y / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / fails for a bad x / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / fails for a bad x / output / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / fails for a good x / another local / none / plain / default": {
+  "Current": {
+   "Runs": "EPEE",
+   "Causes": [
+    "local.l",
+    "",
+    "?",
+    "? local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EPEE",
+   "Causes": [
+    "local.l",
+    "",
+    "var.x",
+    "? local.l"
+   ]
+  }
+ },
+ "plain / fails for a good x / condition / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  }
+ },
+ "plain / fails for a good x / condition after or / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  }
+ },
+ "plain / fails for a good x / condition in can / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  }
+ },
+ "plain / fails for a good x / condition of y / none / plain / default": {
+  "Current": {
+   "Runs": "EPEE",
+   "Causes": [
+    "local.l",
+    "",
+    "?",
+    "? local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EPEE",
+   "Causes": [
+    "local.l",
+    "",
+    "var.x",
+    "? local.l"
+   ]
+  }
+ },
+ "plain / fails for a good x / count / none / plain / default": {
+  "Current": {
+   "Runs": "EPEE",
+   "Causes": [
+    "local.l",
+    "",
+    "?",
+    "? local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EPEE",
+   "Causes": [
+    "local.l",
+    "",
+    "var.x",
+    "? local.l"
+   ]
+  }
+ },
+ "plain / fails for a good x / message / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  }
+ },
+ "plain / fails for a good x / message of y / none / plain / default": {
+  "Current": {
+   "Runs": "EPEE",
+   "Causes": [
+    "local.l",
+    "",
+    "?",
+    "? local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EPEE",
+   "Causes": [
+    "local.l",
+    "",
+    "var.x",
+    "? local.l"
+   ]
+  }
+ },
+ "plain / fails for a good x / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "EPEE",
+   "Causes": [
+    "local.l",
+    "",
+    "?",
+    "? local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EPEE",
+   "Causes": [
+    "local.l",
+    "",
+    "var.x",
+    "? local.l"
+   ]
+  }
+ },
+ "plain / fails for a good x / output / none / plain / default": {
+  "Current": {
+   "Runs": "EPEE",
+   "Causes": [
+    "local.l",
+    "",
+    "?",
+    "? local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EPEE",
+   "Causes": [
+    "local.l",
+    "",
+    "var.x",
+    "? local.l"
+   ]
+  }
+ },
+ "plain / fails for y / another local / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "? local.l",
+    "? local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l var.x",
+    "? local.l"
+   ]
+  }
+ },
+ "plain / fails for y / condition / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "? local.l",
+    "local.l",
+    "? local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "? local.l",
+    "local.l",
+    "? local.l"
+   ]
+  }
+ },
+ "plain / fails for y / condition after or / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "? local.l",
+    "local.l",
+    "? local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "? local.l",
+    "local.l",
+    "? local.l"
+   ]
+  }
+ },
+ "plain / fails for y / condition in can / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "? local.l",
+    "local.l",
+    "? local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "? local.l",
+    "local.l",
+    "? local.l"
+   ]
+  }
+ },
+ "plain / fails for y / condition of y / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  }
+ },
+ "plain / fails for y / count / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "? local.l",
+    "? local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l var.x",
+    "? local.l"
+   ]
+  }
+ },
+ "plain / fails for y / message / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "? local.l",
+    "local.l",
+    "? local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "? local.l",
+    "local.l",
+    "? local.l"
+   ]
+  }
+ },
+ "plain / fails for y / message of y / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  }
+ },
+ "plain / fails for y / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "? local.l",
+    "? local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l var.x",
+    "? local.l"
+   ]
+  }
+ },
+ "plain / fails for y / output / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "? local.l",
+    "? local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l var.x",
+    "? local.l"
+   ]
+  }
+ },
+ "plain / none / nowhere / a doubt it does not need / plain / beside a given value": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / a doubt it does not need / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / a doubt it does not need / plain / given": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / a doubt it does not need / plain / given and required": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / doubtful rejection / plain / beside a given value": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.x var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / doubtful rejection / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.x var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / doubtful rejection / plain / given": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.x var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / doubtful rejection / plain / given and required": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.x var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / fails / plain / beside a given value": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / fails / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / fails / plain / given": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / fails / plain / given and required": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / fails for a bad x / plain / beside a given value": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / fails for a bad x / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / fails for a bad x / plain / given": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / fails for a bad x / plain / given and required": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / fails for a good x / plain / beside a given value": {
+  "Current": {
+   "Runs": "EPEE",
+   "Causes": [
+    "var.y",
+    "",
+    "?",
+    "? var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EPEE",
+   "Causes": [
+    "var.y",
+    "",
+    "var.x",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / fails for a good x / plain / default": {
+  "Current": {
+   "Runs": "EPEE",
+   "Causes": [
+    "var.y",
+    "",
+    "?",
+    "? var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EPEE",
+   "Causes": [
+    "var.y",
+    "",
+    "var.x",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / fails for a good x / plain / given": {
+  "Current": {
+   "Runs": "EPEE",
+   "Causes": [
+    "var.y",
+    "",
+    "?",
+    "? var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EPEE",
+   "Causes": [
+    "var.y",
+    "",
+    "var.x",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / fails for a good x / plain / given and required": {
+  "Current": {
+   "Runs": "EPEE",
+   "Causes": [
+    "var.y",
+    "",
+    "?",
+    "? var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EPEE",
+   "Causes": [
+    "var.y",
+    "",
+    "var.x",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / fails whatever x is / plain / beside a given value": {
+  "Current": {
+   "Runs": "EPEE",
+   "Causes": [
+    "var.y",
+    "",
+    "?",
+    "? var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / fails whatever x is / plain / default": {
+  "Current": {
+   "Runs": "EPEE",
+   "Causes": [
+    "var.y",
+    "",
+    "?",
+    "? var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / fails whatever x is / plain / given": {
+  "Current": {
+   "Runs": "EPEE",
+   "Causes": [
+    "var.y",
+    "",
+    "?",
+    "? var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / fails whatever x is / plain / given and required": {
+  "Current": {
+   "Runs": "EPEE",
+   "Causes": [
+    "var.y",
+    "",
+    "?",
+    "? var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / holds / doubtful / beside a given value": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / holds / doubtful / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / holds / doubtful / given": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / holds / doubtful / given and required": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / holds / fails / beside a given value": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / holds / fails / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / holds / fails / given": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / holds / fails / given and required": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / holds / plain / beside a given value": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / holds / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / holds / plain / given": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / holds / plain / given and required": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / holds / sensitive / beside a given value": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / holds / sensitive / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / holds / sensitive / given": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / holds / sensitive / given and required": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / holds / unsupported / beside a given value": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / holds / unsupported / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / holds / unsupported / given": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / holds / unsupported / given and required": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / null / plain / beside a given value": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "? var.y",
+    "? var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.x var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / null / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "? var.y",
+    "? var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.x var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / null / plain / given": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "? var.y",
+    "? var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.x var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / null / plain / given and required": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "? var.y",
+    "? var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.x var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / reads x / doubtful / given": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / reads x / fails / given": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / reads x / plain / beside a given value": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / reads x / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / reads x / plain / given": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / reads x / plain / given and required": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / reads x / sensitive / given": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / reads x / unsupported / given": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / rejects / doubtful / beside a given value": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / rejects / doubtful / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / rejects / doubtful / given": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / rejects / doubtful / given and required": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / rejects / fails / beside a given value": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / rejects / fails / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / rejects / fails / given": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / rejects / fails / given and required": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / rejects / plain / beside a given value": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "? var.y",
+    "? var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.x var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / rejects / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "? var.y",
+    "? var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.x var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / rejects / plain / given": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.x var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / rejects / plain / given and required": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.x var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / rejects / sensitive / beside a given value": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "? var.y",
+    "? var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.x var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / rejects / sensitive / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "? var.y",
+    "? var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.x var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / rejects / sensitive / given": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "? var.y",
+    "? var.y",
+    "? var.y",
+    "? var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.x var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / rejects / sensitive / given and required": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "? var.y",
+    "? var.y",
+    "? var.y",
+    "? var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.x var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / rejects / unsupported / beside a given value": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "? var.y",
+    "? var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.x var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / rejects / unsupported / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "? var.y",
+    "? var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.x var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / rejects / unsupported / given": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.x var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / rejects / unsupported / given and required": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.x var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / unsupported / plain / beside a given value": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / unsupported / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / unsupported / plain / given": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / unsupported / plain / given and required": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / none / nowhere / unsupported rejection / plain / beside a given value": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "? var.y",
+    "? var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.x var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / unsupported rejection / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "? var.y",
+    "? var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.x var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / unsupported rejection / plain / given": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.x var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / none / nowhere / unsupported rejection / plain / given and required": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.x var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / plain / another local / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / plain / condition / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / plain / condition after or / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / plain / condition in can / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / plain / condition of y / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / plain / count / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / plain / message / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / plain / message of y / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / plain / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / plain / output / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / reads x / another local / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / reads x / condition / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  }
+ },
+ "plain / reads x / condition after or / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  }
+ },
+ "plain / reads x / condition in can / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  }
+ },
+ "plain / reads x / condition of y / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / reads x / count / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / reads x / message / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  }
+ },
+ "plain / reads x / message of y / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / reads x / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / reads x / output / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / reads y / another local / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / reads y / condition / a doubt it does not need / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / reads y / condition / doubtful rejection / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "? var.y",
+    "var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / reads y / condition / fails / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  }
+ },
+ "plain / reads y / condition / fails for a bad x / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  }
+ },
+ "plain / reads y / condition / fails for a good x / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  }
+ },
+ "plain / reads y / condition / fails whatever x is / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  }
+ },
+ "plain / reads y / condition / holds / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / reads y / condition / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / reads y / condition / null / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "? var.y",
+    "var.y",
+    "? var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "? var.y",
+    "var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / reads y / condition / reads x / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  }
+ },
+ "plain / reads y / condition / rejects / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "? var.y",
+    "var.y",
+    "? var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "? var.y",
+    "var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / reads y / condition / unsupported / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / reads y / condition / unsupported rejection / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "? var.y",
+    "var.y",
+    "? var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "? var.y",
+    "var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / reads y / condition after or / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / reads y / condition in can / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / reads y / condition of y / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  }
+ },
+ "plain / reads y / count / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / reads y / message / a doubt it does not need / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / reads y / message / doubtful rejection / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "? var.y",
+    "var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / reads y / message / fails / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "var.y",
+    "var.y",
+    "var.y"
+   ]
+  }
+ },
+ "plain / reads y / message / fails for a bad x / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  }
+ },
+ "plain / reads y / message / fails for a good x / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  }
+ },
+ "plain / reads y / message / fails whatever x is / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  }
+ },
+ "plain / reads y / message / holds / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / reads y / message / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / reads y / message / null / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "? var.y",
+    "var.y",
+    "? var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "? var.y",
+    "var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / reads y / message / reads x / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  }
+ },
+ "plain / reads y / message / rejects / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "? var.y",
+    "var.y",
+    "? var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "? var.y",
+    "var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / reads y / message / unsupported / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / reads y / message / unsupported rejection / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "? var.y",
+    "var.y",
+    "? var.y"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.y",
+    "? var.y",
+    "var.y",
+    "? var.y"
+   ]
+  }
+ },
+ "plain / reads y / message of y / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ]
+  }
+ },
+ "plain / reads y / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / reads y / output / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / skips a branch / another local / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / skips a branch / condition / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / skips a branch / condition after or / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / skips a branch / condition in can / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / skips a branch / condition of y / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / skips a branch / count / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / skips a branch / message / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / skips a branch / message of y / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / skips a branch / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / skips a branch / output / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / skips an operand / another local / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / skips an operand / condition / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / skips an operand / condition after or / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / skips an operand / condition in can / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / skips an operand / condition of y / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / skips an operand / count / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "resource.terraform_data",
+    "resource.terraform_data",
+    "resource.terraform_data",
+    "resource.terraform_data"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / skips an operand / message / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / skips an operand / message of y / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / skips an operand / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / skips an operand / output / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / unsupported / another local / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / unsupported / condition / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / unsupported / condition after or / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / unsupported / condition in can / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / unsupported / condition of y / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / unsupported / count / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / unsupported / message / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / unsupported / message of y / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / unsupported / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / unsupported / output / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "plain / unsupported failure / another local / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / unsupported failure / condition / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / unsupported failure / condition after or / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / unsupported failure / condition in can / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / unsupported failure / condition of y / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / unsupported failure / count / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / unsupported failure / message / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / unsupported failure / message of y / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / unsupported failure / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / unsupported failure / output / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / wrong type / another local / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / wrong type / condition / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / wrong type / condition after or / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / wrong type / condition in can / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / wrong type / condition of y / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / wrong type / count / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / wrong type / message / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / wrong type / message of y / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / wrong type / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "plain / wrong type / output / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "local.l",
+    "local.l",
+    "local.l",
+    "local.l"
+   ]
+  }
+ },
+ "sensitive / none / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "PEEE",
+   "Causes": [
+    "",
+    "var.x",
+    "? var.x",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PEEE",
+   "Causes": [
+    "",
+    "var.x",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "sensitive length / none / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "PEEE",
+   "Causes": [
+    "",
+    "var.x",
+    "? var.x",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PEEE",
+   "Causes": [
+    "",
+    "var.x",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "skips an operand / none / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "PEEE",
+   "Causes": [
+    "",
+    "? var.x",
+    "var.x",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.x",
+    "var.x",
+    "var.x",
+    "var.x"
+   ]
+  }
+ },
+ "unsupported / none / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "?",
+    "?"
+   ]
+  },
+  "Older": {
+   "Runs": "PPEE",
+   "Causes": [
+    "",
+    "",
+    "var.x",
+    "?"
+   ]
+  }
+ },
+ "unsupported failure / none / nowhere / none / plain / default": {
+  "Current": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.x",
+    "var.x",
+    "var.x",
+    "var.x"
+   ]
+  },
+  "Older": {
+   "Runs": "EEEE",
+   "Causes": [
+    "var.x",
+    "var.x",
+    "var.x",
+    "var.x"
+   ]
+  }
+ }
+}

@@ -26,9 +26,10 @@ func Coverage(m *Module, s Suite) []diagnostic.Result {
 	}
 	var results []diagnostic.Result
 	ordinals := make(map[string]int)
+	evaluator := newEvaluator(m)
 	for _, c := range s.Cases {
 		ordinals[c.Variable]++
-		r, truth := Evaluate(m, c)
+		r, truth := evaluator.evaluate(c)
 		if r.Status != diagnostic.Pass {
 			r.Subject = suiteSubject(c, ordinals[c.Variable])
 			results = append(results, r)

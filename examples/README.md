@@ -127,6 +127,32 @@ Look for `FAIL changed name case 1 accept` and four passes. A caller that
 supplies `abc` would break. A passing comparison would only establish that
 the tested cases still work.
 
+To look for calls that are not in your suite, use `release`. **Intentional failure:**
+
+```bash
+tftest release examples/names --against examples/tighter
+```
+
+It finds a call that the new rule rejects, and says that the default changed too. Add
+`--cases` to see the call. If `release` finds nothing, that is not proof: it does not
+compare resources or output values, and its search has limits.
+
+### Let TFTest propose cases
+
+```bash
+tftest suggest --suite examples/weak.yaml
+tftest suggest examples/names
+tftest init examples/names
+```
+
+For the weak suite you get four cases: both length limits, and two names that show why
+the pattern needs `^` and `$`. Even the full suite misses the last two. `init` drafts a
+whole suite when you have none.
+
+These commands print input values and write no file. Each `expect` is what the module
+does **today**, so a bug in the rule ends up in the draft. Read every case before you
+keep it.
+
 ## 6. Try other input types and reports
 
 ```bash
@@ -144,10 +170,59 @@ service with no port. The latter gets the declared default, 443.
 The last command deliberately exits 1 and reports the broken pattern's location.
 See [report fields and exit codes](../docs/reference.md#reports-and-exit-codes).
 
+### Test a rule that reads two variables
+
+In [the service module](service/main.tf), production needs two replicas and other
+environments need one. [Its suite](service/tftest.yaml) sets `environment` with `given`:
+
+```yaml
+- variable: replicas
+  value: 1
+  given: {environment: prod}
+  expect: reject
+  message: Run at least one replica, and two in prod.
+```
+
+```bash
+tftest test inputs examples/service
+```
+
+Look for **8 passed**.
+
+### See which values must be known at plan
+
+A caller may pass a value that exists only after apply, such as a new subnet's ID.
+
+```bash
+tftest computed examples/service
+```
+
+| Input | Answer | Why |
+| --- | --- | --- |
+| `var.replicas count` | `must-be-known` | Terraform needs the number to plan the copies. |
+| `var.subnets for_each` | `must-be-known` | The keys of the map name the resources. |
+| `var.subnets[*] for_each` | `plan` | With known keys, the subnet IDs may be computed. |
+| `var.replicas rule 1` | `can-wait` | Plan can pass, and the rule then fails during apply. |
+
+All of these are `PASS`: the question has an answer. The answers hold for the accepted
+cases in this suite. See [their limits](../docs/guides/release.md#values-known-only-after-apply).
+
+### Check every module at once
+
+**Intentional failure:** some of these modules are broken on purpose.
+
+```bash
+tftest lint examples/...
+```
+
+The `Modules:` line counts them. In your own repository, you can
+[record the failures you have today](../docs/guides/existing-module.md#set-known-failures-aside) and
+fail only on new ones.
+
 ## 7. Check the same cases with Terraform
 
-Use a standalone Terraform binary on `PATH` (tested with 1.17.3). These two
-modules don't use providers. **Generated HCL contains your input values.**
+Use a standalone Terraform binary on `PATH` (tested with 1.17.3), or add
+`--engine tofu`. These modules don't use providers. **Generated HCL contains your input values.**
 Use synthetic data. Only run plans against code you trust.
 
 ```bash
@@ -164,6 +239,19 @@ temporary directories. Look for 5 and 13 passes respectively.
 produces an error for the first case and skips the second on Terraform 1.17.3.
 Fix the first error before interpreting the rest. Run `just plans` to check all
 three outcomes. See [what the runner copies](../docs/reference.md#terraform-execution).
+
+`tftest verify examples/names` asks a different question: do TFTest and the engine give
+the same answer for each value? It passes when they agree, even if your expectation is
+wrong.
+
+Already have native tests? Turn them into a suite:
+
+```bash
+tftest generate examples/names > names.tftest.hcl
+tftest import names.tftest.hcl --module examples/names
+```
+
+You get the five cases back.
 
 ## 8. Call TFTest from Go or select a Terratest test
 

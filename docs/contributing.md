@@ -64,7 +64,7 @@ dlv exec ./bin/tftest-debug -- test inputs --suite examples/wrong.yaml
 At the `(dlv)` prompt, enter one command per line:
 
 ```text
-break github.com/Excoriate/tftest/pkg/contract.Evaluate
+break github.com/Excoriate/tftest/pkg/contract.(*evaluator).evaluate
 continue
 print c.Variable
 print c.Accept
@@ -73,7 +73,7 @@ continue
 exit
 ```
 
-At the first stop in [Evaluate](../pkg/contract/eval.go), expect `"name"`
+At the first stop in [evaluate](../pkg/contract/engine.go), expect `"name"`
 and `true`. That's the **suite's expectation**, not the rule's answer.
 Clear the breakpoint (use the number Delve printed if it isn't 1) and
 continue. The rule rejects the name, so you see the same mismatch.

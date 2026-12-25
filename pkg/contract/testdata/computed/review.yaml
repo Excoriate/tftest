@@ -1,0 +1,772 @@
+# Release review findings 11 and 14 with their original modules, then neighbours.
+# Checked like fixtures.yaml.
+- name: review-11-endswith
+  module: |
+    variable "x" { type = string }
+    resource "terraform_data" "b" { count = (endswith(var.x,"a")) == null ? 0 : 1 }
+  suite: |
+    variables: {x: {accept: [a]}}
+  caller: |
+    x = terraform_data.up.id
+  input: var.x
+  meta: count
+  want: plan
+  now: passes
+  earlier: passes
+- name: review-11-strcontains
+  module: |
+    variable "x" { type = string }
+    resource "terraform_data" "b" { count = (strcontains(var.x,"a")) == null ? 0 : 1 }
+  suite: |
+    variables: {x: {accept: [a]}}
+  caller: |
+    x = terraform_data.up.id
+  input: var.x
+  meta: count
+  want: must-be-known
+  now: fails
+  earlier: fails
+- name: contains-without-a-type
+  module: |
+    variable "x" { type = any }
+    resource "terraform_data" "b" { count = contains(var.x, "a") == null ? 0 : 1 }
+  suite: |
+    variables: {x: {accept: [[a]]}}
+  caller: |
+    x = jsondecode(terraform_data.up.id)
+  input: var.x
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: fails
+  earlier: fails
+- name: review-14-huge
+  module: |
+    variable "x" {
+      type = string
+      validation {
+        condition = length(var.x) < 1e20
+        error_message = "Bad."
+      }
+    }
+  suite: |
+    variables: {x: {accept: [ok]}}
+  caller: |
+    x = terraform_data.up.id
+  input: var.x
+  want: can-wait
+  now: passes
+  earlier: passes
+- name: huge-count
+  module: |
+    variable "x" { type = string }
+    resource "terraform_data" "b" { count = length(var.x) < 1e20 ? 1 : 0 }
+  suite: |
+    variables: {x: {accept: [ok]}}
+  caller: |
+    x = "long-${terraform_data.up.id}"
+  input: var.x
+  meta: count
+  want: undecided
+  now: fails
+  earlier: fails
+- name: limit-past-number-precision
+  module: |
+    variable "n" { type = number }
+    resource "terraform_data" "b" { count = var.n > 1e200 ? 1 : var.n }
+  suite: |
+    variables: {n: {accept: [1]}}
+  caller: |
+    n = terraform_data.up.id == "x" ? 1e300 : 1e301
+  input: var.n
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: long-list
+  module: |
+    variable "l" { type = list(string) }
+    resource "terraform_data" "b" { count = length(var.l) == 3000 ? 1 : length([for s in var.l : s if s != ""]) }
+  suite: |
+    variables: {l: {accept: [[a]]}}
+  caller: |
+    l = terraform_data.up.id == "x" ? tolist([for i in setproduct(range(60), range(50)) : "a"]) : tolist([for i in setproduct(range(60), range(50)) : "b"])
+  input: var.l
+  meta: count
+  want: undecided
+  now: passes
+  earlier: passes
+- name: known-start-and-length
+  module: |
+    variable "s" { type = string }
+    resource "terraform_data" "b" { count = startswith(var.s, "app-") && length(var.s) > 10 ? 1 : length(var.s) }
+  suite: |
+    variables: {s: {accept: [a]}}
+  caller: |
+    s = "app-with-a-long-name-${terraform_data.up.id}"
+  input: var.s
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: any-given-an-object
+  module: |
+    variable "d" { type = any }
+    resource "terraform_data" "b" { count = can(keys(var.d)) ? 1 : length(join(",", [var.d])) }
+  suite: |
+    variables: {d: {accept: [abc]}}
+  caller: |
+    d = terraform_data.up.id == "x" ? { a = "x" } : { a = "y" }
+  input: var.d
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: limit-in-a-skipped-branch
+  module: |
+    variable "d" { type = any }
+    resource "terraform_data" "b" { count = try(var.d.a > 0, var.d > 50) ? 1 : length(join(",", [var.d])) }
+  suite: |
+    variables: {d: {accept: [{a: 1}]}}
+  caller: |
+    d = terraform_data.up.id == "x" ? 60 : 70
+  input: var.d
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: length-by-unicode-version
+  module: |
+    variable "x" { type = string }
+    variable "o" {
+      type = string
+      default = "क्त"
+    }
+    resource "terraform_data" "b" { count = length(var.o) == 1 ? 1 : (var.x == "a" ? 1 : 2) }
+  suite: |
+    variables: {x: {accept: [a]}}
+  caller: |
+    x = terraform_data.up.id
+  input: var.x
+  meta: count
+  want: undecided
+  now: fails
+  earlier: fails
+  later: passes
+- name: message-always-fails
+  module: |
+    variable "x" {
+      type = string
+      validation {
+        condition     = var.x != ""
+        error_message = abs(null)
+      }
+    }
+  suite: |
+    variables: {x: {accept: [a]}}
+  caller: |
+    x = terraform_data.up.id
+  input: var.x
+  want: undecided
+  now: fails
+  earlier: fails
+- name: message-with-a-supported-failure
+  module: |
+    variable "x" {
+      type = string
+      validation {
+        condition     = var.x != ""
+        error_message = split("-", "a")[1]
+      }
+    }
+  suite: |
+    variables: {x: {accept: [a]}}
+  caller: |
+    x = terraform_data.up.id
+  input: var.x
+  want: undecided
+  now: fails
+  earlier: fails
+- name: message-reads-a-failing-local
+  module: |
+    locals {
+      l = [][0]
+    }
+    variable "x" {
+      type = string
+      validation {
+        condition     = var.x != ""
+        error_message = can(local.l) ? "a" : "b"
+      }
+    }
+  suite: |
+    variables: {x: {accept: [a]}}
+  caller: |
+    x = terraform_data.up.id
+  input: var.x
+  want: undecided
+  now: fails
+  earlier: fails
+- name: message-in-doubt
+  module: |
+    variable "x" {
+      type = string
+      validation {
+        condition     = var.x != ""
+        error_message = upper("ɤ") == "ɤ" ? [][0] : "Bad."
+      }
+    }
+  suite: |
+    variables: {x: {accept: [a]}}
+  caller: |
+    x = terraform_data.up.id
+  input: var.x
+  want: undecided
+  now: fails
+  earlier: fails
+  later: passes
+- name: message-reads-a-rejected-default
+  module: |
+    variable "bad" {
+      type    = number
+      default = 0
+      validation {
+        condition     = var.bad > 0
+        error_message = "Bad."
+      }
+    }
+    variable "x" {
+      type = string
+      validation {
+        condition     = var.x != ""
+        error_message = "Not ${var.bad}."
+      }
+    }
+  suite: |
+    variables: {x: {accept: [a]}}
+  caller: |
+    x = terraform_data.up.id
+  input: var.x
+  want: undecided
+  now: fails
+  earlier: fails
+- name: message-unsupported
+  module: |
+    variable "x" {
+      type = string
+      validation {
+        condition     = var.x != ""
+        error_message = format("Not %s.", "empty")
+      }
+    }
+  suite: |
+    variables: {x: {accept: [a]}}
+  caller: |
+    x = terraform_data.up.id
+  input: var.x
+  want: undecided
+  now: passes
+  earlier: passes
+- name: message-inserts-the-input
+  module: |
+    variable "x" {
+      type = string
+      validation {
+        condition     = var.x != ""
+        error_message = "Not ${var.x}."
+      }
+    }
+  suite: |
+    variables: {x: {accept: [a]}}
+  caller: |
+    x = terraform_data.up.id
+  input: var.x
+  want: can-wait
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: infinite-limit
+  module: |
+    variable "x" {
+      type = number
+      validation {
+        condition     = var.x < 1/0
+        error_message = "Bad."
+      }
+    }
+  suite: |
+    variables: {x: {accept: [1]}}
+  caller: |
+    x = terraform_data.up.id
+  input: var.x
+  want: can-wait
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: infinite-limits-of-a-count
+  module: |
+    variable "x" { type = number }
+    resource "terraform_data" "b" { count = var.x < 1/0 && var.x > -1/0 ? 1 : 0 }
+  suite: |
+    variables: {x: {accept: [1]}}
+  caller: |
+    x = terraform_data.up.id
+  input: var.x
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: fails
+  earlier: fails
+- name: infinite-limit-known-range
+  module: |
+    variable "x" { type = number }
+    resource "terraform_data" "b" { count = var.x < 1/0 ? 1 : 0 }
+  suite: |
+    variables: {x: {accept: [1]}}
+  caller: |
+    x = terraform_data.up.id == "x" ? 1 : 2
+  input: var.x
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: text-becomes-an-extreme-number
+  module: |
+    variable "x" { type = string }
+    variable "o" {
+      type = string
+      default = "1e1001"
+    }
+    resource "terraform_data" "b" { count = var.o + 0 > 5 ? (var.x == "a" ? 1 : 2) : 1 }
+  suite: |
+    variables: {x: {accept: [a]}}
+  caller: |
+    x = terraform_data.up.id
+  input: var.x
+  meta: count
+  want: undecided
+  now: fails
+  earlier: fails
+- name: given-value-nobody-could-check
+  module: |
+    variable "g" {
+      type = string
+      validation {
+        condition     = upper(var.g) != var.g
+        error_message = "Bad."
+      }
+    }
+    variable "x" {
+      type = string
+      validation {
+        condition     = var.x != ""
+        error_message = "Bad."
+      }
+    }
+  suite: |
+    given: {g: "ɤ"}
+    variables: {x: {accept: [a]}}
+  caller: |
+    x = terraform_data.up.id
+    g = "ɤ"
+  input: var.x
+  want: undecided
+  now: fails
+  earlier: fails
+  later: passes
+- name: message-hides-an-unsupported-function
+  module: |
+    variable "x" {
+      type = string
+      validation {
+        condition     = var.x != ""
+        error_message = can(format("%s", "a")) ? [][0] : "Bad."
+      }
+    }
+  suite: |
+    variables: {x: {accept: [a]}}
+  caller: |
+    x = terraform_data.up.id
+  input: var.x
+  want: undecided
+  now: fails
+  earlier: fails
+- name: message-of-another-variable
+  module: |
+    variable "bad" {
+      type    = number
+      default = 0
+      validation {
+        condition     = var.bad > 0
+        error_message = "Bad."
+      }
+    }
+    variable "y" {
+      type    = string
+      default = "b"
+      validation {
+        condition     = var.y != var.x
+        error_message = "Not ${var.bad}."
+      }
+    }
+    variable "x" { type = string }
+  suite: |
+    variables: {x: {accept: [a]}}
+  caller: |
+    x = terraform_data.up.id
+  input: var.x
+  want: undecided
+  now: fails
+  earlier: fails
+# Third review: an operand of the wrong type fails while its value is unknown.
+- name: review3-5-sum
+  module: |
+    variable "x" { type = bool }
+    resource "terraform_data" "b" { count = try(var.x + 0, 1) }
+  suite: |
+    variables: {x: {accept: [true]}}
+  caller: |
+    x = terraform_data.up.id == "a"
+  input: var.x
+  meta: count
+  want: plan
+  now: passes
+  earlier: passes
+- name: review3-5-negation
+  module: |
+    variable "x" { type = bool }
+    resource "terraform_data" "b" { count = can(-var.x) ? 1 : 0 }
+  suite: |
+    variables: {x: {accept: [true]}}
+  caller: |
+    x = terraform_data.up.id == "a"
+  input: var.x
+  meta: count
+  want: plan
+  now: passes
+  earlier: passes
+- name: review3-5-comparison
+  module: |
+    variable "x" { type = bool }
+    resource "terraform_data" "b" { count = can(var.x > 1) ? 1 : 0 }
+  suite: |
+    variables: {x: {accept: [true]}}
+  caller: |
+    x = terraform_data.up.id == "a"
+  input: var.x
+  meta: count
+  want: plan
+  now: passes
+  earlier: passes
+- name: a-list-as-operand
+  module: |
+    variable "x" { type = list(string) }
+    resource "terraform_data" "b" { count = try(1 % var.x, 1) }
+  suite: |
+    variables: {x: {accept: [[a]]}}
+  caller: |
+    x = jsondecode(terraform_data.up.id)
+  input: var.x
+  meta: count
+  want: plan
+  now: passes
+  earlier: passes
+- name: the-other-operand-is-no-number
+  module: |
+    variable "x" { type = number }
+    resource "terraform_data" "b" { count = try(var.x + "a", 1) }
+  suite: |
+    variables: {x: {accept: [1]}}
+  caller: |
+    x = length(terraform_data.up.id)
+  input: var.x
+  meta: count
+  want: plan
+  now: passes
+  earlier: passes
+- name: a-text-can-be-a-number
+  module: |
+    variable "x" { type = string }
+    resource "terraform_data" "b" { count = try(var.x + 0, 1) }
+  suite: |
+    variables: {x: {accept: ['1']}}
+  caller: |
+    x = terraform_data.up.id
+  input: var.x
+  meta: count
+  want: must-be-known
+  now: fails
+  earlier: fails
+# A rule waits for an input that only its message reads: null at apply makes it fail.
+- name: review3-6-message
+  module: |
+    variable "x" {
+      type = string
+      default = "a"
+      validation {
+        condition = var.x != ""
+        error_message = "No ${var.y}"
+      }
+    }
+    variable "y" { type = string }
+  suite: |
+    variables: {x: {accept: [a]}, y: {accept: [a]}}
+  caller: |
+    y = terraform_data.up.id == "z" ? "q" : null
+  input: var.y
+  want: can-wait
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: a-message-that-calculates
+  module: |
+    variable "x" {
+      type = string
+      default = "a"
+      validation {
+        condition = var.x != ""
+        error_message = "No ${length(var.y)}"
+      }
+    }
+    variable "y" { type = string }
+  suite: |
+    variables: {x: {accept: [a]}, y: {accept: [a]}}
+  caller: |
+    y = terraform_data.up.id == "z" ? "q" : null
+  input: var.y
+  want: can-wait
+  now: passes
+  earlier: passes
+# Fourth review: only some types of the caller settle the expression.
+- name: review4-5-any
+  module: |
+    variable "x" { type = any }
+    resource "terraform_data" "b" { count = try(length(var.x.foo), var.x == null ? 1 : var.x) }
+    locals { config = null }
+  suite: |
+    variables: {x: {accept: [null]}}
+  caller: |
+    x = terraform_data.up.id == "a" ? { foo = [1] } : null
+  input: var.x
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: review4-5-any-number
+  module: |
+    variable "x" { type = any }
+    resource "terraform_data" "b" { count = try(length(var.x.foo), var.x) }
+    locals { config = null }
+  suite: |
+    variables: {x: {accept: [1]}}
+  caller: |
+    x = terraform_data.up.id == "a" ? { foo = [1] } : { foo = [2] }
+  input: var.x
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: any-inside-an-object
+  module: |
+    variable "x" { type = object({ a = any }) }
+    resource "terraform_data" "b" { count = try(length(var.x.a.foo), var.x.a) }
+    locals { config = null }
+  suite: |
+    variables: {x: {accept: [{a: 1}]}}
+  caller: |
+    x = terraform_data.up.id == "a" ? { a = { foo = [1] } } : { a = { foo = [2] } }
+  input: var.x
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: any-attribute-compared
+  module: |
+    variable "x" { type = any }
+    resource "terraform_data" "b" { count = var.x.a == "z" ? 1 : 0 }
+    locals { config = null }
+  suite: |
+    variables: {x: {accept: [{a: b}]}}
+  caller: |
+    x = terraform_data.up.id == "a" ? { a = [1] } : { a = [2] }
+  input: var.x
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: any-attribute-as-number
+  module: |
+    variable "x" { type = any }
+    resource "terraform_data" "b" { count = var.x.n }
+    locals { config = null }
+  suite: |
+    variables: {x: {accept: [{n: 1}]}}
+  caller: |
+    x = jsondecode(terraform_data.up.id)
+  input: var.x
+  meta: count
+  want: must-be-known
+  now: fails
+  earlier: fails
+- name: any-as-a-switch
+  module: |
+    variable "x" { type = any }
+    resource "terraform_data" "b" { count = var.x ? 1 : 0 }
+    locals { config = null }
+  suite: |
+    variables: {x: {accept: [true]}}
+  caller: |
+    x = terraform_data.up.id == "a"
+  input: var.x
+  meta: count
+  want: must-be-known
+  now: fails
+  earlier: fails
+- name: any-to-a-set
+  module: |
+    variable "x" { type = any }
+    resource "terraform_data" "b" { for_each = toset(var.x) }
+    locals { config = null }
+  suite: |
+    variables: {x: {accept: [[a]]}}
+  caller: |
+    x = jsondecode(terraform_data.up.id)
+  input: var.x
+  meta: for_each
+  want: must-be-known
+  now: fails
+  earlier: fails
+# Older engines settle this one: they evaluate the failing operand, which try catches.
+- name: review4-4-direction
+  module: |
+    variable "x" { type = string }
+    resource "terraform_data" "b" { count = try(var.x != "" || local.config.enabled, false) ? 1 : 0 }
+    locals { config = null }
+  suite: |
+    variables: {x: {accept: [app]}}
+  caller: |
+    x = terraform_data.up.id
+  input: var.x
+  meta: count
+  want: engine-dependent
+  caller_decides: true
+  now: fails
+  earlier: passes
+# Older engines fail for the accepted value itself, but no engine settles this count when
+# the value is computed.
+- name: null-guard-on-the-computed-input
+  module: |
+    variable "x" { type = string }
+    resource "terraform_data" "b" { count = var.x == null || length(var.x) > 0 ? 1 : 0 }
+  suite: |
+    variables: {x: {accept: [null]}}
+  caller: |
+    x = terraform_data.up.id
+  input: var.x
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: fails
+  earlier: fails
+# contains takes a list that holds an unknown value, and compares the types.
+- name: any-inside-a-list-of-the-module
+  module: |
+    variable "x" { type = any }
+    resource "terraform_data" "b" { count = contains([var.x.a.b], 1) ? 2 : 1 }
+  suite: |
+    variables: {x: {accept: [{a: {b: 1}}]}}
+  caller: |
+    x = terraform_data.up.id == "a" ? { a = { b = ["q"] } } : { a = { b = ["r"] } }
+  input: var.x
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: passes
+  earlier: passes
+# A condition may be a text that converts to a boolean.
+- name: review4-10-text-condition
+  module: |
+    variable "x" {
+      type = string
+      validation {
+        condition = var.x
+        error_message = "No."
+      }
+    }
+  suite: |
+    variables: {x: {accept: ["true"]}}
+  caller: |
+    x = terraform_data.up.id == "a" ? "true" : "false"
+  input: var.x
+  want: can-wait
+  now: passes
+  earlier: passes
+# What plan knows of the value, here how it starts, can settle older engines too. Without
+# that, they fail the first count; a boolean has nothing to know but that it is not null.
+- name: review5-5-prefix
+  module: &enabled |
+    variable "x" { type = any }
+    variable "enabled" { default = true }
+    resource "terraform_data" "b" { count = var.enabled || var.x != "" ? 1 : 0 }
+  suite: &enabledsuite |
+    variables: {x: {accept: [id-a]}, enabled: {accept: [true]}}
+  caller: |
+    x = "id-${terraform_data.up.id}"
+  input: var.x
+  meta: count
+  want: engine-dependent
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: review5-5-no-prefix
+  module: *enabled
+  suite: *enabledsuite
+  caller: |
+    x = terraform_data.up.id
+  input: var.x
+  meta: count
+  want: engine-dependent
+  caller_decides: true
+  now: passes
+  earlier: fails
+- name: review5-5-rule
+  module: |
+    variable "o" {
+      type = object({ a = string, b = string })
+      validation {
+        condition     = var.o.a == "ok" && var.o.b == "x"
+        error_message = "x"
+      }
+    }
+  suite: |
+    variables: {o: {accept: [{a: bad, b: y}]}}
+  caller: |
+    o = { a = "bad", b = "id-${terraform_data.up.id}" }
+  input: var.o.b
+  want: engine-dependent
+  caller_decides: true
+  now: fails
+  earlier: fails
+- name: review5-5-boolean
+  module: |
+    variable "x" { type = bool }
+    variable "enabled" { default = true }
+    resource "terraform_data" "b" { count = var.enabled || var.x ? 1 : 0 }
+  suite: |
+    variables: {x: {accept: [true]}}
+  caller: |
+    x = terraform_data.up.id == "z"
+  input: var.x
+  meta: count
+  want: engine-dependent
+  now: passes
+  earlier: fails

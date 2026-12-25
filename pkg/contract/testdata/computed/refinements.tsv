@@ -1,0 +1,93 @@
+# terraform 1.14.6	tofu 1.9.1	expression with number ranges, collection lengths or toset
+settled	settled	var.rn > 0
+waits	waits	var.rn > 1
+waits	waits	var.rn >= 1
+settled	settled	var.rn < 3
+waits	waits	var.rn <= 2
+settled	settled	var.rn == 3
+waits	waits	var.rn == 2
+waits	waits	var.rn * 2 > 1
+waits	waits	var.rn + 1 > 1
+waits	waits	1 - var.rn > 0
+waits	waits	-var.rn < 0
+waits	waits	var.rn / 2 > 0
+waits	waits	var.rn % 5 < 5
+settled	settled	var.rn > 0 ? 0 : var.rn
+waits	waits	contains([5, 6], var.rn)
+settled	settled	"${var.rn}" == "7"
+settled	settled	length(var.rl) > 0
+waits	waits	length(var.rl) >= 1
+settled	settled	length(var.rl) == 3
+waits	waits	length(var.rl) == 2
+waits	waits	length(var.rl)
+settled	settled	var.rl == null
+waits	waits	length([for s in var.rl : upper(s)]) > 0
+settled	settled	length(var.el)
+settled	settled	length(toset(var.el)) > 0
+waits	waits	length(toset(var.rl)) > 0
+waits	waits	contains(var.el, "z")
+settled	settled	can(var.el[5])
+waits	waits	can(var.rl[5])
+settled	settled	length(var.rm)
+waits	waits	length(keys(var.rm))
+waits	waits	length(values(var.rm)) > 0
+waits	waits	length({for k, v in var.rm : k => v}) > 0
+waits	waits	can(var.rm["a"])
+settled	settled	toset([])
+settled	settled	toset(null) == null
+settled	settled	toset(["a", "b"])
+settled	settled	toset([var.u, "a"]) == null
+settled	settled	length(toset([var.u]))
+waits	waits	length(toset([var.u, "a"]))
+settled	settled	length(toset([var.u, "a"])) > 0
+waits	waits	length(toset([var.u, "a"])) > 2
+waits	waits	length(toset([var.u, "a", "a"])) > 2
+waits	waits	length(toset([var.u, "a", "a"])) == 1
+waits	waits	length(toset([var.u, var.u]))
+settled	settled	length(toset([var.n, var.p])) > 0
+settled	settled	length(toset([null, "a"]))
+settled	settled	length(toset([null, var.u])) > 0
+settled	settled	length(toset([1, "1"]))
+settled	settled	length(toset(["a", 1, true]))
+settled	settled	length(toset([var.u, 1, true])) > 0
+settled	settled	length(toset([var.num, "a"])) > 0
+settled	settled	can(toset("a"))
+settled	settled	can(toset([["a"], "b"]))
+waits	waits	can(toset([var.u, "a"]))
+waits	waits	can(toset(var.dyn))
+waits	waits	can(toset(var.ul))
+waits	waits	length(toset(var.ul)) >= 0
+waits	waits	toset(var.ul) == null
+settled	settled	contains(toset([var.u, "a"]), "a")
+waits	waits	contains(toset([var.u, "a"]), "b")
+settled	settled	contains(toset([var.p, "a"]), "b")
+settled	settled	alltrue([for s in toset([var.u, "ab"]) : length(s) > 3])
+settled	settled	alltrue([for s in toset([var.p, "ab"]) : length(s) > 3])
+settled	settled	anytrue([for s in toset([var.u, "ab"]) : s == "ab"])
+waits	waits	toset([var.u, "a"]) == toset(["b"])
+settled	settled	toset([var.u, "a"]) == toset([])
+settled	settled	toset(["a", "b"]) == toset(["b", "a"])
+waits	waits	join(",", toset([var.u, "a"])) == "z"
+settled	settled	length([for s in toset([var.u, "a"]) : s])
+settled	settled	length(toset(keys({a = var.u})))
+settled	settled	length(toset(values({a = var.u})))
+waits	waits	length(toset(split(",", var.u))) > 0
+settled	settled	length(var.ub ? toset(["a"]) : toset(["b"]))
+waits	waits	var.rn + 1 < 9
+waits	waits	var.rn - 1 < 5
+waits	waits	var.rn - 1 > -5
+waits	waits	var.rn * 2 < 9
+waits	waits	var.rn * 2 == 9
+waits	waits	var.rn + 1 == 9
+waits	waits	2 * var.rn < 9
+waits	waits	length(var.rl) * 2 > 1
+waits	waits	length(var.rl) + 1 < 9
+settled	settled	length(var.p) > 0 && var.rn < 5
+waits	waits	length("${var.p}-z") > 1
+waits	waits	var.rn > var.num
+waits	waits	var.rn < 1
+settled	settled	var.rn < 0
+waits	waits	var.rn > 2
+settled	settled	var.rn > 5
+settled	settled	length(var.el) == 2
+settled	settled	length(var.rm) > 5

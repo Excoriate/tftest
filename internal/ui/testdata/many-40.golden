@@ -1,0 +1,16 @@
+FAIL     name case 101 accept
+         rejected; expected acceptance
+         names/variables.tf:1:1
+         1 | variable "name" {
+           | ^~~~~~~~~~~~~~~
+
+Passed (199)
+  name  case 1 accept, +198 more
+
+Next
+  Decide whether the rule or the case is
+  wrong. See where the limits are:
+    tftest boundaries names
+
+FAIL     test inputs: 1 failed, 199
+         passed

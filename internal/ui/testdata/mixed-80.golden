@@ -1,0 +1,31 @@
+FAIL     test inputs: 1 failed, 1 error, 1 unknown, 3 passed
+Unknown is not a pass: TFTest could not decide those checks either way.
+
+FAIL     name case 101 accept
+         rejected; expected acceptance
+         names/variables.tf:1:1
+         1 | variable "name" {
+           | ^~~~~~~~~~~~~~~
+
+ERROR    name
+         Regex pattern must be a string
+         names/variables.tf:8:31
+         8 | condition     = can(regex(local.pattern, var.name))
+           |                           ^~~~~~~~~~~~~
+
+UNKNOWN  name case 7 reject
+         Validation could not be determined
+         The condition uses a function, reference or value that TFTest cannot
+         evaluate offline.
+         names/variables.tf:3:3
+         4 | length(var.name) >= 3 && length(var.name) <= 8
+           | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Passed (3)
+  name  case 1 accept, case 2 accept, case 3 accept
+
+Next
+  Decide whether the rule or the case is wrong. See where the limits are:
+    tftest boundaries names
+
+FAIL     test inputs: 1 failed, 1 error, 1 unknown, 3 passed
