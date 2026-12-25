@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: Excoriate/tftest@v0.1.0 # x-release-please-version
+      - uses: Excoriate/tftest@v0.1.2 # x-release-please-version
         with:
           command: install
       - name: Check a pattern without installing Terraform
@@ -38,7 +38,7 @@ jobs:
 
 <!-- x-release-please-start-version -->
 
-Look for `tftest v0.1.0` and `Valid regex pattern`. Change the pattern
+Look for `tftest v0.1.2` and `Valid regex pattern`. Change the pattern
 to `"["` in a test copy. The same check should fail with
 `Invalid regex pattern: missing closing ]`, not accept the broken rule.
 
@@ -69,7 +69,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: Excoriate/tftest@v0.1.0 # x-release-please-version
+      - uses: Excoriate/tftest@v0.1.2 # x-release-please-version
         id: cases
         with:
           path: .

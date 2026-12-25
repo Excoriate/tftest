@@ -15,7 +15,7 @@ In a new directory, initialize a module and add the contract package:
 mkdir my-contract-tests
 cd my-contract-tests
 go mod init example.com/my-contract-tests
-go get github.com/Excoriate/tftest/pkg/contract@v0.1.0
+go get github.com/Excoriate/tftest/pkg/contract@v0.1.2
 ```
 
 <!-- x-release-please-end -->
