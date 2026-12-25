@@ -39,6 +39,35 @@ func TestGenerate(t *testing.T) {
 	}
 }
 
+func TestGenerateQuotesForKeys(t *testing.T) {
+	object := func(names ...string) cty.Value {
+		values := map[string]cty.Value{}
+		for _, name := range names {
+			values[name] = cty.True
+		}
+		return cty.ObjectVal(values)
+	}
+	nested := cty.TupleVal([]cty.Value{cty.ObjectVal(map[string]cty.Value{"for": object("for", "in")})})
+	for _, tt := range []struct {
+		value cty.Value
+		want  string
+	}{
+		{object("for"), "{\n      \"for\" = true\n    }"},
+		{object("a", "for"), "{\n      a   = true\n      for = true\n    }"}, // valid as it is
+		{nested, "[{\n      \"for\" = {\n        \"for\" = true\n        in    = true\n      }\n    }]"},
+	} {
+		s := contract.Suite{Cases: []contract.Case{{Variable: "o", Value: tt.value, Accept: true, Given: map[string]cty.Value{"p": tt.value}}}}
+		b, err := Generate(s)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !strings.Contains(string(b), "o = "+tt.want) || !strings.Contains(string(b), "p = "+tt.want) {
+			t.Errorf("got\n%s\nwant\n%s", b, tt.want)
+		}
+		roundTrip(t, s)
+	}
+}
+
 func eventRun(i int, status string) string {
 	return fmt.Sprintf(`{"type":"test_run","test_run":{"path":"%s","run":"case_%d","progress":"complete","status":"%s"}}`+"\n", testFile, i, status)
 }
@@ -137,5 +166,153 @@ func TestTerraformStopsAfterInvalidInput(t *testing.T) {
 		if _, ok := parseResults([]byte(bad), 2); ok {
 			t.Fatal("accepted inconsistent summary")
 		}
+	}
+}
+
+func TestExitStatusMustMatch(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "main.tf"), []byte("variable \"name\" {}\n"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	s := contract.Suite{Cases: []contract.Case{{Variable: "name", Value: cty.StringVal("x"), Accept: true}}}
+	for _, tt := range []struct {
+		status, report string
+		exit           int
+	}{
+		{"pass", summary("pass", 1, 0, 0, 0), 1},
+		{"fail", summary("fail", 0, 1, 0, 0), 0},
+	} {
+		bin := t.TempDir()
+		script := fmt.Sprintf("#!/bin/sh\n[ \"$1\" = init ] && exit 0\nprintf '%%s\\n' '%s' '%s'\nexit %d\n", strings.TrimSpace(eventRun(1, tt.status)), strings.TrimSpace(tt.report), tt.exit)
+		if err := os.WriteFile(filepath.Join(bin, "terraform"), []byte(script), 0700); err != nil {
+			t.Fatal(err)
+		}
+		t.Setenv("PATH", bin)
+		if got := Plan(context.Background(), dir, s); len(got) != 1 || got[0].Code != "protocol" || got[0].Status != diagnostic.Error {
+			t.Errorf("exit %d with status %s: %v", tt.exit, tt.status, got)
+		}
+	}
+}
+
+// fakeLauncher installs a manager and its launcher the way a package does: both
+// in one directory, linked onto PATH. The launcher starts only with a store that
+// holds a version, and fails if it sees more of the user than that store.
+func fakeLauncher(t *testing.T, manager, program, store, auto string) (marker string) {
+	t.Helper()
+	cellar, bin := t.TempDir(), t.TempDir()
+	marker = filepath.Join(cellar, "downloaded")
+	script := fmt.Sprintf(`#!/bin/sh
+[ "$%[2]s" = false ] || { : > %[3]q; exit 7; }
+[ -n "$TF_VAR_name$TENV_GITHUB_TOKEN$AWS_SECRET_ACCESS_KEY" ] && exit 6
+[ -d "$HOME/.tenv" ] && exit 5
+[ -f "$%[1]s/installed" ] || exit 4
+[ "$1" = test ] || exit 0
+printf '%%s\n' '%[4]s' '%[5]s'
+`, store, auto, marker, strings.TrimSpace(eventRun(1, "pass")), strings.TrimSpace(summary("pass", 1, 0, 0, 0)))
+	for name, body := range map[string]string{manager: "#!/bin/sh\n", program: script} {
+		if err := os.WriteFile(filepath.Join(cellar, name), []byte(body), 0700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := os.Symlink(filepath.Join(cellar, program), filepath.Join(bin, program)); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", bin)
+	t.Setenv("TF_VAR_name", "secret")
+	t.Setenv("TENV_GITHUB_TOKEN", "secret")
+	t.Setenv("AWS_SECRET_ACCESS_KEY", "secret")
+	t.Setenv(auto, "true")
+	t.Setenv(store, "")
+	t.Setenv("HOME", t.TempDir())
+	return marker
+}
+
+func TestLauncherFindsInstalledVersions(t *testing.T) {
+	s := contract.Suite{Cases: []contract.Case{{Variable: "name", Value: cty.StringVal("x"), Accept: true}}}
+	installed := func(dir string) string {
+		if err := os.MkdirAll(dir, 0700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, "installed"), nil, 0600); err != nil {
+			t.Fatal(err)
+		}
+		return dir
+	}
+	for _, tt := range []struct {
+		manager, store, auto string
+		engine               Engine
+	}{
+		{"tenv", "TENV_ROOT", "TENV_AUTO_INSTALL", Terraform},
+		{"tenv", "TENV_ROOT", "TENV_AUTO_INSTALL", Tofu},
+		{"tfenv", "TFENV_CONFIG_DIR", "TFENV_AUTO_INSTALL", Terraform},
+		{"tofuenv", "TOFUENV_CONFIG_DIR", "TOFUENV_AUTO_INSTALL", Tofu},
+	} {
+		t.Run(tt.manager+"/"+string(tt.engine), func(t *testing.T) {
+			dir := writeModule(t, "variable \"name\" {}\n")
+			marker := fakeLauncher(t, tt.manager, string(tt.engine), tt.store, tt.auto)
+			got := PlanWith(context.Background(), dir, s, tt.engine)
+			if len(got) != 1 || got[0].Code != "init" || !strings.Contains(got[0].Message, "the "+tt.manager+" launcher found no usable installed version") {
+				t.Errorf("no version installed: %v", got)
+			}
+			t.Setenv(tt.store, installed(t.TempDir()))
+			if got = PlanWith(context.Background(), dir, s, tt.engine); diagnostic.ExitCode(got) != 0 {
+				t.Errorf("version store in %s: %v", tt.store, got)
+			}
+			if got = Verify(context.Background(), dir, s, tt.engine); got[0].Code == "init" {
+				t.Errorf("Verify: %v", got)
+			}
+			if _, err := os.Stat(marker); err == nil {
+				t.Error("the launcher was allowed to download")
+			}
+		})
+	}
+	t.Run("tenv default directory", func(t *testing.T) {
+		fakeLauncher(t, "tenv", "terraform", "TENV_ROOT", "TENV_AUTO_INSTALL")
+		installed(filepath.Join(os.Getenv("HOME"), ".tenv"))
+		if got := Plan(context.Background(), writeModule(t, "variable \"name\" {}\n"), s); diagnostic.ExitCode(got) != 0 {
+			t.Errorf("got %v", got)
+		}
+	})
+}
+
+func TestLauncherEnvironmentIsMinimal(t *testing.T) {
+	home := t.TempDir()
+	t.Setenv("HOME", home)
+	for i := range launchers {
+		t.Setenv(launchers[i].store, "")
+		if got := launchers[i].env(); len(got) != 1 || got[0] != launchers[i].autoInstall+"=false" {
+			t.Errorf("%s without a store: %v", launchers[i].name, got)
+		}
+		t.Setenv(launchers[i].store, home)
+		if got := launchers[i].env(); len(got) != 2 || got[1] != launchers[i].store+"="+home {
+			t.Errorf("%s with a store: %v", launchers[i].name, got)
+		}
+	}
+	if got := (*launcher)(nil).env(); got != nil {
+		t.Errorf("standalone engine: %v", got)
+	}
+}
+
+// A Go caller can pass a path the command line would have resolved.
+func TestCopyReadsTheParentOfALinkAsTheSystemDoes(t *testing.T) {
+	t.Chdir(t.TempDir())
+	for name, text := range map[string]string{"main.tf": "# wrong\n", "real/main.tf": "# right\n", "real/tests/keep": ""} {
+		if err := os.MkdirAll(filepath.Dir(name), 0o700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(name, []byte(text), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := os.Symlink("real/tests", "tests"); err != nil {
+		t.Skip(err)
+	}
+	box, issues := isolate("tests/..", contract.Suite{}, Terraform)
+	if box == nil {
+		t.Fatal(issues)
+	}
+	defer box.remove()
+	if got, err := os.ReadFile(filepath.Join(box.dir, "main.tf")); string(got) != "# right\n" {
+		t.Errorf("copied %q, %v", got, err)
 	}
 }
