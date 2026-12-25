@@ -16,7 +16,7 @@ cp -R "$GITHUB_ACTION_PATH/examples/names" "./$fixture"
 run() {
   : > "$GITHUB_OUTPUT"
   local code=0
-  bash "$GITHUB_ACTION_PATH/scripts/action.sh" > "$tmp/log" || code=$?
+  bash "$GITHUB_ACTION_PATH/scripts/action.sh" > "$tmp/log" 2>&1 || code=$?
   [[ $code == "$1" ]] || { cat "$tmp/log"; exit 1; }
   grep -Fx "exit-code=$1" "$GITHUB_OUTPUT"
   report=$(sed -n 's/^report=//p' "$GITHUB_OUTPUT")
@@ -46,6 +46,24 @@ TFTEST_SUITE=''
 TFTEST_PATH="$GITHUB_ACTION_PATH/examples/unknown"
 run 2
 jq -e '.counts.unknown == 1' "$report"
+TFTEST_PATH="$GITHUB_ACTION_PATH/examples/..."
+TFTEST_COMMAND='test inputs'
+run 2
+if grep -Fq 'examples/' "$tmp/log"; then
+  echo 'A module path in the workflow log, although the format is json' >&2
+  exit 1
+fi
+TFTEST_COMMAND=inspect
+TFTEST_PATH='private/...'
+run 1
+if grep -Fq 'private' "$tmp/log"; then
+  echo 'A path in the workflow log without a report, although the format is json' >&2
+  exit 1
+fi
+TFTEST_FORMAT=text
+run 1
+grep -Fq 'inspect takes one module' "$tmp/log"
+TFTEST_FORMAT=json
 TFTEST_COMMAND='test go'
 run 1
 test -z "$report"

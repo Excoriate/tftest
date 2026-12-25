@@ -51,19 +51,27 @@ fi
 
 report="$work/report.$TFTEST_FORMAT"
 code=0
-"$cli" "${args[@]}" > "$report" || code=$?
+"$cli" "${args[@]}" > "$report" 2> "$work/notes" || code=$?
+marker="tftest-${work##*.}"
+# A name in a diagnostic must not turn into a runner command.
+show() {
+  echo "::stop-commands::$marker"
+  cat "$@"
+  printf '\n::%s::\n' "$marker"
+}
 if [[ -s "$report" ]]; then
   echo "report=$report" >> "$GITHUB_OUTPUT"
   if [[ $TFTEST_FORMAT == text ]]; then
-    # A filename in a diagnostic must not turn into a runner command.
-    marker="tftest-${work##*.}"
-    echo "::stop-commands::$marker"
-    cat "$report"
-    printf '\n::%s::\n' "$marker"
+    show "$report" "$work/notes"
   else
     echo "TFTest exited $code. Read the report step output for details."
   fi
-elif [[ $code == 0 ]]; then
+elif [[ $TFTEST_FORMAT == text ]]; then
+  show "$work/notes"
+else
+  echo "TFTest exited $code without a report. Set the format input to text to see why; that can print paths."
+fi
+if [[ ! -s "$report" && $code == 0 ]]; then
   echo 'TFTest: no report was produced' >&2
   code=1
 fi
