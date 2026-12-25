@@ -44,11 +44,8 @@ func skillCommand(ctx context.Context, args []string, out io.Writer) error {
 	if args[0] != "install" {
 		return errors.New("expected skills install; use tftest skills --help")
 	}
-	flags := pflag.NewFlagSet("skills install", pflag.ContinueOnError)
-	flags.SetOutput(io.Discard)
-	agent := flags.String("agent", "codex", "skill location")
-	global := flags.Bool("global", false, "install under the user home directory")
-	preview := flags.Bool("dry-run", false, "preview only")
+	var q request
+	flags := commandNamed(skillsCmd).flagSet(&q)
 	if err := flags.Parse(args[1:]); errors.Is(err, pflag.ErrHelp) {
 		_, err = io.WriteString(out, skillsHelp)
 		return err
@@ -58,24 +55,24 @@ func skillCommand(ctx context.Context, args []string, out io.Writer) error {
 	if flags.NArg() != 0 {
 		return errors.New("skills install takes no paths; use --agent to choose a destination")
 	}
-	dir, err := agentDir(*agent, *global)
+	dir, err := agentDir(q.skill.agent, q.skill.global)
 	if err != nil {
 		return err
 	}
 	base := "."
-	if *global {
+	if q.skill.global {
 		base, err = os.UserHomeDir()
 		if err != nil || !filepath.IsAbs(base) {
 			return errors.New("cannot locate an absolute home directory for --global")
 		}
 	}
 	path := filepath.Join(base, dir, "skills", "tftest", "SKILL.md")
-	status, err := installSkill(ctx, base, dir, *preview)
+	status, err := installSkill(ctx, base, dir, q.skill.preview)
 	if err != nil {
 		return fmt.Errorf("cannot install %q: %w", path, err)
 	}
 	_, err = fmt.Fprintf(out, "%s: %q\n", status, path)
-	if err == nil && !*preview {
+	if err == nil && !q.skill.preview {
 		_, err = fmt.Fprintln(out, "Reload your agent's skills or start a new session. Ask it to use tftest for an offline input check.")
 	}
 	return err

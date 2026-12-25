@@ -11,7 +11,8 @@ import (
 
 func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
-	code := cli.Run(ctx, os.Args[1:], os.Stdin, os.Stdout, os.Stderr)
+	context.AfterFunc(ctx, stop) // a second Ctrl-C ends the process at once
+	code := cli.RunTerminal(ctx, os.Args[1:], os.Stdin, os.Stdout, os.Stderr, cli.DetectTerminal(os.Stdin, os.Stdout, os.Getenv))
 	stop()
 	os.Exit(code)
 }

@@ -99,7 +99,31 @@ of changing `>= 3` to `> 3`. It makes these changes in memory.
 pass, but mutation now reports a surviving edge and exits 1. Add `abc`
 back. You've just seen a bug that ordinary rule coverage wouldn't catch.
 
-## 4. Check your own module
+## 4. Let TFTest look for missing cases
+
+```bash
+tftest suggest
+```
+
+You get two rejected names, `!abc` and `abc!`. Your suite has no name that is valid
+except for one character at the start or the end, so nobody would notice if the `^` or
+the `$` disappeared from the pattern.
+
+**You decide whether each case is right.** `expect` is what the module does today, and
+that may be the bug. To keep both, change the `reject` list to
+`[ab, ABC, '!abc', abc!]`. Then `tftest mutate --thorough` passes.
+
+Prefer to decide on screen? `tftest tui` shows the same cases one at a time and saves
+the ones you accept.
+
+## 5. Check your own module
+
+No suite yet? `tftest init` drafts one from what the module does today. Review every
+value, then save it:
+
+```bash
+tftest init > draft.yaml
+```
 
 Put `tftest.yaml` next to the module and run `tftest test inputs`
 in that directory. For a [separate suite](reference.md#select-the-source),
@@ -110,15 +134,17 @@ set `module` relative to the YAML file and use `tftest test inputs --suite FILE`
 | --- | --- | --- |
 | 0 | All reported checks passed | Try a boundary case or the mutation check. |
 | 1 | A case failed or a check encountered an error | Read the first failure. Check the location, then the expectation. |
-| 2 | Evidence is missing or inconclusive | Check [supported expressions](reference.md#offline-evaluation). Verify unsupported behavior with Terraform. |
+| 2 | Evidence is missing or inconclusive | Read [why a result is unknown](guides/verdicts.md#why-a-result-is-unknown). Verify unsupported behavior with Terraform. |
 
 If you see `name case 3 reject`, count accepted examples first, then
 rejected examples for that variable. In the suite above that's the first
 rejection. The location for a mismatch points to the variable declaration,
 not the YAML item. For `UNKNOWN expression`, check the whole validation
-block against the [supported functions](reference.md#offline-evaluation).
-`tftest --help` lists all commands; the [reference](reference.md) explains
-each flag.
+block against the [supported functions](guides/verdicts.md#what-tftest-reads).
+`tftest` lists all commands and `tftest help COMMAND` explains one. The
+[reference](reference.md) has the details and the limits.
+
+If one rule reads two variables, [set the other one with `given`](reference.md#set-other-variables).
 
 For a module with resources, remember that source checks don't plan or
 apply anything. Only run [execution commands](reference.md#terraform-execution)

@@ -10,10 +10,11 @@ trap 'rm -rf -- "$work"' EXIT
 export GOWORK=off
 tag=${1-}
 
-# Copy fenced source, not commands, from the reader's guides.
+# Copy fenced source, not commands, from the reader's guides. A third argument
+# picks a later block of the same language.
 snippet() {
-  awk -v fence='```'"$2" '
-    $0 == fence { copying=1; next }
+  awk -v fence='```'"$2" -v want="${3:-1}" '
+    $0 == fence && ++seen == want { copying=1; next }
     copying && /^```$/ { exit }
     copying { print }
   ' "$root/$1"
@@ -66,6 +67,28 @@ if go test -mod=readonly -count=1 ./scenario > negative.log 2>&1; then
 fi
 grep -Fq 'replicas = 2, want 3' negative.log
 
+# contracttest, suggest and init came after v0.1.1.
+newer=true
+case $tag in v0.0.* | v0.1.0 | v0.1.1) newer=false ;; esac
+if $newer; then
+  mkdir -p helper/module
+  snippet docs/go.md hcl > helper/module/variables.tf
+  snippet docs/go.md go 2 > helper/name_test.go
+  go test -mod=mod -count=1 -v ./helper > results.log || { cat results.log; exit 1; }
+  grep -F -- '--- PASS: TestName/name/reject/2 ' results.log
+  grep -F -- '--- PASS: FuzzName ' results.log
+  go test -mod=readonly -count=1 -v -run 'TestName/name/reject/1$' ./helper | grep -F -- '--- PASS: TestName/name/reject/1 '
+  go test -mod=readonly -count=1 -fuzz FuzzName -fuzztime 200x -fuzzminimizetime 1x ./helper
+  sed 's/{3,8}/{2,8}/' helper/module/variables.tf > looser.tf.tmp
+  mv looser.tf.tmp helper/module/variables.tf
+  if go test -mod=readonly -count=1 ./helper > negative.log 2>&1; then
+    echo 'The looser rule passed' >&2
+    exit 1
+  fi
+  grep -Fq 'name: accepted; expected rejection' negative.log
+  grep -Fq 'the module accepts a value the independent rule rejects' negative.log
+fi
+
 # Older tags predate the installer. Compare the embedded files with the same
 # checkout or proxy module that supplied the CLI, not a local replacement.
 if [[ "$tag" != v0.1.0 && "$tag" != v0.0.* ]]; then
@@ -87,6 +110,14 @@ snippet docs/cli.md yaml > tftest.yaml
 "$cli" test inputs | grep -F '4 passed'
 "$cli" coverage | grep -F '4 passed'
 "$cli" mutate | grep -F '3 passed'
+if $newer; then
+  "$cli" suggest > suggested.yaml
+  [[ "$(grep -F 'value:' suggested.yaml)" == "    value: '!abc'"$'\n''    value: abc!' ]]
+  sed "s/reject: \[ab, ABC\]/reject: [ab, ABC, '!abc', abc!]/" tftest.yaml > fuller.yaml
+  "$cli" mutate --thorough --suite fuller.yaml | grep -F ' 0 failed, 0 errors, 0 unknown'
+  "$cli" init > draft.yaml
+  "$cli" test inputs --suite draft.yaml | grep -F ' 0 failed, 0 errors, 0 unknown'
+fi
 sed 's/abc, demo/demo/' tftest.yaml > weak.yaml
 code=0
 "$cli" mutate --suite weak.yaml > mutation.log || code=$?

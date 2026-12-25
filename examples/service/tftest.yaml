@@ -1,0 +1,19 @@
+variables:
+  environment:
+    accept: [dev]
+    reject: [test]
+  subnets:
+    accept: [{a: subnet-1, b: subnet-2}]
+    reject: [{a: subnet-1, b: subnet-2, c: subnet-3}]
+cases:
+  - {variable: replicas, value: 1, expect: accept}
+  - {variable: replicas, value: 0, expect: reject}
+  - variable: replicas
+    value: 2
+    given: {environment: prod}
+    expect: accept
+  - variable: replicas
+    value: 1
+    given: {environment: prod}
+    expect: reject
+    message: Run at least one replica, and two in prod.
