@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.1.2](https://github.com/Excoriate/tftest/compare/v0.1.1...v0.1.2) (2026-12-25)
+
+
+### Features
+
+* **cli:** propose cases and check module trees ([44d8f0e](https://github.com/Excoriate/tftest/commit/44d8f0e848f021d619692c5942ac2c8273844a87))
+* **contract:** judge rules as the engines do ([f99e22e](https://github.com/Excoriate/tftest/commit/f99e22e9f7709d64b83bd4d453245821e37670ed))
+* **contracttest:** test contracts from Go tests ([788a12e](https://github.com/Excoriate/tftest/commit/788a12ed8ed2bb30c2730a3249c41c891c688434))
+* find missing cases, verify against real engines and test whole trees ([67638c3](https://github.com/Excoriate/tftest/commit/67638c3dc7716a534d97178def648b029fb1fa13))
+* **native:** check cases with either engine ([c3c352e](https://github.com/Excoriate/tftest/commit/c3c352e751269009ee468a172252ab2762c6ecb4))
+* **report:** read JSON reports back ([bbd07a2](https://github.com/Excoriate/tftest/commit/bbd07a2e9e8a08ab8b808b0d0d077e3065ec6bc5))
+* **ui:** render reports for a terminal ([b16c7f2](https://github.com/Excoriate/tftest/commit/b16c7f2aefb8f6780047e84e7802694f77f0ae0a))
+
+
+### Bug Fixes
+
+* **action:** keep module paths out of the JSON log ([f1ac4fa](https://github.com/Excoriate/tftest/commit/f1ac4fa888bf79a4c9f412474db945c7916cbe3a))
+* **contract:** leave a null in contains undecided ([cefed12](https://github.com/Excoriate/tftest/commit/cefed12c8b0d1ecf3111a6c0030a1fcd84a539c2))
+
+
+### Docs
+
+* split the reference and explain the upgrade ([8df3e67](https://github.com/Excoriate/tftest/commit/8df3e673b86eff4e5e4468447d725fb9d40475c9))
+
 ## [0.1.1](https://github.com/Excoriate/tftest/compare/v0.1.0...v0.1.1) (2026-12-23)
 
 

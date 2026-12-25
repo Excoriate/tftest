@@ -28,7 +28,7 @@ After checking out a module with `tftest.yaml`, add this step to your job:
 <!-- x-release-please-start-version -->
 
 ```yaml
-- uses: Excoriate/tftest@v0.1.0
+- uses: Excoriate/tftest@v0.1.2
   with:
     command: test inputs
     path: .
@@ -102,11 +102,11 @@ passes. That tells you it compiles, not that it accepts the right names.
 
 <!-- x-release-please-start-version -->
 
-If you only have the CLI, get the examples for v0.1.0. Skip this step if
+If you only have the CLI, get the examples for v0.1.2. Skip this step if
 you're already in the checkout.
 
 ```bash
-git clone --branch v0.1.0 --depth 1 https://github.com/Excoriate/tftest.git
+git clone --branch v0.1.2 --depth 1 https://github.com/Excoriate/tftest.git
 cd tftest
 ```
 
@@ -183,10 +183,10 @@ Use Go 1.27.5 or later. In your own module, choose the package you need:
 
 ```bash
 # Test input validations without Terraform
-go get github.com/Excoriate/tftest/pkg/contract@v0.1.0
+go get github.com/Excoriate/tftest/pkg/contract@v0.1.2
 
 # Or use Terratest scenarios for plans and lifecycle tests
-go get github.com/Excoriate/tftest/pkg/scenario@v0.1.0
+go get github.com/Excoriate/tftest/pkg/scenario@v0.1.2
 ```
 
 <!-- x-release-please-end -->
@@ -261,7 +261,7 @@ func TestReplicas(t *testing.T) {
 <!-- x-release-please-start-version -->
 
 To try this against the published package, start at the root of the
-v0.1.0 examples checkout and switch to a temporary directory:
+v0.1.2 examples checkout and switch to a temporary directory:
 
 ```bash
 export CONSUMER_SOURCE="$PWD"
@@ -279,7 +279,7 @@ run it. Go may download dependencies on the first run.
 
 ```bash
 go mod init example.com/check
-go get github.com/Excoriate/tftest/pkg/scenario@v0.1.0
+go get github.com/Excoriate/tftest/pkg/scenario@v0.1.2
 sed -n '/^```go$/,/^```$/p' "$CONSUMER_SOURCE/README.md" | sed '1d;$d' > replicas_test.go
 go test -v
 ```
