@@ -1,0 +1,28 @@
+[1;31mFAIL     [0m[1mmutate: 3 failed, 1 passed[0m
+
+[1;31mFAIL     [0m[1mname rule 1 edge 1[0m
+         No case tells >= from > here: add one exactly at the limit.
+         [36mnames/variables.tf:4:38[0m
+         [2m4 | [0mcondition     = length(var.name) >= 3 && length(var.name) <= 8
+         [2m  | [0m[1;31m                                 ^~[0m
+
+[1;31mFAIL     [0m[1mname rule 1 edge 2[0m
+         No case tells <= from < here: add one exactly at the limit.
+         [36mnames/variables.tf:4:63[0m
+         [2m4 | [0mcondition     = length(var.name) >= 3 && length(var.name) <= 8
+         [2m  | [0m[1;31m                                                          ^~[0m
+
+[1;31mFAIL     [0m[1mname rule 2 disabled[0m
+         No case needs this rule: without it, every case still passes.
+         [36mnames/variables.tf:8:21[0m
+         [2m8 | [0mcondition     = can(regex(local.pattern, var.name))
+         [2m  | [0m[1;31m                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+[1;32mPassed (1)[0m
+  name  rule 1 disabled
+
+[1mNext[0m
+  Get a case for each gap, and decide whether it is right:
+    [36mtftest suggest PATH[0m
+
+[1;31mFAIL     [0m[1mmutate: 3 failed, 1 passed[0m

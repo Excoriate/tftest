@@ -1,0 +1,8 @@
+[1;33mUNKNOWN  [0m[1mlint: no checks ran[0m
+Nothing was checked, so this is not a
+pass.
+
+[1mNext[0m
+  See the declared names, types and
+  validation counts:
+    [36mtftest inspect PATH[0m

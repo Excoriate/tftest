@@ -1,0 +1,11 @@
+[1;35mERROR    [0m[1mname[0m
+         Regex pattern must be a string
+         [36mnames/variables.tf:8:31[0m
+         [2m8 | [0mcondition     = can(regex(local.pattern, var.name))
+         [2m  | [0m[1;35m                          ^~~~~~~~~~~~~[0m
+
+[1mNext[0m
+  Fix the pattern, then:
+    [36mtftest lint names[0m
+
+[1;35mERROR    [0m[1mlint: 1 error[0m

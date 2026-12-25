@@ -1,0 +1,8 @@
+UNKNOWN  lint: no checks ran
+Nothing was checked, so this is not a
+pass.
+
+Next
+  See the declared names, types and
+  validation counts:
+    tftest inspect PATH
