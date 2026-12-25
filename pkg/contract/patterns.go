@@ -7,18 +7,38 @@ import (
 	"github.com/hashicorp/hcl/v2"
 	"github.com/hashicorp/hcl/v2/hclsyntax"
 	"github.com/zclconf/go-cty/cty"
+	"github.com/zclconf/go-cty/cty/convert"
 	"github.com/zclconf/go-cty/cty/function/stdlib"
 )
 
 const regexName = "regex"
 
+// constantPattern returns the pattern argument of a regex call as the text an engine
+// makes of it: a number or boolean is converted. Constant is false when the argument
+// reads or calls something. A constant that is null or no text gives NilVal.
+func constantPattern(expr hclsyntax.Expression) (pattern cty.Value, constant bool) {
+	value, ds := expr.Value(nil)
+	if ds.HasErrors() || !value.IsKnown() {
+		return cty.NilVal, false
+	}
+	text, err := convert.Convert(value, cty.String)
+	if err != nil || text.IsNull() {
+		return cty.NilVal, true
+	}
+	return text, true
+}
+
 // Patterns checks every regex call, including calls nested in other expressions.
 func Patterns(v *Variable) []diagnostic.Result {
+	if !v.complete() {
+		name := "a variable"
+		if v != nil && v.Name != "" {
+			name = v.Name
+		}
+		return []diagnostic.Result{*incomplete(name)}
+	}
 	var out []diagnostic.Result
 	for _, rule := range v.Rules {
-		if rule.Condition == nil {
-			continue
-		}
 		_ = hclsyntax.VisitAll(rule.Condition, func(n hclsyntax.Node) hcl.Diagnostics {
 			call, ok := n.(*hclsyntax.FunctionCallExpr)
 			if !ok || (call.Name != regexName && call.Name != "regexall") {
@@ -36,12 +56,12 @@ func Patterns(v *Variable) []diagnostic.Result {
 				return nil
 			}
 			expr := call.Args[0]
-			value, ds := expr.Value(nil)
-			if ds.HasErrors() || !value.IsKnown() {
+			value, constant := constantPattern(expr)
+			if !constant {
 				add(diagnostic.Unknown, "Regex pattern is not a constant", expr.Range())
 				return nil
 			}
-			if value.IsNull() || value.Type() != cty.String {
+			if value == cty.NilVal {
 				add(diagnostic.Error, "Regex pattern must be a string", expr.Range())
 				return nil
 			}

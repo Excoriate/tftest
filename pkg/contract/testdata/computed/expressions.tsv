@@ -1,0 +1,118 @@
+# terraform 1.14.6	tofu 1.9.1 and terraform 1.11.4	expression over unknown inputs
+settled	settled	startswith(var.u, "")
+waits	waits	startswith(var.u, "x")
+settled	settled	startswith(var.p, "x-")
+waits	waits	startswith(var.p, "x-long")
+settled	settled	startswith(var.p, "y")
+waits	waits	endswith(var.u, "")
+waits	waits	strcontains(var.u, "")
+waits	waits	length(var.u) >= 0
+waits	waits	length(var.u) > 0
+settled	settled	length(var.p) > 1
+waits	waits	length(var.p) > 2
+settled	settled	length(var.p) == 1
+settled	settled	length(var.uo)
+settled	settled	length([var.u, "a"])
+settled	settled	length({a = var.u})
+waits	waits	length(var.ul) >= 0
+waits	waits	alltrue([var.ub, false])
+settled	settled	alltrue([false, var.ub])
+settled	settled	alltrue([true, null])
+settled	settled	alltrue([null, var.ub])
+waits	waits	alltrue([var.ub, null])
+settled	settled	anytrue([var.ub, true])
+waits	waits	anytrue([null, var.ub])
+settled	settled	anytrue([null, false])
+waits	waits	alltrue(var.ul2)
+settled	settled	can(alltrue([var.ub, "zz"]))
+waits	waits	can(alltrue(var.dyn))
+settled	waits	var.ub && false
+settled	waits	false && var.ub
+settled	waits	var.ub || true
+settled	waits	true || var.ub
+waits	waits	var.ub && true
+waits	waits	!var.ub
+waits	waits	var.u == null
+settled	settled	var.n == null
+settled	settled	var.n != null
+settled	settled	var.p == "y"
+waits	waits	var.p == "x-1"
+waits	waits	var.n == ""
+settled	settled	upper(var.n) == null
+waits	waits	lower(var.p) == "y"
+settled	settled	trimspace(var.n) == null
+settled	settled	length(var.n) == null
+waits	waits	can(var.u)
+settled	settled	can(var.u.x)
+waits	waits	can(var.dyn.x)
+waits	waits	can(regex("^a", var.u))
+waits	waits	can(regex("^y", var.p))
+settled	settled	regexall("a", var.u) == null
+waits	waits	length(regexall("a", var.u)) >= 0
+waits	waits	try(var.dyn.x, "d") == "z"
+settled	settled	try(var.u.x, "d") == "z"
+waits	waits	try(var.uo.a, "d") == "z"
+settled	settled	try(var.uo.zzz, "d") == "z"
+waits	waits	contains(["a"], var.u)
+settled	settled	contains([var.u, "b"], "b")
+waits	waits	contains([var.u], "b")
+waits	waits	contains([], var.u)
+settled	settled	keys({a = var.u})[0] == "a"
+settled	settled	length(keys({a = var.u}))
+settled	settled	length(values({a = var.u}))
+waits	waits	join("-", ["x", var.u]) == "y"
+settled	settled	join("-", ["x", var.u]) == null
+waits	waits	length(split(",", var.u)) >= 1
+settled	settled	split(",", var.u) == null
+settled	settled	var.ub ? 1 : 1
+waits	waits	var.ub ? "a" : "a"
+waits	waits	var.ub ? true : true
+waits	waits	var.ub ? 1 : 2
+settled	settled	(var.ub ? 1 : 2) > 0
+waits	waits	(var.ub ? 1 : 2) > 1
+settled	settled	length(var.ub ? ["a"] : ["b"])
+settled	settled	(var.ub ? "a" : "b") == null
+waits	waits	"${var.u}" == null
+settled	settled	"a${var.n}" == null
+settled	settled	length([for s in [var.u, "a"] : s])
+waits	waits	length([for s in [var.u, "a"] : s if s != "a"]) >= 0
+waits	waits	length({for s in [var.u, "a"] : s => 1}) >= 0
+settled	settled	length({for k, v in {a = var.u} : k => v})
+settled	settled	[var.u, "a"][1] == "a"
+settled	settled	{a = var.u, b = "b"}.b == "b"
+waits	waits	[var.u, "a"] == ["b", "b"]
+settled	settled	[{a = var.u}, {a = "z"}][*].a == "z"
+settled	settled	length([{a = var.u}][*].a)
+waits	waits	-var.num < 0
+waits	waits	var.num * 0 == 0
+waits	waits	var.num > 0
+settled	settled	null == var.n
+waits	waits	length(var.dyn) >= 0
+waits	waits	length([for k in var.ul : k]) >= 0
+settled	settled	length(var.ul) == null
+waits	waits	var.num >= var.num
+waits	waits	var.u == var.u
+waits	waits	var.u2 != null
+settled	settled	(var.ub ? 1 : 2) == 3
+waits	waits	var.u != "x" || var.u == "x"
+waits	waits	var.ub ? [] : []
+waits	waits	{for k, v in var.um : k => v} == null
+settled	settled	keys(var.um) == null
+waits	waits	length(var.um) >= 0
+settled	settled	[var.p][0] == "y"
+waits	waits	startswith("${var.p}z", "y")
+waits	waits	length("abc${var.u}") > 2
+waits	waits	contains(["y", "z"], var.p)
+waits	waits	var.num == null
+waits	waits	can(var.ul[0])
+waits	waits	can(var.uo.a)
+waits	waits	try(var.ul[0], "d") == "z"
+waits	waits	{(var.u) = "v"} == null
+waits	waits	length({(var.u) = "v"})
+waits	waits	var.ub ? var.u : "a"
+settled	settled	anytrue([])
+settled	settled	alltrue([])
+waits	waits	length([for s in var.ul : s if false]) == 0
+waits	waits	var.ub ? {a = "x"} : {}
+settled	settled	var.ub ? null : null
+settled	waits	can(lower(null)) && var.ub

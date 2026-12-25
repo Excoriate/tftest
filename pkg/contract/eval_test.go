@@ -1,6 +1,7 @@
 package contract
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/Excoriate/tftest/pkg/diagnostic"
@@ -87,5 +88,48 @@ func TestEvaluateDependenciesAndLint(t *testing.T) {
 	r, _ = Evaluate(m, Case{Variable: "x", Value: cty.StringVal("a"), Accept: true})
 	if r.Status != diagnostic.Unknown {
 		t.Fatalf("no rules: %#v", r)
+	}
+}
+
+// Quoted text and Go callers get past ParseSuite, so the evaluator checks again.
+func TestExtremeNumbersAreUndecided(t *testing.T) {
+	huge := cty.MustParseNumberVal("1e-9999999")
+	quoted := cty.StringVal("1e-9999999")
+	m := parsed(t, declare("x", "number", "", "var.x != 0.5")+declare("s", "string", "", `var.s != ""`)+declare("l", "set(number)", "", "length(var.l) != 5")+declare("free", "any", "1", "var.free != 0.5"))
+	for _, tt := range []struct {
+		name string
+		c    Case
+		want diagnostic.Status
+		code string
+	}{
+		{"number", Case{Variable: "x", Value: huge}, diagnostic.Unknown, "number"},
+		{"quoted number", Case{Variable: "x", Value: quoted}, diagnostic.Unknown, "number"},
+		{"inside a set", Case{Variable: "l", Value: cty.TupleVal([]cty.Value{huge, cty.Zero})}, diagnostic.Unknown, "number"},
+		{"any type", Case{Variable: "free", Value: huge}, diagnostic.Unknown, "number"},
+		{"infinity", Case{Variable: "x", Value: cty.PositiveInfinity}, diagnostic.Unknown, "number"},
+		{"given", Case{Variable: "s", Value: quoted, Given: map[string]cty.Value{"x": quoted}}, diagnostic.Error, "given"},
+		{"plain text", Case{Variable: "s", Value: quoted}, diagnostic.Pass, "match"},
+		{"at the limit", Case{Variable: "x", Value: cty.MustParseNumberVal("1e-1000")}, diagnostic.Pass, "match"},
+	} {
+		tt.c.Accept = true
+		r, _ := Evaluate(m, tt.c)
+		named := strings.Contains(r.Message, "outside the supported range")
+		if r.Status != tt.want || r.Code != tt.code || named == (tt.want == diagnostic.Pass) || strings.Contains(r.Message, "9999999") {
+			t.Errorf("%s: %v", tt.name, r)
+		}
+		if v, _ := newEvaluator(m).decide(tt.c); (tt.want == diagnostic.Pass) != (v == verdictAccepted) || v == verdictMisfit {
+			t.Errorf("%s: the search reads it as %d", tt.name, v)
+		}
+	}
+}
+
+// The engines accept such a message until a value is rejected, so only lint names it.
+func TestLintReportsEmptyMessages(t *testing.T) {
+	for _, message := range []string{`""`, "null", "42", "[]"} {
+		m := parsed(t, "variable \"x\" {\n  validation {\n    condition = var.x != \"b\"\n    error_message = "+message+"\n  }\n}\n")
+		r := Lint(m)
+		if len(r) != 1 || r[0].Status != diagnostic.Error || r[0].Code != messageCode || r[0].Message != "Expected a non-empty error message" {
+			t.Errorf("%s: %v", message, r)
+		}
 	}
 }

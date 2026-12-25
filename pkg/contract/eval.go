@@ -2,12 +2,13 @@ package contract
 
 import (
 	"maps"
+	"math/big"
+	"regexp"
 	"slices"
-	"strings"
 
 	"github.com/Excoriate/tftest/pkg/diagnostic"
 	"github.com/hashicorp/hcl/v2"
-	"github.com/hashicorp/hcl/v2/ext/tryfunc"
+	"github.com/hashicorp/hcl/v2/ext/typeexpr"
 	"github.com/hashicorp/hcl/v2/hclsyntax"
 	"github.com/zclconf/go-cty/cty"
 	"github.com/zclconf/go-cty/cty/convert"
@@ -16,256 +17,255 @@ import (
 )
 
 const (
-	localRoot    = "local"
-	lengthName   = "length"
-	evalRegexAll = "regexall"
+	varRoot        = "var"
+	localRoot      = "local"
+	canName        = "can"
+	tryName        = "try"
+	lengthName     = "length"
+	lowerName      = "lower"
+	upperName      = "upper"
+	evalRegexAll   = "regexall"
+	expressionCode = "expression"
+	messageCode    = "message"
+	numberCode     = "number"
+	inMessage      = "in error_message, "
 )
 
-var evalFunctions = map[string]function.Function{
-	"contains": stdlib.ContainsFunc, lengthName: evalLength(), regexName: stdlib.RegexFunc, evalRegexAll: stdlib.RegexAllFunc,
-	"alltrue": evalAllAny(true), "anytrue": evalAllAny(false), "can": tryfunc.CanFunc, "try": tryfunc.TryFunc,
-	"lower": stdlib.LowerFunc, "upper": stdlib.UpperFunc, "trimspace": stdlib.TrimSpaceFunc,
-	"join": stdlib.JoinFunc, "split": stdlib.SplitFunc, "keys": stdlib.KeysFunc, "values": stdlib.ValuesFunc,
-}
-
-func evalLength() function.Function {
-	return function.New(&function.Spec{Params: []function.Parameter{{Name: "collection", Type: cty.DynamicPseudoType}}, Type: function.StaticReturnType(cty.Number), Impl: func(args []cty.Value, _ cty.Type) (cty.Value, error) {
-		if args[0].Type() == cty.String {
-			return stdlib.Strlen(args[0])
-		}
-		return stdlib.Length(args[0])
+// evalTextTest compares exact text: no case folding, patterns or null arguments.
+func evalTextTest(test func(text, part string) bool) function.Function {
+	return function.New(&function.Spec{Params: []function.Parameter{{Name: "text", Type: cty.String}, {Name: "part", Type: cty.String}}, Type: function.StaticReturnType(cty.Bool), Impl: func(args []cty.Value, _ cty.Type) (cty.Value, error) {
+		return cty.BoolVal(test(args[0].AsString(), args[1].AsString())), nil
 	}})
 }
 
-func evalAllAny(all bool) function.Function {
-	return function.New(&function.Spec{Params: []function.Parameter{{Name: "values", Type: cty.DynamicPseudoType}}, Type: function.StaticReturnType(cty.Bool), Impl: func(args []cty.Value, _ cty.Type) (cty.Value, error) {
-		v := args[0]
-		if !v.CanIterateElements() {
-			return cty.NilVal, function.NewArgErrorf(0, "expected a collection")
-		}
-		unknown := false
-		it := v.ElementIterator()
-		for it.Next() {
-			_, e := it.Element()
-			b, err := convert.Convert(e, cty.Bool)
-			if err != nil || b.IsNull() {
-				return cty.NilVal, function.NewArgErrorf(0, "expected booleans")
+// evalLength counts what the engines count: characters as a reader sees them,
+// items, or an object's attributes. The type alone can settle it.
+func evalLength(d doubter) function.Function {
+	return function.New(&function.Spec{
+		Params: []function.Parameter{{Name: "of", Type: cty.DynamicPseudoType, AllowUnknown: true, AllowDynamicType: true}},
+		Type: func(args []cty.Value) (cty.Type, error) {
+			ty := args[0].Type()
+			if ty == cty.String || ty == cty.DynamicPseudoType || ty.IsTupleType() || ty.IsObjectType() || ty.IsCollectionType() {
+				return cty.Number, nil
 			}
-			if !b.IsKnown() {
-				unknown = true
-				continue
+			return cty.NilType, function.NewArgErrorf(0, "expected text or a collection")
+		},
+		RefineResult: func(b *cty.RefinementBuilder) *cty.RefinementBuilder {
+			return b.NotNull().NumberRangeLowerBound(cty.Zero, true)
+		},
+		Impl: func(args []cty.Value, _ cty.Type) (cty.Value, error) {
+			ty := args[0].Type()
+			switch {
+			case ty == cty.DynamicPseudoType:
+				return cty.UnknownVal(cty.Number), nil
+			case ty == cty.String && args[0].IsKnown():
+				return textLength(args[0], d)
+			case ty == cty.String:
+				return stdlib.Strlen(args[0])
+			case ty.IsTupleType():
+				return cty.NumberIntVal(int64(ty.Length())), nil
+			case ty.IsObjectType():
+				return cty.NumberIntVal(int64(len(ty.AttributeTypes()))), nil
 			}
-			if b.True() != all {
-				return cty.BoolVal(!all), nil
-			}
-		}
-		if unknown {
-			return cty.UnknownVal(cty.Bool), nil
-		}
-		return cty.BoolVal(all), nil
-	}})
-}
-
-// evalReady rejects constructs whose failures can otherwise be swallowed by can/try.
-func evalReady(expr hclsyntax.Expression, m *Module, seen map[string]bool) bool {
-	if expr == nil {
-		return false
-	}
-	ok := true
-	_ = hclsyntax.VisitAll(expr, func(n hclsyntax.Node) hcl.Diagnostics {
-		call, isCall := n.(*hclsyntax.FunctionCallExpr)
-		if !isCall {
-			return nil
-		}
-		f, exists := evalFunctions[call.Name]
-		if !exists {
-			ok = false
-			return nil
-		}
-		if (call.Name == "try" && len(call.Args) == 0) || len(call.Args) < len(f.Params()) || (f.VarParam() == nil && len(call.Args) != len(f.Params())) || call.ExpandFinal {
-			ok = false
-		}
-		if call.Name == regexName || call.Name == evalRegexAll {
-			if len(call.Args) != 2 {
-				ok = false
-				return nil
-			}
-			// Only statically known patterns are safe to execute, even under can/try.
-			p, d := call.Args[0].Value(nil)
-			if d.HasErrors() || p == cty.NilVal || !p.IsKnown() || p.IsNull() || p.Type() != cty.String {
-				ok = false
-				return nil
-			}
-			if _, err := f.ReturnTypeForValues([]cty.Value{p, cty.UnknownVal(cty.String)}); err != nil {
-				ok = false
-			}
-		}
-		return nil
+			return args[0].Length(), nil
+		},
 	})
-	for _, tr := range expr.Variables() {
-		if len(tr) < 2 {
-			ok = false
-			continue
-		}
-		root := tr.RootName()
-		attr, yes := tr[1].(hcl.TraverseAttr)
-		if !yes {
-			ok = false
-			continue
-		}
-		switch root {
-		case "var":
-			if _, exists := m.Variables[attr.Name]; !exists {
-				ok = false
-			}
-		case localRoot:
-			e, exists := m.Locals[attr.Name]
-			if ready, checked := seen[attr.Name]; checked {
-				ok = ok && ready
-				continue
-			}
-			if !exists {
-				ok = false
-				continue
-			}
-			seen[attr.Name] = false
-			seen[attr.Name] = evalReady(e, m, seen)
-			ok = ok && seen[attr.Name]
-		default:
-			ok = false
-		}
-	}
-	return ok
 }
 
-func evalContext(m *Module, input string, value cty.Value) *hcl.EvalContext {
-	vars := make(map[string]cty.Value, len(m.Variables))
-	for name, v := range m.Variables {
-		x := v.Default
-		if name == input {
-			x = value
-		}
-		if x == cty.NilVal {
-			x = cty.DynamicVal
-		}
-		vars[name] = x
-	}
-	locals := make(map[string]cty.Value, len(m.Locals))
-	for name := range m.Locals {
-		locals[name] = cty.DynamicVal
-	}
-	ctx := &hcl.EvalContext{Functions: evalFunctions, Variables: map[string]cty.Value{"var": cty.ObjectVal(vars), localRoot: cty.ObjectVal(locals)}}
-	// Resolve dependencies before their consumers, once per case. Unrelated
-	// locals (including provider lookups) are never evaluated.
-	seen := make(map[string]bool)
-	var resolve func(hclsyntax.Expression)
-	resolve = func(expr hclsyntax.Expression) {
-		if expr == nil {
-			return
-		}
-		for _, tr := range expr.Variables() {
-			if len(tr) < 2 || tr.RootName() != localRoot {
-				continue
+// evalAllAny converts the whole list first, so one item that is no boolean fails
+// the call wherever it stands. A null item counts as not true. The order of unknown
+// items matters: alltrue stops at the first unknown or false item, while anytrue
+// looks past unknown items for a true one.
+func evalAllAny(all bool) function.Function {
+	return function.New(&function.Spec{
+		Params: []function.Parameter{{Name: "list", Type: cty.List(cty.Bool)}},
+		Type:   function.StaticReturnType(cty.Bool), RefineResult: notNull,
+		Impl: func(args []cty.Value, _ cty.Type) (cty.Value, error) {
+			unknown := false
+			for _, item := range args[0].AsValueSlice() {
+				switch {
+				case !item.IsKnown() && all:
+					return cty.UnknownVal(cty.Bool), nil
+				case !item.IsKnown():
+					unknown = true
+				case item.IsNull() && all:
+					return cty.False, nil
+				case item.IsNull():
+				case item.True() != all:
+					return cty.BoolVal(!all), nil
+				}
 			}
-			attr, ok := tr[1].(hcl.TraverseAttr)
-			if !ok || seen[attr.Name] {
-				continue
+			if unknown {
+				return cty.UnknownVal(cty.Bool), nil
 			}
-			seen[attr.Name] = true
-			e := m.Locals[attr.Name]
-			if !evalReady(e, m, map[string]bool{}) {
-				continue
-			}
-			resolve(e)
-			if val, d := e.Value(ctx); !d.HasErrors() && val != cty.NilVal {
-				locals[attr.Name] = val
-				ctx.Variables[localRoot] = cty.ObjectVal(locals)
-			}
-		}
-	}
-	for _, rule := range m.Variables[input].Rules {
-		resolve(rule.Condition)
-		resolve(rule.Message)
-	}
-	return ctx
+			return cty.BoolVal(all), nil
+		},
+	})
 }
 
-// Evaluate checks one case without returning input values or validation messages.
-func Evaluate(m *Module, c Case) (result diagnostic.Result, truthValues []bool) {
-	unknown := func(code string, at hcl.Range) (diagnostic.Result, []bool) {
-		return diagnostic.New(diagnostic.Unknown, code, c.Variable, "Validation could not be determined", at), nil
-	}
-	if m == nil {
-		return unknown("module", hcl.Range{})
-	}
-	v, exists := m.Variables[c.Variable]
-	if !exists || v == nil {
-		return issue(diagnostic.Error, "variable", c.Variable, "Variable not declared", hcl.Range{}), nil
-	}
-	if len(v.Rules) == 0 {
-		return unknown("no_rules", v.Range)
-	}
+// evalContains refuses a null value as the engines do. The library alone accepts one.
+func evalContains() function.Function {
+	return function.New(&function.Spec{Params: []function.Parameter{{Name: "list", Type: cty.DynamicPseudoType}, {Name: "item", Type: cty.DynamicPseudoType}}, Type: function.StaticReturnType(cty.Bool), Impl: func(args []cty.Value, _ cty.Type) (cty.Value, error) {
+		return stdlib.Contains(args[0], args[1])
+	}})
+}
+
+const enginesDiffer = "&& or || meets a null or failed operand, which versions before Terraform 1.12 and OpenTofu 1.10 refuse"
+
+func isDecided(x cty.Value) bool {
+	return x != cty.NilVal && x.IsKnown() && !x.IsNull() && x.Type() == cty.Bool
+}
+
+// patternProblem returns the first invalid pattern, or else the last undecided one.
+func patternProblem(v *Variable) *diagnostic.Result {
 	var unresolved *diagnostic.Result
 	for _, r := range Patterns(v) {
 		if r.Status == diagnostic.Error {
-			return r, nil
+			return &r
 		}
 		if r.Status == diagnostic.Unknown {
 			unresolved = &r
 		}
 	}
-	if unresolved != nil {
-		return *unresolved, nil
+	return unresolved
+}
+
+const (
+	maxNumberLength = 10_000 // characters in one number
+	numberRange     = "a number outside the supported range: 1e-1000 to 1e1000, at most 10000 characters"
+)
+
+// numberText matches what converts to a number.
+var numberText = regexp.MustCompile(`^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$`)
+
+// outOfRange reports a number that takes seconds or never finishes: comparing or
+// printing one writes out every decimal place. The engines stall on them too.
+func outOfRange(f *big.Float) bool {
+	size := new(big.Float).Abs(f)
+	return size.Sign() != 0 && (size.Cmp(largestNumber) > 0 || size.Cmp(smallestNumber) < 0)
+}
+
+var largestNumber, smallestNumber = mustNumber("1e1000"), mustNumber("1e-1000")
+
+func mustNumber(s string) *big.Float { return cty.MustParseNumberVal(s).AsBigFloat() }
+
+func textOutOfRange(s string) bool {
+	if !numberText.MatchString(s) {
+		return false
 	}
-	value := convertValue(v, c.Value)
-	if value == cty.NilVal {
-		return unknown("input", v.Range)
+	if len(s) > maxNumberLength {
+		return true
 	}
-	ctx := evalContext(m, c.Variable, value)
-	truths := make([]bool, 0, len(v.Rules))
-	rejected := false
-	messageMatch := false
-	for _, rule := range v.Rules {
-		if !evalReady(rule.Condition, m, map[string]bool{}) {
-			return unknown("expression", rule.Range)
-		}
-		if !evalReady(rule.Message, m, map[string]bool{}) {
-			return unknown("message", rule.Range)
-		}
-		x, d := rule.Condition.Value(ctx)
-		if d.HasErrors() || x == cty.NilVal || !x.IsKnown() || x.IsNull() || x.Type() != cty.Bool {
-			return unknown("expression", rule.Range)
-		}
-		b := x.True()
-		truths = append(truths, b)
-		if !b {
-			rejected = true
-			if rule.Message != nil {
-				msg, diags := rule.Message.Value(ctx)
-				if diags.HasErrors() || msg == cty.NilVal || !msg.IsKnown() || msg.IsNull() || msg.Type() != cty.String || strings.TrimSpace(msg.AsString()) == "" {
-					return unknown("message", rule.Range)
-				}
-				if msg.AsString() == c.Message {
-					messageMatch = true
-				}
+	f, _, err := big.ParseFloat(s, 10, 512, big.ToNearestEven)
+	return NumberVanishes(s) || err == nil && outOfRange(f)
+}
+
+// incalculable reports an operand of a calculation that is such a number or spells one.
+// 1/0 is a legal limit, and quick to compare with.
+func incalculable(operand cty.Value) bool {
+	return valueOutOfRange(operand, cty.Number) && (operand.Type() == cty.String || (operand.Type() == cty.Number && finite(operand)))
+}
+
+// valueOutOfRange looks for such a number in a value that is about to become ty.
+// Text counts only at a place where the type has a number.
+func valueOutOfRange(value cty.Value, ty cty.Type) bool {
+	if value == cty.NilVal || !value.IsKnown() || value.IsNull() || value.IsMarked() {
+		return false
+	}
+	switch {
+	case value.Type() == cty.Number:
+		return outOfRange(value.AsBigFloat())
+	case value.Type() == cty.String:
+		return ty == cty.Number && textOutOfRange(value.AsString())
+	case value.CanIterateElements():
+		at := 0
+		for it := value.ElementIterator(); it.Next(); at++ {
+			if key, item := it.Element(); valueOutOfRange(item, itemType(ty, key, at)) {
+				return true
 			}
 		}
 	}
-	if c.Accept == rejected {
-		msg := "accepted; expected rejection"
-		if c.Accept {
-			msg = "rejected; expected acceptance"
+	return false
+}
+
+// itemType is the type that a value has at one of its places once it becomes ty:
+// under a key, or in a list, tuple or set as the item at a position. It is NilType
+// when ty has no such place.
+func itemType(ty cty.Type, key cty.Value, at int) cty.Type {
+	switch {
+	case ty == cty.NilType:
+	case ty.IsCollectionType():
+		return ty.ElementType()
+	case ty.IsTupleType() && at < ty.Length():
+		return ty.TupleElementType(at)
+	case ty.IsObjectType() && key.Type() == cty.String && ty.HasAttribute(key.AsString()):
+		return ty.AttributeType(key.AsString())
+	}
+	return cty.NilType
+}
+
+func attributeDefaultsOutOfRange(d *typeexpr.Defaults) bool {
+	if d == nil {
+		return false
+	}
+	for name, v := range d.DefaultValues {
+		if valueOutOfRange(v, itemType(d.Type, cty.StringVal(name), 0)) {
+			return true
 		}
-		return diagnostic.New(diagnostic.Fail, "mismatch", c.Variable, msg, v.Range), truths
 	}
-	if rejected && c.Message != "" && !messageMatch {
-		return diagnostic.New(diagnostic.Fail, "mismatch", c.Variable, "rejection message did not match", v.Range), truths
+	return slices.ContainsFunc(slices.Collect(maps.Values(d.Children)), attributeDefaultsOutOfRange)
+}
+
+// onExit visits a node after everything in it.
+type onExit func(hclsyntax.Node)
+
+func (onExit) Enter(hclsyntax.Node) hcl.Diagnostics { return nil }
+func (f onExit) Exit(n hclsyntax.Node) hcl.Diagnostics {
+	f(n)
+	return nil
+}
+
+// extreme finds such a number in a block or expression: one written as a number, or
+// one that a calculation with constants meets. Text counts only as the operand of such
+// a calculation; in a for, the operators of l say whether one gets it.
+//
+// An operand is evaluated after everything inside it, and not once a number is found. So a caller that finds none can evaluate the constants of the node.
+func (l *logic) extreme(node hclsyntax.Node) (at hcl.Range, found bool) {
+	operand := func(e hclsyntax.Expression) {
+		if found {
+			return
+		}
+		if v, ds := e.Value(nil); !ds.HasErrors() && incalculable(v) {
+			at, found = e.Range(), true
+		}
 	}
-	return diagnostic.New(diagnostic.Pass, "match", c.Variable, "as expected", v.Range), truths
+	_ = hclsyntax.Walk(node, onExit(func(n hclsyntax.Node) {
+		if found {
+			return
+		}
+		switch n := n.(type) {
+		case *hclsyntax.LiteralValueExpr:
+			at, found = n.SrcRange, valueOutOfRange(n.Val, cty.NilType)
+		case *hclsyntax.BinaryOpExpr:
+			if slices.Contains(numericOperations, n.Op) {
+				operand(n.LHS)
+				operand(n.RHS)
+			}
+		case *hclsyntax.UnaryOpExpr:
+			if slices.Contains(numericOperations, n.Op) {
+				operand(n.Val)
+			}
+		case *hclsyntax.ForExpr: // an operand can depend on a name that the for binds
+			l.doubt = ""
+			_, _ = l.current.replace(n).Value(nil) // only the doubt matters
+			at, found = n.Range(), l.doubt == numberDoubt
+		}
+	}))
+	return at, found
 }
 
 func convertValue(v *Variable, value cty.Value) cty.Value {
-	if value == cty.NilVal || !value.IsWhollyKnown() || value.ContainsMarked() {
+	if value == cty.NilVal || !value.IsWhollyKnown() || value.ContainsMarked() || valueOutOfRange(value, v.Type) {
 		return cty.NilVal
 	}
 	if value.IsNull() && !v.Nullable {
@@ -287,29 +287,32 @@ func convertValue(v *Variable, value cty.Value) cty.Value {
 	return value
 }
 
-// Lint checks patterns and checks declared defaults against validation rules.
+// Lint checks patterns and checks declared defaults against validation rules. A
+// cycle or an undeclared name comes first, also in a module without a default.
 func Lint(m *Module) []diagnostic.Result {
 	if m == nil {
 		return nil
 	}
-	var out []diagnostic.Result
+	e := newEvaluator(m)
+	out := e.flaws()
+	if e.incomplete() {
+		return out
+	}
 	for _, name := range slices.Sorted(maps.Keys(m.Variables)) {
 		v := m.Variables[name]
-		if v == nil {
-			continue
-		}
+		out = append(out, emptyMessages(v)...)
 		patterns := Patterns(v)
 		out = append(out, patterns...)
-		if len(patterns) > 0 && diagnostic.ExitCode(patterns) != 0 {
+		if e.flaw != nil || (len(patterns) > 0 && diagnostic.ExitCode(patterns) != 0) {
 			continue
 		}
 		for _, rule := range v.Rules {
-			if !evalReady(rule.Condition, m, map[string]bool{}) || !evalReady(rule.Message, m, map[string]bool{}) {
-				out = append(out, issue(diagnostic.Unknown, "expression", name, "Unsupported function or reference; check with Terraform", rule.Range))
+			if _, why := evalReady(rule, m); why != "" {
+				out = append(out, issue(diagnostic.Unknown, expressionCode, name, undecided+why, rule.Range))
 			}
 		}
 		if v.Default != cty.NilVal && len(v.Rules) > 0 {
-			r, _ := Evaluate(m, Case{Variable: name, Value: v.Default, Accept: true})
+			r, _ := e.evaluate(Case{Variable: name, Value: v.Default, Accept: true})
 			r.Subject = name + " default"
 			out = append(out, r)
 		}

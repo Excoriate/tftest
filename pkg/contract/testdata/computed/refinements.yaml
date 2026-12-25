@@ -1,0 +1,506 @@
+# Values an engine partly knows, toset, and inputs taken from another case.
+# Checked like fixtures.yaml. The first three are the coordinator's own runs.
+- name: range-number
+  module: |
+    variable "n" { type = number }
+    resource "terraform_data" "x" { count = var.n > 0 ? 1 : 0 }
+  suite: &n1 |
+    module: .
+    variables: {n: {accept: [1]}}
+  caller: |
+    n = terraform_data.up.id == "x" ? 1 : 2
+  input: var.n
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: range-length
+  module: |
+    variable "l" { type = list(string) }
+    resource "terraform_data" "x" { count = length(var.l) > 0 ? 1 : 0 }
+  suite: &l1 |
+    module: .
+    variables: {l: {accept: [[a]]}}
+  caller: |
+    l = terraform_data.up.id == "x" ? tolist(["a"]) : tolist(["a", "b"])
+  input: var.l
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: range-number-lost
+  module: |
+    variable "n" { type = number }
+    resource "terraform_data" "x" { count = var.n > 0 ? 1 : 0 }
+  suite: *n1
+  caller: |
+    n = length(terraform_data.up.id) - 30
+  input: var.n
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: fails
+  earlier: fails
+- name: range-number-is-the-count
+  module: |
+    variable "n" { type = number }
+    resource "terraform_data" "x" { count = var.n }
+  suite: *n1
+  caller: |
+    n = terraform_data.up.id == "x" ? 1 : 2
+  input: var.n
+  meta: count
+  want: must-be-known
+  now: fails
+  earlier: fails
+- name: range-number-between
+  module: |
+    variable "n" { type = number }
+    resource "terraform_data" "x" { count = var.n > 0 && var.n < 10 ? 1 : var.n }
+  suite: *n1
+  caller: |
+    n = terraform_data.up.id == "x" ? 2 : 3
+  input: var.n
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: range-number-arithmetic
+  module: |
+    variable "n" { type = number }
+    resource "terraform_data" "x" { count = var.n * 2 - 5 > 100 ? 1 : 0 }
+  suite: *n1
+  caller: |
+    n = terraform_data.up.id == "x" ? 60 : 70
+  input: var.n
+  meta: count
+  want: must-be-known
+  now: fails
+  earlier: fails
+- name: range-number-negative
+  module: |
+    variable "n" { type = number }
+    resource "terraform_data" "x" { count = var.n < -5 ? 1 : 0 }
+  suite: *n1
+  caller: |
+    n = terraform_data.up.id == "x" ? -4 : -3
+  input: var.n
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: range-computed-limits
+  module: |
+    variable "n" { type = number }
+    resource "terraform_data" "x" { count = var.n > 10 * 10 && var.n < 20 * 20 ? 1 : var.n }
+  suite: *n1
+  caller: |
+    n = terraform_data.up.id == "x" ? 200 : 300
+  input: var.n
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: range-limit-from-other-input
+  module: |
+    variable "n" { type = number }
+    variable "max" {
+      type    = list(string)
+      default = ["a", "b", "c"]
+    }
+    locals { limit = length(var.max) * 5 }
+    resource "terraform_data" "x" { count = var.n > local.limit && var.n < 30 ? 1 : var.n }
+  suite: *n1
+  caller: |
+    n = terraform_data.up.id == "x" ? 20 : 25
+  input: var.n
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: range-limit-inside-for
+  module: |
+    variable "n" { type = number }
+    resource "terraform_data" "x" { count = alltrue([for i in [100, 200] : var.n > i * 3]) ? 1 : var.n }
+  suite: *n1
+  caller: |
+    n = terraform_data.up.id == "x" ? 700 : 800
+  input: var.n
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: range-between-limits-inside-for
+  module: |
+    variable "n" { type = number }
+    resource "terraform_data" "x" { count = alltrue([for i in [100, 200] : var.n > i * 3 && var.n < i * 9]) ? 1 : var.n }
+  suite: *n1
+  caller: |
+    n = terraform_data.up.id == "x" ? 700 : 800
+  input: var.n
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: text-inside-for
+  module: |
+    variable "s" { type = string }
+    resource "terraform_data" "x" { count = anytrue([for e in ["dev", "prd"] : startswith(var.s, "${e}-")]) ? 1 : length(var.s) }
+  suite: |
+    module: .
+    variables: {s: {accept: [a]}}
+  caller: |
+    s = "prd-${terraform_data.up.id}"
+  input: var.s
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: range-low-limit-inside-for
+  module: |
+    variable "n" { type = number }
+    resource "terraform_data" "x" { count = alltrue([for i in [100, 200] : var.n < i * -3]) ? 1 : var.n }
+  suite: *n1
+  caller: |
+    n = terraform_data.up.id == "x" ? -700 : -800
+  input: var.n
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: text-from-other-input
+  module: |
+    variable "s" { type = string }
+    variable "start" {
+      type    = string
+      default = "app"
+    }
+    resource "terraform_data" "x" { count = startswith(var.s, "${var.start}-") ? 1 : length(var.s) }
+  suite: |
+    module: .
+    variables: {s: {accept: [a]}}
+  caller: |
+    s = "app-${terraform_data.up.id}"
+  input: var.s
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: range-number-rule
+  module: |
+    variable "n" {
+      type = number
+      validation {
+        condition     = var.n < 0
+        error_message = "x"
+      }
+    }
+  suite: |
+    module: .
+    variables: {n: {accept: [-1]}}
+  caller: |
+    n = terraform_data.up.id == "x" ? 1 : 2
+  input: var.n
+  want: can-wait
+  caller_decides: true
+  now: fails
+  earlier: fails
+- name: range-length-exact
+  module: |
+    variable "l" { type = list(string) }
+    resource "terraform_data" "x" { count = length(var.l) }
+  suite: *l1
+  caller: |
+    l = terraform_data.up.id == "x" ? tolist(["a"]) : tolist(["b"])
+  input: var.l
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: range-length-unknown
+  module: |
+    variable "l" { type = list(string) }
+    resource "terraform_data" "x" { count = length(var.l) }
+  suite: *l1
+  caller: |
+    l = terraform_data.up.id == "x" ? tolist(["a"]) : tolist(["a", "b"])
+  input: var.l
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: fails
+  earlier: fails
+- name: range-length-map
+  module: |
+    variable "t" { type = map(string) }
+    resource "terraform_data" "x" { count = length(var.t) == 3 ? 1 : 0 }
+  suite: &t1 |
+    module: .
+    variables: {t: {accept: [{k: v}]}}
+  caller: |
+    t = terraform_data.up.id == "x" ? tomap({ a = "x" }) : tomap({ b = "y" })
+  input: var.t
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: range-length-rule
+  module: |
+    variable "l" {
+      type = list(string)
+      validation {
+        condition     = length(var.l) == 1
+        error_message = "x"
+      }
+    }
+  suite: *l1
+  caller: |
+    l = terraform_data.up.id == "x" ? tolist(["a", "b"]) : tolist(["a", "b", "c"])
+  input: var.l
+  want: can-wait
+  caller_decides: true
+  now: fails
+  earlier: fails
+- name: range-long-text
+  module: |
+    variable "s" { type = string }
+    resource "terraform_data" "x" { count = length(var.s) > 3 ? 1 : 0 }
+  suite: &s1 |
+    module: .
+    variables: {s: {accept: [a]}}
+  caller: |
+    s = "long-${terraform_data.up.id}"
+  input: var.s
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: any-type-of-caller
+  module: |
+    variable "d" { type = any }
+    resource "terraform_data" "x" { count = var.d == null ? 0 : 1 }
+  suite: |
+    module: .
+    variables: {d: {accept: [null]}}
+  caller: |
+    d = terraform_data.up.id
+  input: var.d
+  meta: count
+  want: undecided
+  caller_decides: true
+  now: passes
+  earlier: passes
+- name: toset-item
+  module: &each |
+    variable "ids" { type = list(string) }
+    resource "terraform_data" "x" { for_each = toset(var.ids) }
+  suite: &ids2 |
+    module: .
+    variables: {ids: {accept: [[a, b]]}}
+  caller: |
+    ids = ["a", terraform_data.up.id]
+  input: var.ids[*]
+  meta: for_each
+  want: must-be-known
+  now: fails
+  earlier: fails
+- name: toset-duplicates
+  module: *each
+  suite: |
+    module: .
+    variables: {ids: {accept: [[a, a]]}}
+  caller: |
+    ids = [terraform_data.up.id, terraform_data.up.id]
+  input: var.ids[*]
+  meta: for_each
+  want: must-be-known
+  now: fails
+  earlier: fails
+- name: toset-null-item
+  module: *each
+  suite: |
+    module: .
+    variables: {ids: {accept: [[a, null]]}}
+  caller: |
+    ids = ["a", null]
+  input: var.ids[*]
+  meta: for_each
+  want: undecided
+  now: fails
+  earlier: fails
+- name: toset-numbers
+  module: |
+    variable "ids" { type = list(number) }
+    resource "terraform_data" "x" { for_each = toset(var.ids) }
+  suite: |
+    module: .
+    variables: {ids: {accept: [[1, 2]]}}
+  caller: |
+    ids = [1, 2]
+  input: var.ids[*]
+  meta: for_each
+  want: undecided
+  now: fails
+  earlier: fails
+- name: toset-whole
+  module: *each
+  suite: *ids2
+  caller: |
+    ids = jsondecode(terraform_data.up.id)
+  input: var.ids
+  meta: for_each
+  want: must-be-known
+  now: fails
+  earlier: fails
+- name: toset-known-length
+  module: *each
+  suite: *ids2
+  caller: |
+    ids = terraform_data.up.id == "x" ? tolist(["a"]) : tolist(["b"])
+  input: var.ids
+  meta: for_each
+  want: must-be-known
+  now: fails
+  earlier: fails
+- name: toset-count
+  module: |
+    variable "ids" { type = list(string) }
+    resource "terraform_data" "x" { count = length(toset(var.ids)) }
+  suite: *ids2
+  caller: |
+    ids = ["a", terraform_data.up.id]
+  input: var.ids[*]
+  meta: count
+  want: must-be-known
+  now: fails
+  earlier: fails
+- name: toset-count-one-item
+  module: |
+    variable "ids" { type = list(string) }
+    resource "terraform_data" "x" { count = length(toset(var.ids)) }
+  suite: |
+    module: .
+    variables: {ids: {accept: [[a]]}}
+  caller: |
+    ids = [terraform_data.up.id]
+  input: var.ids[*]
+  meta: count
+  want: plan
+  now: passes
+  earlier: passes
+- name: toset-count-bound
+  module: |
+    variable "ids" { type = list(string) }
+    resource "terraform_data" "x" { count = length(toset(var.ids)) > 0 ? 1 : 0 }
+  suite: *ids2
+  caller: |
+    ids = ["a", terraform_data.up.id]
+  input: var.ids[*]
+  meta: count
+  want: plan
+  now: passes
+  earlier: passes
+- name: toset-mixed-types
+  module: |
+    variable "s" { type = string }
+    resource "terraform_data" "x" { for_each = toset([var.s, 1, true]) }
+  suite: *s1
+  caller: |
+    s = terraform_data.up.id
+  input: var.s
+  meta: for_each
+  want: must-be-known
+  now: fails
+  earlier: fails
+- name: toset-keys
+  module: |
+    variable "t" { type = map(string) }
+    resource "terraform_data" "x" { for_each = toset(keys(var.t)) }
+  suite: *t1
+  caller: |
+    t = { k = terraform_data.up.id }
+  input: var.t[*]
+  meta: for_each
+  want: plan
+  now: passes
+  earlier: passes
+- name: toset-nested-attribute
+  module: |
+    variable "o" { type = list(object({ name = string, size = string })) }
+    resource "terraform_data" "x" { for_each = toset([for i in var.o : i.name]) }
+  suite: |
+    module: .
+    variables: {o: {accept: [[{name: a, size: s}]]}}
+  caller: |
+    o = [{ name = "a", size = terraform_data.up.id }]
+  input: var.o[*].size
+  meta: for_each
+  want: plan
+  now: passes
+  earlier: passes
+- name: toset-unique-rule
+  module: |
+    variable "ids" {
+      type = list(string)
+      validation {
+        condition     = length(toset(var.ids)) == length(var.ids)
+        error_message = "x"
+      }
+    }
+  suite: |
+    module: .
+    variables: {ids: {accept: [[b, b, b]]}}
+  caller: |
+    ids = [terraform_data.up.id, "b", "b"]
+  input: var.ids[*]
+  want: plan
+  now: fails
+  earlier: fails
+- name: other-case-logic
+  module: &two |
+    variable "a" {
+      type = string
+      validation {
+        condition     = startswith(var.a, "p") && length(var.b) < 3
+        error_message = "x"
+      }
+    }
+    variable "b" { type = string }
+  suite: |
+    module: .
+    variables: {a: {accept: [px]}, b: {accept: [yyyy]}}
+  caller: |
+    a = terraform_data.up.id
+    b = "yyyy"
+  input: var.a
+  want: engine-dependent
+  caller_decides: true
+  now: fails
+  earlier: passes
+- name: other-case-waits
+  module: *two
+  suite: |
+    module: .
+    variables: {a: {accept: [px]}, b: {accept: [yy]}}
+  caller: |
+    a = "px"
+    b = terraform_data.up.id
+  input: var.b
+  want: can-wait
+  caller_decides: true
+  now: passes
+  earlier: passes

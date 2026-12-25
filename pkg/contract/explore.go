@@ -22,11 +22,15 @@ func Boundaries(m *Module) []diagnostic.Result {
 	if m == nil {
 		return nil
 	}
+	e := newEvaluator(m)
+	if e.flaw != nil {
+		return e.flaws()
+	}
 	var out []diagnostic.Result
 	for _, name := range slices.Sorted(maps.Keys(m.Variables)) {
 		v := m.Variables[name]
-		for _, rule := range v.Rules {
-			_ = hclsyntax.VisitAll(rule.Condition, func(n hclsyntax.Node) hcl.Diagnostics {
+		for _, condition := range conditions(v) {
+			_ = hclsyntax.VisitAll(condition, func(n hclsyntax.Node) hcl.Diagnostics {
 				op, ok := n.(*hclsyntax.BinaryOpExpr)
 				if !ok {
 					return nil
@@ -41,7 +45,7 @@ func Boundaries(m *Module) []diagnostic.Result {
 					limit, ok = threshold(v, op.RHS, op.LHS)
 				}
 				if ok {
-					out = append(out, probe(m, v, limit, op.Range())...)
+					out = append(out, probe(e, v, limit, op.Range())...)
 				}
 				return nil
 			})
@@ -61,7 +65,7 @@ func threshold(v *Variable, source, literal hclsyntax.Expression) (int64, bool) 
 		return 0, false
 	}
 	tr, ds := hcl.AbsTraversalForExpr(source)
-	if ds.HasErrors() || len(tr) != 2 || tr.RootName() != "var" {
+	if ds.HasErrors() || len(tr) != 2 || tr.RootName() != varRoot {
 		return 0, false
 	}
 	attr, ok := tr[1].(hcl.TraverseAttr)
@@ -76,7 +80,7 @@ func threshold(v *Variable, source, literal hclsyntax.Expression) (int64, bool) 
 	return i, acc == big.Exact
 }
 
-func probe(m *Module, v *Variable, limit int64, at hcl.Range) []diagnostic.Result {
+func probe(e *evaluator, v *Variable, limit int64, at hcl.Range) []diagnostic.Result {
 	if limit < -maxSize || limit > maxSize || (v.Type == cty.String && limit < 0) {
 		return []diagnostic.Result{issue(diagnostic.Unknown, "boundary", v.Name, "Threshold outside supported range", at)}
 	}
@@ -91,7 +95,7 @@ func probe(m *Module, v *Variable, limit int64, at hcl.Range) []diagnostic.Resul
 			unit = lengthName
 			value = cty.StringVal(strings.Repeat("a", int(i)))
 		}
-		r, truth := Evaluate(m, Case{Variable: v.Name, Value: value, Accept: true})
+		r, truth := e.evaluate(Case{Variable: v.Name, Value: value, Accept: true})
 		r.Subject = fmt.Sprintf("%s %s=%d", v.Name, unit, i)
 		if truth != nil {
 			r.Code, r.Range = "boundary", at
@@ -121,6 +125,10 @@ func CheckProperty(m *Module, p Property) []diagnostic.Result {
 	if m == nil {
 		return []diagnostic.Result{issue(diagnostic.Error, "property", p.Variable, "Module is unavailable", hcl.Range{})}
 	}
+	e := newEvaluator(m)
+	if e.flaw != nil {
+		return e.flaws()
+	}
 	v := m.Variables[p.Variable]
 	if v == nil || (v.Type != cty.String && v.Type != cty.Number) || p.Min > p.Max ||
 		p.Min < -maxSize || p.Max > maxSize || p.Count < 4 || p.Count > 100000 || (v.Type == cty.String && p.Min < 0) {
@@ -145,7 +153,7 @@ func CheckProperty(m *Module, p Property) []diagnostic.Result {
 			x = cty.StringVal(string(b))
 		}
 		accept := n >= p.Min && n <= p.Max
-		r, _ := Evaluate(m, Case{Variable: p.Variable, Value: x, Accept: accept})
+		r, _ := e.evaluate(Case{Variable: p.Variable, Value: x, Accept: accept})
 		if r.Status != diagnostic.Pass {
 			r.Subject = fmt.Sprintf("%s sample=%d seed=%d %s=%d expect_accept=%t", v.Name, i+1, p.Seed, dim, n, accept)
 			return []diagnostic.Result{r}
